@@ -153,7 +153,7 @@ describe("Nation nuke targeting", () => {
     conquerRect(game, other, 0, 185, 15, 200);
     // Hostile, so the nation picks the human as its target among three players
     nation.updateRelation(human, -100);
-    other.buildUnit(UnitType.HydrogenBomb, game.ref(5, 190), {
+    other.buildUnit(UnitType.AtomBomb, game.ref(5, 190), {
       targetTile: game.ref(150, 150),
       trajectory: [],
     });
@@ -169,7 +169,7 @@ describe("Nation nuke targeting", () => {
       conquerRect(game, other, 20, 150, 60, 190);
       nation.updateRelation(other, -100);
       if (bombInFlight) {
-        human.buildUnit(UnitType.HydrogenBomb, game.ref(150, 150), {
+        human.buildUnit(UnitType.AtomBomb, game.ref(150, 150), {
           targetTile: game.ref(5, 5),
           trajectory: [],
         });

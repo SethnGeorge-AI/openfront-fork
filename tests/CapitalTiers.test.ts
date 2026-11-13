@@ -18,7 +18,8 @@ describe("Capital tiers", () => {
     expect(requiredCapitalTier(UnitType.SAMLauncher)).toBe(3);
     expect(requiredCapitalTier(UnitType.MissileSilo)).toBe(3);
     expect(requiredCapitalTier(UnitType.AtomBomb)).toBe(3);
-    expect(requiredCapitalTier(UnitType.HydrogenBomb)).toBe(4);
+    expect(requiredCapitalTier(UnitType.HydrogenBomb)).toBe(0); // always disabled
+    expect(requiredCapitalTier(UnitType.Walls)).toBe(2);
     expect(requiredCapitalTier(UnitType.Warship)).toBe(4);
     expect(requiredCapitalTier(UnitType.MIRV)).toBe(5);
     expect(requiredCapitalTier(UnitType.TransportShip)).toBe(0);

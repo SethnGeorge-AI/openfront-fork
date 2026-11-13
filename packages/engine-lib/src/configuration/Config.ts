@@ -211,6 +211,8 @@ export class Config {
 
   isUnitDisabled(unitType: UnitType): boolean {
     if (unitType === UnitType.Capital && !this.capitalsEnabled()) return true;
+    // Medieval: no hydrogen bombs (docs/superpowers/specs/2026-11-13-medieval-theme-design.md).
+    if (unitType === UnitType.HydrogenBomb) return true;
     return this._gameConfig.disabledUnits?.includes(unitType) ?? false;
   }
   instantBuild(): boolean {
@@ -264,6 +266,7 @@ export class Config {
         };
         break;
       case UnitType.DefensePost:
+      case UnitType.Walls:
         info = { constructionDuration: this.instantBuild() ? 0 : 5 * 10 };
         break;
       case UnitType.SAMLauncher:

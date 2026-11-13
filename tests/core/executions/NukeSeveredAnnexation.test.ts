@@ -718,32 +718,6 @@ describe("land a nuke severs from the main body is annexed", () => {
     },
   );
 
-  test("a real hydrogen bomb cutting an arm off hands the arm over", () => {
-    (game.config() as TestConfig).nukeMagnitudes = () => ({
-      inner: 20,
-      outer: 26,
-    });
-    paint(union(mainBody, arm));
-    attacker.buildUnit(UnitType.MissileSilo, game.ref(190, 190), {});
-    game.addExecution(new PlayerExecution(defender));
-    game.addExecution(new PlayerExecution(attacker));
-    executeTicks(game, 25);
-    game.addExecution(
-      new NukeExecution(
-        UnitType.HydrogenBomb,
-        attacker,
-        game.ref(100, 110),
-        game.ref(190, 190),
-        1000,
-      ),
-    );
-    executeTicks(game, 80);
-
-    expect(game.numTilesWithFallout()).toBeGreaterThan(0);
-    expect(defenderTilesIn(armTip)).toBe(0);
-    expect(defenderTilesIn(mainBody)).toBeGreaterThan(0);
-  });
-
   // Every piece raced for the main body must be one territory. A border
   // cluster joins land that touches only at a corner, so a cluster other
   // than the one with the most border tiles can span two territories whose

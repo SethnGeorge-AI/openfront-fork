@@ -110,6 +110,8 @@ export interface UnitParamsMap {
 
   [UnitType.Capital]: Record<string, never>;
 
+  [UnitType.Walls]: Record<string, never>;
+
   [UnitType.MissileSilo]: Record<string, never>;
 
   [UnitType.DefensePost]: Record<string, never>;

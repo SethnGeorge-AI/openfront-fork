@@ -34,12 +34,12 @@ export function requiredCapitalTier(type: UnitType): number {
       return 1;
     case UnitType.Port:
     case UnitType.Factory:
+    case UnitType.Walls:
       return 2;
     case UnitType.SAMLauncher:
     case UnitType.MissileSilo:
     case UnitType.AtomBomb:
       return 3;
-    case UnitType.HydrogenBomb:
     case UnitType.Warship:
       return 4;
     case UnitType.MIRV:

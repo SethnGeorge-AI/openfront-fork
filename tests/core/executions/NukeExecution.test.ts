@@ -117,25 +117,6 @@ describe("NukeExecution", () => {
     );
   });
 
-  test("incoming hydrogen bomb warning uses a translation key", () => {
-    player.buildUnit(UnitType.MissileSilo, game.ref(1, 1), {});
-    const target = game.ref(50, 50);
-    otherPlayer.conquer(target);
-    const displayIncomingSpy = vi.spyOn(game, "displayIncomingUnit");
-
-    game.addExecution(
-      new NukeExecution(UnitType.HydrogenBomb, player, game.ref(1, 1), target),
-    );
-    executeTicks(game, 2);
-
-    expect(displayIncomingSpy).toHaveBeenCalledWith(
-      expect.any(Number),
-      "events_display.hydrogen_bomb_inbound",
-      MessageType.HYDROGEN_BOMB_INBOUND,
-      expect.any(String),
-    );
-  });
-
   test("nuke should break alliances on launch", async () => {
     const req = player.createAllianceRequest(otherPlayer);
     req!.accept();
@@ -193,35 +174,6 @@ describe("NukeExecution", () => {
     expect(otherCall![0]).toBe("events_display.atom_bomb_detonated");
     // focusPlayerID (7th positional) is the launcher
     expect(otherCall![6]).toBe(player.id());
-
-    displayMessageSpy.mockRestore();
-  });
-
-  test("HydrogenBomb detonation emits NUKE_DETONATED with hydrogen_bomb key", () => {
-    player.buildUnit(UnitType.MissileSilo, game.ref(1, 1), {});
-    for (let x = 48; x < 53; x++) {
-      for (let y = 48; y < 53; y++) {
-        otherPlayer.conquer(game.ref(x, y));
-      }
-    }
-
-    const displayMessageSpy = vi.spyOn(game, "displayMessage");
-
-    game.addExecution(
-      new NukeExecution(
-        UnitType.HydrogenBomb,
-        player,
-        game.ref(50, 50),
-        game.ref(1, 1),
-      ),
-    );
-    executeTicks(game, 300);
-
-    const detonatedCalls = displayMessageSpy.mock.calls.filter(
-      (call) => call[1] === MessageType.NUKE_DETONATED,
-    );
-    expect(detonatedCalls.length).toBeGreaterThan(0);
-    expect(detonatedCalls[0][0]).toBe("events_display.hydrogen_bomb_detonated");
 
     displayMessageSpy.mockRestore();
   });
@@ -322,38 +274,6 @@ describe("NukeExecution", () => {
     }
 
     // A second drain should be empty (queue was consumed).
-    expect(game.drainNukeImpacts()).toHaveLength(0);
-  });
-
-  test("drainNukeImpacts returns queued tiles for HydrogenBomb detonation", () => {
-    player.buildUnit(UnitType.MissileSilo, game.ref(1, 1), {});
-
-    expect(game.drainNukeImpacts()).toHaveLength(0);
-
-    game.addExecution(
-      new NukeExecution(
-        UnitType.HydrogenBomb,
-        player,
-        game.ref(50, 50),
-        game.ref(1, 1),
-      ),
-    );
-    executeTicks(game, 300);
-
-    const impacts = game.drainNukeImpacts();
-    expect(impacts.length).toBeGreaterThan(0);
-
-    // Target tile must be present.
-    expect(impacts).toContain(game.ref(50, 50));
-
-    // HydrogenBomb has a larger blast radius than AtomBomb.
-    expect(impacts.length).toBeGreaterThanOrEqual(200);
-
-    for (const ref of impacts) {
-      expect(typeof ref).toBe("number");
-      expect(ref).toBeGreaterThanOrEqual(0);
-    }
-
     expect(game.drainNukeImpacts()).toHaveLength(0);
   });
 

@@ -161,6 +161,8 @@ export class ConstructionExecution implements Execution {
       case UnitType.City:
         this.mg.addExecution(new CityExecution(this.structure!));
         break;
+      case UnitType.Walls:
+        break; // passive: defends through AttackExecution's nearby check
       case UnitType.Factory:
         this.mg.addExecution(new FactoryExecution(this.structure!));
         break;
@@ -177,6 +179,7 @@ export class ConstructionExecution implements Execution {
       case UnitType.Port:
       case UnitType.MissileSilo:
       case UnitType.DefensePost:
+      case UnitType.Walls:
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:

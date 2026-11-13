@@ -89,7 +89,7 @@ describe("Nations and MIRVs against SAM-covered leaders", () => {
 
   it.each([
     [Difficulty.Hard, false, 30_000_000n], // a MIRV and a hydrogen bomb
-    [Difficulty.Hard, true, 25_000_000n], // five hydrogen bombs
+    [Difficulty.Hard, true, 15_000_000n], // no hydrogen bombs (medieval): Boulders only
     [Difficulty.Easy, true, 30_000_000n],
   ])(
     "%s, leader under SAMs: %s, saves up %i",
@@ -101,32 +101,6 @@ describe("Nations and MIRVs against SAM-covered leaders", () => {
         nation,
       );
       expect(behavior["getSaveUpTarget"]()).toBe(saveUpTarget);
-    },
-  );
-
-  // Hard & Impossible keep pacing their nukes even when no MIRV is worth saving for
-  it.each([
-    [Difficulty.Medium, false, 20_000_000n],
-    [Difficulty.Medium, true, 5_000_000n],
-    [Difficulty.Hard, true, 20_000_000n],
-  ])(
-    "%s, leader under SAMs: %s, a hydrogen bomb launched just now makes the next feel like %i",
-    (difficulty, sams, perceived) => {
-      const { game, nation } = setupLeader(difficulty, { sams });
-      nation.addGold(10_000_000n);
-      const random = new PseudoRandom(1);
-      const behavior = new NationNukeBehavior(
-        random,
-        game,
-        nation,
-        null as any,
-        new NationEmojiBehavior(random, game, nation),
-      );
-      behavior["hydrogenBombPerceivedCost"] = 20_000_000n;
-      behavior["hydrogenBombLastLaunch"] = game.ticks();
-      expect(behavior["getPerceivedNukeCost"](UnitType.HydrogenBomb)).toBe(
-        perceived,
-      );
     },
   );
 

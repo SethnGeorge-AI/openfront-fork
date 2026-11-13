@@ -30,6 +30,7 @@ export const UT_DEFENSE_POST = "Defense Post" as const;
 export const UT_SAM_LAUNCHER = "SAM Launcher" as const;
 export const UT_MISSILE_SILO = "Missile Silo" as const;
 export const UT_CAPITAL = "Capital" as const;
+export const UT_WALLS = "Walls" as const;
 
 // ---------------------------------------------------------------------------
 // Derived sets
@@ -103,4 +104,5 @@ export const ALL_UNIT_TYPES = [
   UT_TRAIN,
   // Appended last: replays store unit types by index into this list.
   UT_CAPITAL,
+  UT_WALLS,
 ] as const;

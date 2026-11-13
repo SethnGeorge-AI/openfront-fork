@@ -1649,6 +1649,7 @@ export class PlayerImpl implements Player {
         return false; // placed by the engine, never built by hand
       case UnitType.MissileSilo:
       case UnitType.DefensePost:
+      case UnitType.Walls:
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:

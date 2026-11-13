@@ -84,7 +84,7 @@ describe("structure and missile execution snapshots", () => {
     a.buildUnit(UnitType.MissileSilo, game.ref(25, 5), {});
     game.addExecution(
       new NukeExecution(UnitType.AtomBomb, a, game.ref(80, 80)),
-      new NukeExecution(UnitType.HydrogenBomb, a, game.ref(100, 60)),
+      new NukeExecution(UnitType.AtomBomb, a, game.ref(100, 60)),
       new NukeExecution(
         UnitType.AtomBomb,
         a,
@@ -96,8 +96,7 @@ describe("structure and missile execution snapshots", () => {
       ),
     );
     executeTicks(game, 6);
-    expect(a.units(UnitType.AtomBomb).length).toBe(2);
-    expect(a.units(UnitType.HydrogenBomb).length).toBe(1);
+    expect(a.units(UnitType.AtomBomb).length).toBe(3);
     game.addExecution(
       new NukeExecution(UnitType.AtomBomb, a, game.ref(60, 60), game.ref(5, 5)),
     );
@@ -139,7 +138,7 @@ describe("structure and missile execution snapshots", () => {
     game.addExecution(
       new NukeExecution(UnitType.AtomBomb, a, game.ref(92, 92)),
       new NukeExecution(UnitType.AtomBomb, a, game.ref(95, 88)),
-      new NukeExecution(UnitType.HydrogenBomb, a, game.ref(118, 118)),
+      new NukeExecution(UnitType.AtomBomb, a, game.ref(118, 118)),
     );
     // Nukes climbing: interceptions are scheduled but not yet due.
     executeTicks(game, 5);

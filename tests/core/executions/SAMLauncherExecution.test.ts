@@ -168,7 +168,6 @@ describe("SAM", () => {
 
   const interceptedNukes: ReadonlyArray<readonly [NukeType, string]> = [
     [UnitType.AtomBomb, "unit_type.atom_bomb"],
-    [UnitType.HydrogenBomb, "unit_type.hydrogen_bomb"],
     [UnitType.MIRVWarhead, "unit_type.mirv"],
   ];
 
