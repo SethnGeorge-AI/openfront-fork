@@ -1,10 +1,12 @@
-// Writes resources/atlases/icon-atlas.png, the map's building icons, from the
-// pixel art in src/client/hud/structureArt.ts. Run with
-// `npx tsx scripts/genStructureAtlas.ts` after changing the art.
+// Writes the map's pixel-art atlases from the art in src/client/hud:
+//   resources/atlases/icon-atlas.png  buildings (structureArt.ts), 64px cells
+//   resources/atlases/unit-atlas.png  units (unitArt.ts), 32px cells
+// Run with `npx tsx scripts/genArtAtlases.ts` after changing the art.
 //
-// Layout: one 64px column per building (32px art scaled 2x, nearest), in
-// STRUCTURE_ART_ORDER. Top 64 rows: the art (owner accents stored as grey, the
-// shader multiplies in the owner's colour). Bottom 64 rows: the accent mask.
+// Layout: one cell-wide column per sprite (32px art scaled to the cell,
+// nearest), in the art's order. Top half: the art, owner accents stored as
+// grey (the shader multiplies in the owner's colour). Bottom half: the accent
+// mask, white where the owner's colour goes.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -14,9 +16,8 @@ import {
   STRUCTURE_ART,
   STRUCTURE_ART_ORDER,
 } from "../src/client/hud/structureArt";
+import { UNIT_ART, UNIT_ART_ORDER } from "../src/client/hud/unitArt";
 
-const CELL = 64;
-const SCALE = CELL / 32;
 /** Owner accents as grey: the shader multiplies the owner's colour by this. */
 const ACCENT_GREY: Record<string, number> = { F: 255, f: 175 };
 
@@ -28,15 +29,18 @@ function rgb(hex: string): [number, number, number] {
   ];
 }
 
-/** The atlas as raw RGBA, width x height. */
-function atlasPixels(): { width: number; height: number; data: Buffer } {
-  const width = CELL * STRUCTURE_ART_ORDER.length;
-  const height = CELL * 2;
+function atlasPixels(
+  sprites: readonly (readonly string[])[],
+  cell: number,
+): { width: number; height: number; data: Buffer } {
+  const scale = cell / 32;
+  const width = cell * sprites.length;
+  const height = cell * 2;
   const data = Buffer.alloc(width * height * 4);
   const set = (x: number, y: number, c: number[]) =>
     data.set(c, (y * width + x) * 4);
-  STRUCTURE_ART_ORDER.forEach((type, col) => {
-    STRUCTURE_ART[type].forEach((row, py) => {
+  sprites.forEach((rows, col) => {
+    rows.forEach((row, py) => {
       for (let px = 0; px < row.length; px++) {
         const ch = row[px];
         if (ch === ".") continue;
@@ -48,12 +52,12 @@ function atlasPixels(): { width: number; height: number; data: Buffer } {
                 ...rgb(PIXEL_PALETTE[ch]),
                 ch === "k" ? Math.round(OUTLINE_OPACITY * 255) : 255,
               ];
-        for (let dy = 0; dy < SCALE; dy++) {
-          for (let dx = 0; dx < SCALE; dx++) {
-            const x = col * CELL + px * SCALE + dx;
-            const y = py * SCALE + dy;
+        for (let dy = 0; dy < scale; dy++) {
+          for (let dx = 0; dx < scale; dx++) {
+            const x = col * cell + px * scale + dx;
+            const y = py * scale + dy;
             set(x, y, art);
-            if (grey !== undefined) set(x, y + CELL, [255, 255, 255, 255]);
+            if (grey !== undefined) set(x, y + cell, [255, 255, 255, 255]);
           }
         }
       }
@@ -71,9 +75,8 @@ function chunk(type: string, body: Buffer): Buffer {
   return Buffer.concat([head, body, crc]);
 }
 
-/** The atlas PNG bytes (deterministic, so a test can compare the committed file). */
-export function structureAtlasPng(): Buffer {
-  const { width, height, data } = atlasPixels();
+/** PNG bytes, deterministic so a test can compare the committed file. */
+function encodePng(width: number, height: number, data: Buffer): Buffer {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
@@ -93,11 +96,31 @@ export function structureAtlasPng(): Buffer {
   ]);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const out = path.join(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "../resources/atlases/icon-atlas.png",
+function atlasPng(sprites: readonly (readonly string[])[], cell: number) {
+  const { width, height, data } = atlasPixels(sprites, cell);
+  return encodePng(width, height, data);
+}
+
+export function structureAtlasPng(): Buffer {
+  return atlasPng(
+    STRUCTURE_ART_ORDER.map((t) => STRUCTURE_ART[t]),
+    64,
   );
-  fs.writeFileSync(out, structureAtlasPng());
-  console.log(`wrote ${out}`);
+}
+
+export function unitAtlasPng(): Buffer {
+  return atlasPng(
+    UNIT_ART_ORDER.map((t) => UNIT_ART[t]),
+    32,
+  );
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const dir = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../resources/atlases",
+  );
+  fs.writeFileSync(path.join(dir, "icon-atlas.png"), structureAtlasPng());
+  fs.writeFileSync(path.join(dir, "unit-atlas.png"), unitAtlasPng());
+  console.log(`wrote icon-atlas.png and unit-atlas.png in ${dir}`);
 }

@@ -1,15 +1,16 @@
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import { structureIconUrl } from "./structureArt";
+import { unitIconUrl } from "./unitArt";
 
-export const warshipIcon = assetUrl("images/BattleshipIconWhite.svg");
+export const warshipIcon = unitIconUrl("Warship");
 export const capitalIcon = structureIconUrl("Capital");
 export const cityIcon = structureIconUrl("City");
 export const factoryIcon = structureIconUrl("Factory");
 export const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
-export const mirvIcon = assetUrl("images/MIRVIcon.svg");
+export const mirvIcon = unitIconUrl("MIRV");
 export const missileSiloIcon = structureIconUrl("Missile Silo");
-export const hydrogenBombIcon = assetUrl("images/MushroomCloudIconWhite.svg");
-export const atomBombIcon = assetUrl("images/NukeIconWhite.svg");
+export const hydrogenBombIcon = unitIconUrl("Hydrogen Bomb");
+export const atomBombIcon = unitIconUrl("Atom Bomb");
 export const portIcon = structureIconUrl("Port");
 export const samLauncherIcon = structureIconUrl("SAM Launcher");
 export const defensePostIcon = structureIconUrl("Defense Post");

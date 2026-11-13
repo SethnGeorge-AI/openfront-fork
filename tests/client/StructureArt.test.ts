@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
-import { structureAtlasPng } from "../../scripts/genStructureAtlas";
+import { structureAtlasPng } from "../../scripts/genArtAtlases";
 import { PIXEL_PALETTE } from "../../src/client/hud/pixelArt";
 import {
   STRUCTURE_ART,
@@ -57,7 +57,7 @@ describe("structure pixel art", () => {
     }
   });
 
-  it("the committed map atlas matches the art (run scripts/genStructureAtlas.ts)", () => {
+  it("the committed map atlas matches the art (run scripts/genArtAtlases.ts)", () => {
     const committed = fs.readFileSync(
       path.join(__dirname, "../../resources/atlases/icon-atlas.png"),
     );

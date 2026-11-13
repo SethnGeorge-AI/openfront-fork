@@ -2,11 +2,10 @@
  * UnitPass — GPU-rendered mobile unit sprites.
  *
  * Renders all mobile (non-structure) units: boats, nukes, shells, SAM
- * missiles, and MIRV warheads. All unit types are rotationally symmetric
- * — no rotation needed. Sprites are tiny grayscale PNGs colorized on the
- * GPU using the standard 3-band gray replacement (180/130/70). MIRV
- * Warhead uses a programmatic 3×3 white square (colorized to border
- * color); Shell is a single white pixel.
+ * missiles, and MIRV warheads, drawn upright (no rotation). Sprites are
+ * 32×32 pixel art (src/client/hud/unitArt.ts, atlas from
+ * scripts/genArtAtlases.ts) whose accent pixels the shader paints in the
+ * owner's colour and the combat signals.
  *
  * Two instanced draw calls per frame — ground units and missiles are
  * split into separate buffers for correct layer ordering:
@@ -72,7 +71,7 @@ const unitAtlasUrl = assetUrl("atlases/unit-atlas.png");
  *  they don't match header.unitTypes directly. Train resolution is
  *  handled specially in updateUnits() via trainType + loaded fields.
  */
-const UNIT_ORDER = [
+export const UNIT_ORDER = [
   UT_TRANSPORT,
   UT_TRADE_SHIP,
   UT_WARSHIP,

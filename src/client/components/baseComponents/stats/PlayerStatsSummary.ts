@@ -4,6 +4,7 @@ import { assetUrl } from "@openfront/shared/AssetUrls";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { structureIconUrl } from "../../../hud/structureArt";
+import { unitIconUrl } from "../../../hud/unitArt";
 import { translateText } from "../../../Utils";
 
 type PlayerSummaryMetricKey =
@@ -106,11 +107,11 @@ const UNIT_ICONS = {
   port: structureIconUrl("Port"),
   factory: structureIconUrl("Factory"),
   defensePost: structureIconUrl("Defense Post"),
-  transport: assetUrl("images/BoatIconWhite.svg"),
-  tradeShip: assetUrl("images/TradeShipIconWhite.svg"),
+  transport: unitIconUrl("Transport"),
+  tradeShip: unitIconUrl("Trade Ship"),
   troop: assetUrl("images/SoldierIcon.svg"),
-  nuke: assetUrl("images/NukeIconWhite.svg"),
-  warship: assetUrl("images/DestroyerIconWhite.svg"),
+  nuke: unitIconUrl("Atom Bomb"),
+  warship: unitIconUrl("Warship"),
   gold: assetUrl("images/GoldCoinIcon.svg"),
 };
 

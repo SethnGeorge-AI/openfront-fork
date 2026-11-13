@@ -102,12 +102,17 @@ void main() {
 
   // The sprite lives in the central cell-space region [0,1]; for the enlarged
   // hydrogen-bomb quad, anything outside that range is glow-only margin.
+  // Atlas (scripts/genArtAtlases.ts): top half is the pixel art, bottom half
+  // the owner-accent mask.
   vec4 texel = vec4(0.0);
+  float accent = 0.0;
   bool inSprite = vCellUV.x >= 0.0 && vCellUV.x <= 1.0 &&
                   vCellUV.y >= 0.0 && vCellUV.y <= 1.0;
   if (inSprite) {
-    vec2 atlasUV = vec2((vAtlasCol + vCellUV.x) / float(ATLAS_COLS), vCellUV.y);
-    texel = texture(uAtlas, atlasUV);
+    float u = (vAtlasCol + vCellUV.x) / float(ATLAS_COLS);
+    float v = min(vCellUV.y, 0.999) * 0.5;
+    texel = texture(uAtlas, vec2(u, v));
+    accent = texture(uAtlas, vec2(u, v + 0.5)).a;
   }
 
   // Outside the sprite: render the steady soft glow under the hydrogen bomb,
@@ -124,9 +129,7 @@ void main() {
     discard;
   }
 
-  float gray = texel.r;
-
-  // Alt-view: solid affiliation color, no gray-replacement bands
+  // Alt-view: solid affiliation color over the whole silhouette
   if (uAltView != 0) {
     // Trade ships: green if self is on either end, yellow if an ally is
     vec3 ac = abs(vFlags - FLAG_TRADE_SELF) < 0.1
@@ -141,7 +144,6 @@ void main() {
   // Player color lookup from palette
   float u = (vOwnerID + 0.5) / float(PALETTE_SIZE);
   vec3 territoryColor = texture(uPalette, vec2(u, 0.25)).rgb;
-  vec3 borderColor    = texture(uPalette, vec2(u, 0.75)).rgb;
 
   // warship cosmetic: recolor the warship's territory-color bands with the
   // owner's effect (raw catalog colors, like trails). The border band keeps
@@ -157,20 +159,14 @@ void main() {
   }
 
   // train cosmetic: the train sprites (engine, carriage, loaded carriage) are
-  // the last three atlas columns. The engine is drawn entirely in the border
-  // band and the carriages are a border-band frame around a territory-band
-  // fill, so recolor both bands — the border band darkened — to keep that
-  // engine/frame/fill structure while the whole train takes the effect.
-  // The gradient is world-space (like trails and the railroad effect): the
-  // 5×5 train sprites fill only the middle of the 13-tile unit cell, so an
-  // icon-space gradient would show a sliver of the palette per car, whereas a
-  // world-space one runs along the whole train.
+  // the last three atlas columns; their owner accents take the effect. The
+  // gradient is world-space (like trails and the railroad effect), so it runs
+  // along the whole train instead of showing a sliver per car.
   if (vAtlasCol > float(TRAIN_FIRST_COL) - 0.1) {
     vec3 effectRGB;
     float diag = vWorldPos.x + vWorldPos.y;
     if (spriteEffectColor(TRAIN_EFFECT_ROW_BASE, int(vOwnerID + 0.5), diag, false, effectRGB)) {
       territoryColor = effectRGB;
-      borderColor = effectRGB * 0.6;
     }
   }
 
@@ -192,31 +188,13 @@ void main() {
     float phase = fract(uTick * uFlickerSpeed + vHash);
     int idx = int(phase * 4.0) % 4;
     territoryColor = FLICKER_COLORS[idx];
-    borderColor = FLICKER_COLORS[(idx + 2) % 4];
   }
 
-  // Four-band gray replacement:
-  //   180/255 ~ 0.706 -> territory color (light band)
-  //   130/255 ~ 0.510 -> spawn/mid color (interpolated; used by missiles)
-  //   100/255 ~ 0.392 -> center accent (warship center — tracks ring, blinks black)
-  //   70/255  ~ 0.275 -> border color (dark band)
-  vec3 spawnColor = mix(territoryColor, borderColor, 0.5);
-  vec3 centerColor = mix(territoryColor, vec3(0.0), retreatBlink);
-
-  vec3 color;
-  if (gray > 0.6) {
-    // Light band (180) -> territory color
-    color = territoryColor;
-  } else if (gray > 0.45) {
-    // Mid band (130) -> spawn color
-    color = spawnColor;
-  } else if (gray > 0.34) {
-    // Center accent band (100) -> center color
-    color = centerColor;
-  } else {
-    // Dark band (70) -> border color
-    color = borderColor;
-  }
+  // The art keeps its own colours; its accent pixels (sails, stripes,
+  // warheads) take the owner's colour, shaded by the art's grey, and carry the
+  // combat signals above (attacking red, nuke flicker) and the retreat blink.
+  vec3 accentColor = mix(territoryColor * texel.rgb, vec3(0.0), retreatBlink);
+  vec3 color = mix(texel.rgb, accentColor, accent);
 
   fragColor = vec4(color, texel.a * alphaMul);
 }

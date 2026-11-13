@@ -9,8 +9,9 @@ import {
 } from "../client/Utils";
 import { BaseModal } from "./components/BaseModal";
 import { modalHeader } from "./components/ui/ModalHeader";
-import "./components/Difficulties";
 import { structureIconUrl } from "./hud/structureArt";
+import "./components/Difficulties";
+import { unitIconUrl } from "./hud/unitArt";
 import { KeyboardLayoutController } from "./KeyboardLayout";
 import { KEYBOARD_DETECTED_EVENT, Platform } from "./Platform";
 import { TroubleshootingModal } from "./TroubleshootingModal";
@@ -815,7 +816,7 @@ export class HelpModal extends BaseModal {
                   </li>
                   <li class="flex items-center gap-3">
                     <img
-                      src=${assetUrl("images/BoatIconWhite.svg")}
+                      src=${unitIconUrl("Transport")}
                       class="w-8 h-8 scale-75 origin-left"
                     />
                     <span>${translateText("help_modal.radial_boat")}</span>
@@ -1125,7 +1126,7 @@ export class HelpModal extends BaseModal {
                     </td>
                     <td class="py-3 border-b border-white/5">
                       <img
-                        src=${assetUrl("images/BattleshipIconWhite.svg")}
+                        src=${unitIconUrl("Warship")}
                         class="w-8 h-8 scale-75 origin-left"
                       />
                     </td>
@@ -1173,7 +1174,7 @@ export class HelpModal extends BaseModal {
                     </td>
                     <td class="py-3 border-b border-white/5">
                       <img
-                        src=${assetUrl("images/NukeIconWhite.svg")}
+                        src=${unitIconUrl("Atom Bomb")}
                         class="w-8 h-8 scale-75 origin-left"
                       />
                     </td>
@@ -1189,7 +1190,7 @@ export class HelpModal extends BaseModal {
                     </td>
                     <td class="py-3 border-b border-white/5">
                       <img
-                        src=${assetUrl("images/MushroomCloudIconWhite.svg")}
+                        src=${unitIconUrl("Hydrogen Bomb")}
                         class="w-8 h-8 scale-75 origin-left"
                       />
                     </td>
@@ -1205,7 +1206,7 @@ export class HelpModal extends BaseModal {
                     </td>
                     <td class="py-3 border-b border-white/5">
                       <img
-                        src=${assetUrl("images/MIRVIcon.svg")}
+                        src=${unitIconUrl("MIRV")}
                         class="w-8 h-8 scale-75 origin-left"
                       />
                     </td>

@@ -28,19 +28,19 @@ import {
 import { UIState } from "../../UIState";
 import { GameView } from "../../view";
 import {
+  atomBombIcon,
   capitalIcon,
   cityIcon,
   defensePostIcon,
   factoryIcon,
+  hydrogenBombIcon,
+  mirvIcon,
   missileSiloIcon,
   portIcon,
   samLauncherIcon,
+  warshipIcon,
 } from "../HotbarIcons";
-const warshipIcon = assetUrl("images/BattleshipIconWhite.svg");
 const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
-const mirvIcon = assetUrl("images/MIRVIcon.svg");
-const hydrogenBombIcon = assetUrl("images/MushroomCloudIconWhite.svg");
-const atomBombIcon = assetUrl("images/NukeIconWhite.svg");
 
 export interface BuildItemDisplay {
   unitType: PlayerBuildableUnitType;

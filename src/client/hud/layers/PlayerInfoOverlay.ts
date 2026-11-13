@@ -1,4 +1,7 @@
 import { TileRef } from "@openfront/engine-api/game/GameMap";
+import { unitIconUrl } from "../unitArt";
+
+const boatIcon = unitIconUrl("Transport");
 import {
   PlayerProfile,
   PlayerType,
@@ -39,6 +42,7 @@ import {
   missileSiloIcon,
   portIcon,
   samLauncherIcon,
+  warshipIcon,
 } from "../HotbarIcons";
 import {
   EMOJI_ICON_KIND,
@@ -55,13 +59,11 @@ import { SpawnBarVisibleEvent } from "./SpawnTimer";
 const soldierIconAquarius = assetUrl("images/SoldierIconAquarius.svg");
 const allianceIcon = assetUrl("images/AllianceIcon.svg");
 const traitorIcon = assetUrl("images/TraitorIcon.svg");
-const warshipIcon = assetUrl("images/BattleshipIconWhite.svg");
 const emojiIcon = assetUrl("images/EmojiIconWhite.svg");
 const chatIcon = assetUrl("images/ChatIconWhite.svg");
 const requestAllianceIcon = assetUrl("images/AllianceIconWhite.svg");
 const breakAllianceIcon = assetUrl("images/TraitorIconWhite.svg");
 const targetIcon = assetUrl("images/TargetIconWhite.svg");
-const boatIcon = assetUrl("images/BoatIconWhite.svg");
 const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
 const soldierIcon = assetUrl("images/SoldierIcon.svg");
 
