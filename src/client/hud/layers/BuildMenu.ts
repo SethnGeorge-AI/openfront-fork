@@ -33,11 +33,11 @@ import {
   cityIcon,
   defensePostIcon,
   factoryIcon,
-  hydrogenBombIcon,
   mirvIcon,
   missileSiloIcon,
   portIcon,
   samLauncherIcon,
+  wallsIcon,
   warshipIcon,
 } from "../HotbarIcons";
 const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
@@ -64,13 +64,6 @@ const buildTable: BuildItemDisplay[][] = [
       icon: mirvIcon,
       description: "build_menu.desc.mirv",
       key: "unit_type.mirv",
-      countable: false,
-    },
-    {
-      unitType: UnitType.HydrogenBomb,
-      icon: hydrogenBombIcon,
-      description: "build_menu.desc.hydrogen_bomb",
-      key: "unit_type.hydrogen_bomb",
       countable: false,
     },
     {
@@ -106,6 +99,13 @@ const buildTable: BuildItemDisplay[][] = [
       icon: defensePostIcon,
       description: "build_menu.desc.defense_post",
       key: "unit_type.defense_post",
+      countable: true,
+    },
+    {
+      unitType: UnitType.Walls,
+      icon: wallsIcon,
+      description: "build_menu.desc.walls",
+      key: "unit_type.walls",
       countable: true,
     },
     {

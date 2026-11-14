@@ -1902,7 +1902,8 @@ export class InputHandler {
       { key: "buildMissileSilo", type: UnitType.MissileSilo },
       { key: "buildSamLauncher", type: UnitType.SAMLauncher },
       { key: "buildAtomBomb", type: UnitType.AtomBomb },
-      { key: "buildHydrogenBomb", type: UnitType.HydrogenBomb },
+      // The old hydrogen bomb key now builds Stone Walls (medieval theme).
+      { key: "buildHydrogenBomb", type: UnitType.Walls },
       { key: "buildWarship", type: UnitType.Warship },
       { key: "buildMIRV", type: UnitType.MIRV },
     ];

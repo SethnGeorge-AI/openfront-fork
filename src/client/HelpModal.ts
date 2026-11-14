@@ -1186,11 +1186,11 @@ export class HelpModal extends BaseModal {
                   </tr>
                   <tr class="bg-white/5 hover:bg-white/10 transition-colors">
                     <td class="py-3 ps-4 border-b border-white/5 font-medium">
-                      ${translateText("unit_type.hydrogen_bomb")}
+                      ${translateText("unit_type.walls")}
                     </td>
                     <td class="py-3 border-b border-white/5">
                       <img
-                        src=${unitIconUrl("Hydrogen Bomb")}
+                        src=${structureIconUrl("Walls")}
                         class="w-8 h-8 scale-75 origin-left"
                       />
                     </td>

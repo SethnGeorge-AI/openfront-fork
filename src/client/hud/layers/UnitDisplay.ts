@@ -37,11 +37,11 @@ import {
   defensePostIcon,
   factoryIcon,
   goldCoinIcon,
-  hydrogenBombIcon,
   mirvIcon,
   missileSiloIcon,
   portIcon,
   samLauncherIcon,
+  wallsIcon,
   warshipIcon,
 } from "../HotbarIcons";
 import { TutorialHighlight, TutorialHighlightEvent } from "../Tutorial";
@@ -561,11 +561,12 @@ export class UnitDisplay extends LitElement implements Controller {
     switch (item) {
       case UnitType.AtomBomb:
       case UnitType.HydrogenBomb:
-      case UnitType.MIRV:
         return (
           this.cost(item) <= (player?.gold() ?? 0n) &&
           (player?.units(UnitType.MissileSilo).length ?? 0) > 0
         );
+      case UnitType.MIRV: // Plague: no trebuchet needed
+        return this.cost(item) <= (player?.gold() ?? 0n);
       case UnitType.Warship:
         return (
           this.cost(item) <= (player?.gold() ?? 0n) &&
@@ -700,10 +701,11 @@ export class UnitDisplay extends LitElement implements Controller {
               this.getHotkey("buildAtomBomb", "Digit8"),
             )}
             ${this.renderUnitItem(
-              hydrogenBombIcon,
+              wallsIcon,
               null,
-              UnitType.HydrogenBomb,
-              "hydrogen_bomb",
+              UnitType.Walls,
+              "walls",
+              // The old hydrogen bomb slot (keybind name kept for saved keys).
               this.getHotkey("buildHydrogenBomb", "Digit9"),
             )}
             ${this.renderUnitItem(
