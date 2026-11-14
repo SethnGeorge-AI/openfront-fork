@@ -35,6 +35,14 @@ const TICKS_PER_CLUSTER_CALC = 20;
 
 const CLUSTER_SURROUNDED = 1;
 
+type TerritoryAreas = {
+  clusterSizes: Int32Array;
+  clusterTileTIds: Int32Array[];
+  territoryAreas: number[];
+  territoryFallout: boolean[];
+  maxTerritoryArea: number;
+};
+
 export class PlayerExecution implements Execution {
   private ticksPerClusterCalc = TICKS_PER_CLUSTER_CALC;
 
@@ -149,7 +157,12 @@ export class PlayerExecution implements Execution {
       return;
     }
 
-    const cutOff = this.player.cutOffTiles();
+    // The count is from the last supply pass; land lost since can leave it
+    // above the tiles owned.
+    const cutOff = Math.min(
+      this.player.cutOffTiles(),
+      this.player.numTilesOwned(),
+    );
     if (ticks % SUPPLY_DRAIN_INTERVAL === 0 && cutOff > 0) {
       this.player.removeTroops(
         Math.floor(
@@ -210,6 +223,7 @@ export class PlayerExecution implements Execution {
     // Perf: We fuse bounds calculations into the initial DFS flood, returning packed Int32Array bounds
     // instead of scanning every TileRef and allocating hundreds of Object {min, max} Cells.
     const { clusters, boxes } = this.calculateClusters();
+    const tilesBefore = this.player.numTilesOwned();
 
     if (clusters.length === 0) {
       this.player.largestClusterBoundingBox = null;
@@ -299,19 +313,30 @@ export class PlayerExecution implements Execution {
       areas?.maxTerritoryArea ?? 0,
     );
 
-    this.updateSupply(clusters, largestIndex, clusterRemoved);
+    this.updateSupply(
+      clusters,
+      boxes,
+      largestIndex,
+      clusterRemoved,
+      areas,
+      this.player.numTilesOwned() !== tilesBefore,
+    );
   }
 
   /**
    * Marks the player's land cut off when it cannot reach a supply source
    * through its own tiles (8-way, as the clusters connect). With no source at
-   * all, the largest cluster's land counts as supplied. Clusters hold border
-   * tiles only, so each verdict is flooded into the land behind them.
+   * all, the largest remaining cluster's land counts as supplied. Clusters
+   * hold border tiles only, so each verdict is flooded into the land behind
+   * them.
    */
   private updateSupply(
     clusters: readonly TileRef[][],
+    boxes: Int32Array,
     largestIndex: number,
     clusterRemoved: Uint8Array,
+    areas: TerritoryAreas | null,
+    landChanged: boolean,
   ): void {
     let remaining = 0;
     for (let i = 0; i < clusters.length; i++) {
@@ -319,14 +344,32 @@ export class PlayerExecution implements Execution {
     }
     // One cluster bounds one piece of land, which holds any source: all
     // supplied. Skips the flood in the common case.
-    if (remaining <= 1 && this.player.cutOffTiles() === 0) return;
+    const wasClear = this.player.cutOffTiles() === 0;
+    if (remaining <= 1 && wasClear) return;
 
     const seeds: TileRef[] = [];
     for (const u of this.player.units(SUPPLY_TYPES)) {
       if (isSupplySource(u, this.config)) seeds.push(u.tile());
     }
-    if (seeds.length === 0 && !clusterRemoved[largestIndex]) {
-      seeds.push(...clusters[largestIndex]);
+    if (seeds.length === 0) {
+      const i =
+        clusterRemoved[largestIndex] && areas !== null
+          ? this.findLargestClusterIndex(
+              clusters,
+              boxes,
+              areas.clusterSizes,
+              clusterRemoved,
+            )
+          : largestIndex;
+      if (i >= 0 && !clusterRemoved[i]) seeds.push(...clusters[i]);
+    }
+    // This pass's territory ids are stale once it has annexed land.
+    if (
+      areas !== null &&
+      !landChanged &&
+      this.updateSupplyByPiece(clusters, clusterRemoved, areas, seeds)
+    ) {
+      return;
     }
 
     const map = this.map;
@@ -341,7 +384,7 @@ export class PlayerExecution implements Execution {
       true,
       (t) => map.ownerID(t) === mySmallID,
     );
-    for (const t of supplied) this.mg.setCutOff(t, false);
+    if (!wasClear) for (const t of supplied) this.mg.setCutOff(t, false);
 
     const unsupplied = (t: TileRef) =>
       visited[t] !== suppliedGen && map.ownerID(t) === mySmallID;
@@ -359,6 +402,97 @@ export class PlayerExecution implements Execution {
       cutOff += tiles.length;
     }
     this.player.setCutOffTiles(cutOff);
+  }
+
+  /**
+   * The full pass's result without flooding the largest piece of land, which
+   * holds most of the tiles. The remaining clusters and the 4-way territories
+   * they border group into the 8-way pieces the full pass floods: a diagonal
+   * contact between two territories puts both tiles in one cluster. Every
+   * other piece is flooded and is supplied when it holds a seed; the largest
+   * is supplied when some seed lies outside them. Returns false, having
+   * changed nothing, when the largest may still hold cut-off bits.
+   */
+  private updateSupplyByPiece(
+    clusters: readonly TileRef[][],
+    clusterRemoved: Uint8Array,
+    areas: TerritoryAreas,
+    seeds: readonly TileRef[],
+  ): boolean {
+    const n = clusters.length;
+    const parent = new Int32Array(n);
+    for (let i = 0; i < n; i++) parent[i] = i;
+    const find = (i: number): number => {
+      while (parent[i] !== i) {
+        parent[i] = parent[parent[i]];
+        i = parent[i];
+      }
+      return i;
+    };
+    const firstCluster = new Int32Array(areas.territoryAreas.length).fill(-1);
+    for (let i = 0; i < n; i++) {
+      if (clusterRemoved[i]) continue;
+      for (const tId of areas.clusterTileTIds[i]) {
+        if (tId === 0) return false;
+        const f = firstCluster[tId];
+        if (f < 0) firstCluster[tId] = i;
+        else parent[find(i)] = find(f);
+      }
+    }
+    const pieceArea = new Float64Array(n);
+    for (let tId = 1; tId < firstCluster.length; tId++) {
+      if (firstCluster[tId] >= 0) {
+        pieceArea[find(firstCluster[tId])] += areas.territoryAreas[tId];
+      }
+    }
+    // A piece is 8-connected, so one of its tiles floods all of it.
+    const pieceStarts = new Map<number, TileRef[]>();
+    let largest = -1;
+    for (let i = 0; i < n; i++) {
+      if (clusterRemoved[i]) continue;
+      const root = find(i);
+      if (pieceStarts.has(root)) continue;
+      pieceStarts.set(root, [clusters[i][0]]);
+      if (largest < 0 || pieceArea[root] > pieceArea[largest]) largest = root;
+    }
+
+    const map = this.map;
+    const mySmallID = this.player.smallID();
+    const owned = (t: TileRef) => map.ownerID(t) === mySmallID;
+    const visited = this.traversalState().visited;
+    const firstGen = this.bumpGenerations(pieceStarts.size + 1);
+    let gen = firstGen;
+    const flooded: { tiles: TileRef[]; supplied: boolean }[] = [];
+    let bitsBefore = 0;
+    for (const [root, starts] of pieceStarts) {
+      if (root === largest) continue;
+      const g = gen++;
+      const tiles = this.floodFillWithGen(g, visited, starts, true, owned);
+      for (const t of tiles) if (map.isCutOff(t)) bitsBefore++;
+      flooded.push({ tiles, supplied: seeds.some((s) => visited[s] === g) });
+    }
+    const largestSupplied = seeds.some(
+      (s) => owned(s) && (visited[s] < firstGen || visited[s] >= gen),
+    );
+    // The count is the bits set at the last pass; bits are only cleared
+    // since, so when the other pieces hold them all the largest holds none.
+    if (largestSupplied && bitsBefore !== this.player.cutOffTiles()) {
+      return false;
+    }
+
+    let cutOff = 0;
+    for (const { tiles, supplied } of flooded) {
+      for (const t of tiles) this.mg.setCutOff(t, !supplied);
+      if (!supplied) cutOff += tiles.length;
+    }
+    if (!largestSupplied) {
+      const starts = pieceStarts.get(largest) ?? [];
+      const tiles = this.floodFillWithGen(gen, visited, starts, true, owned);
+      for (const t of tiles) this.mg.setCutOff(t, true);
+      cutOff += tiles.length;
+    }
+    this.player.setCutOffTiles(cutOff);
+    return true;
   }
 
   private executeSecondaryPass(
@@ -537,13 +671,7 @@ export class PlayerExecution implements Execution {
     return metFallout;
   }
 
-  private floodTerritoryAreas(clusters: readonly TileRef[][]): {
-    clusterSizes: Int32Array;
-    clusterTileTIds: Int32Array[];
-    territoryAreas: number[];
-    territoryFallout: boolean[];
-    maxTerritoryArea: number;
-  } {
+  private floodTerritoryAreas(clusters: readonly TileRef[][]): TerritoryAreas {
     const map = this.map;
     const mySmallID = this.player.smallID();
     const clusterSizes = new Int32Array(clusters.length);
@@ -600,10 +728,14 @@ export class PlayerExecution implements Execution {
     clusters: readonly TileRef[][],
     boxes: Int32Array,
     clusterSizes: Int32Array,
+    skip?: Uint8Array,
   ): number {
-    let largestIndex = 0;
-    for (let i = 1; i < clusters.length; i++) {
-      if (clusterSizes[i] > clusterSizes[largestIndex]) {
+    let largestIndex = -1;
+    for (let i = 0; i < clusters.length; i++) {
+      if (skip?.[i]) continue;
+      if (largestIndex < 0) {
+        largestIndex = i;
+      } else if (clusterSizes[i] > clusterSizes[largestIndex]) {
         largestIndex = i;
       } else if (clusterSizes[i] === clusterSizes[largestIndex]) {
         const curBoxArea =
