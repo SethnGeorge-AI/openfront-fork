@@ -278,6 +278,7 @@ export class Config {
         break;
       case UnitType.DefensePost:
       case UnitType.Walls:
+      case UnitType.Fort:
         info = { constructionDuration: this.instantBuild() ? 0 : 5 * 10 };
         break;
       case UnitType.SAMLauncher:

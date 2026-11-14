@@ -1662,6 +1662,7 @@ export class PlayerImpl implements Player {
       case UnitType.DefensePost:
       case UnitType.Walls:
       case UnitType.Hospital:
+      case UnitType.Fort:
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:

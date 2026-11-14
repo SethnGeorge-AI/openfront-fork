@@ -114,6 +114,8 @@ export interface UnitParamsMap {
 
   [UnitType.Hospital]: Record<string, never>;
 
+  [UnitType.Fort]: Record<string, never>;
+
   [UnitType.MissileSilo]: Record<string, never>;
 
   [UnitType.DefensePost]: Record<string, never>;

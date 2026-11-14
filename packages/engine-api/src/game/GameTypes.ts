@@ -211,6 +211,7 @@ export enum UnitType {
   Capital = "Capital",
   Walls = "Walls",
   Hospital = "Hospital",
+  Fort = "Fort",
 }
 
 export enum TrainType {
@@ -243,6 +244,7 @@ export const Structures = unitTypeGroup([
   UnitType.Capital,
   UnitType.Walls,
   UnitType.Hospital,
+  UnitType.Fort,
 ] as const);
 
 export const BuildMenus = unitTypeGroup([

@@ -42,6 +42,7 @@ export function requiredCapitalTier(type: UnitType): number {
     case UnitType.Port:
     case UnitType.Walls:
     case UnitType.Hospital:
+    case UnitType.Fort:
       return 2;
     case UnitType.SAMLauncher:
     case UnitType.MissileSilo:
