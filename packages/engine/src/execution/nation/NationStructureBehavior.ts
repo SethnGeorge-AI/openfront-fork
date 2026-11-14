@@ -219,6 +219,8 @@ const DEFENSE_POST_SAMPLE_ATTEMPTS = 150;
 // A Fort for land with no supply source this close; at most one per this many tiles.
 const FORT_FAR_RANGE = 40;
 const FORT_TILES_PER_FORT = 150;
+// Cut-off land below this share of the territory isn't worth a Fort yet.
+const FORT_MIN_CUT_OFF_SHARE = 0.05;
 
 // Reusable neighbor buffer for hot loops; the simulation is single-threaded.
 const NEIGHBOR_SCRATCH: TileRef[] = [0, 0, 0, 0];
@@ -413,10 +415,10 @@ export class NationStructureBehavior {
   /**
    * Builds a Fort when land is cut off from supply, or a sampled tile has no
    * supply source within FORT_FAR_RANGE. Capped at one per FORT_TILES_PER_FORT
-   * tiles (at least one), and only one under construction at a time, since
+   * tiles (at least one), and only one under construction at a time, and only with a City's price to spare (so Forts never delay saving for one), since
    * cut-off land stays cut off until the Fort stands.
    */
-  private maybeBuildFort(cutOffOnly: boolean): boolean {
+  private maybeBuildFort(): boolean {
     const game = this.game;
     const player = this.player;
     if (game.config().isUnitDisabled(UnitType.Fort)) return false;
@@ -428,17 +430,17 @@ export class NationStructureBehavior {
     if (forts.some((f) => f.isUnderConstruction())) return false;
 
     let tiles: TileRef[];
-    if (player.cutOffTiles() > 0) {
+    if (
+      player.cutOffTiles() >=
+      player.numTilesOwned() * FORT_MIN_CUT_OFF_SHARE
+    ) {
       tiles = [];
       for (const t of player.tiles()) {
         if (!game.isCutOff(t)) continue;
         tiles.push(t);
         if (tiles.length >= 25) break;
       }
-    } else if (
-      cutOffOnly ||
-      game.config().gameConfig().difficulty === Difficulty.Easy
-    ) {
+    } else if (game.config().gameConfig().difficulty === Difficulty.Easy) {
       return false;
     } else {
       // Without any source the nation needs a City, not a Fort.
@@ -451,7 +453,10 @@ export class NationStructureBehavior {
           ),
       );
     }
-    if (tiles.length === 0 || player.gold() < this.cost(UnitType.Fort))
+    if (
+      tiles.length === 0 ||
+      player.gold() < this.cost(UnitType.Fort) + this.cost(UnitType.City)
+    )
       return false;
     for (const t of tiles) {
       if (!player.canBuild(UnitType.Fort, t)) continue;
@@ -716,10 +721,6 @@ export class NationStructureBehavior {
       return true;
     }
 
-    if (this.maybeBuildFort(true)) {
-      return true;
-    }
-
     // Build order for non-city structures (priority order)
     const buildOrder: UnitType[] = [
       UnitType.Port,
@@ -771,8 +772,8 @@ export class NationStructureBehavior {
       return true;
     }
 
-    // Lowest priority: economy first, then forts for far-flung land.
-    return this.maybeBuildFort(false);
+    // Lowest priority: economy first, then Forts for cut-off or far-flung land.
+    return this.maybeBuildFort();
   }
 
   /** Climb a capital tier when affordable, keeping at least one city per tier. */

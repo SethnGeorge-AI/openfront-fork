@@ -43,13 +43,13 @@ describe("nations use supply", () => {
     executeTicks(game, 12);
     expect(n.cutOffTiles()).toBeGreaterThan(0);
     const behavior = new NationStructureBehavior(new PseudoRandom(1), game, n);
-    (behavior as any).maybeBuildFort(true);
+    (behavior as any).maybeBuildFort();
     executeTicks(game, 5);
     const forts = n.units(UnitType.Fort);
     expect(forts).toHaveLength(1);
     expect(game.isCutOff(forts[0].tile())).toBe(true);
     // One at a time, and none when nothing is cut off.
-    expect((behavior as any).maybeBuildFort(true)).toBe(false);
+    expect((behavior as any).maybeBuildFort()).toBe(false);
   });
 
   test("a nation with nothing cut off and a source nearby builds no Fort", async () => {
@@ -57,7 +57,7 @@ describe("nations use supply", () => {
     n.buildUnit(UnitType.City, game.ref(18, 10), {});
     executeTicks(game, 12);
     const behavior = new NationStructureBehavior(new PseudoRandom(1), game, n);
-    expect((behavior as any).maybeBuildFort(false)).toBe(false);
+    expect((behavior as any).maybeBuildFort()).toBe(false);
   });
 
   test("a nation with land far from any source builds a Fort there", async () => {
@@ -67,7 +67,7 @@ describe("nations use supply", () => {
     const behavior = new NationStructureBehavior(new PseudoRandom(1), game, n);
     let built = false;
     for (let i = 0; i < 20 && !built; i++)
-      built = (behavior as any).maybeBuildFort(false);
+      built = (behavior as any).maybeBuildFort();
     expect(built).toBe(true);
     executeTicks(game, 5);
     const [fort] = n.units(UnitType.Fort);
