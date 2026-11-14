@@ -1,210 +1,209 @@
 # Graph Report - openfront-fork  (2026-11-14)
 
 ## Corpus Check
-- 2097 files · ~2,803,985 words
+- 2105 files · ~2,809,279 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 568 file(s) not represented in the graph (top: .bin 464, .glsl 76, (none) 14)
 
 ## Summary
-- 25667 nodes · 69143 edges · 762 communities (653 shown, 109 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 6038 edges (avg confidence: 0.86)
+- 25731 nodes · 69417 edges · 801 communities (678 shown, 123 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 6086 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0807a32f`
+- Built from commit: `4ef0a641`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- GameImpl.ts
-- ApiUserMeLogout.test.ts
+- PseudoRandom
+- Team
 - GameTypes.ts
-- GameImpl
-- MultiTabModal
-- .on
+- client/ServerList.ts
+- GameUpdates.ts
+- state
 - Player
 - Config
 - Unit
 - name-pass/index.ts
-- LeaderboardPlayerList.ts
-- translateText
-- PseudoRandom
+- UnitDisplay
+- AccountModal
+- ReplayPlayerView
 - PlayerImpl
 - FeaturedStream
-- ResolvedCosmetic
+- FakeIntersectionObserver
 - vitest
-- Cosmetics.ts
-- Main.ts
+- Api.ts
+- BootInterrupts.ts
 - GameServer
 - RenderSettings
-- DetailedGameViewModal.ts
-- PathFinder.ts
-- GameView
-- Schemas.ts
-- SharedUtil.ts
-- GPURenderer
-- GameMapType
-- UserSettings
-- PseudoRandom
-- LocalProcessing.ts
-- types/index.ts
-- NationAttackBehavior.ts
-- ClanShared.ts
-- ReplayFrameBuilder
-- PlayerInfoOverlay.ts
-- AudioMixer.ts
-- RosterLevelBadge.test.ts
 - Worker.ts
-- ScriptedGame.ts
-- ApiSchemas.ts
-- TribesPanel
-- PlayerID
-- LobbySocket.ts
-- Payments.ts
-- NameBoxCalculatorPerf.ts
-- GameRunner.ts
-- ClientGameRunner.ts
-- HostedLobbyListing.test.ts
-- MapPicker
-- ReplayPlayerView
-- GamePreviewBuilder.ts
-- ClanDonateDialog
-- Privilege.ts
-- Landmark
-- components/LevelBadge.ts
-- GraphicsAdvancedSettings
-- WinModal.ts
-- .renderGameplaySettings
-- GameInfoView
-- GameUpdates.ts
-- AccountSettingsPanel
-- ProfileProgression.ts
-- RadialMenuElements.ts
-- dependencies
-- ZbContext
-- AccountModal
-- UnitDisplay.ts
-- PreviewAnimationTicker
-- ClanApi.ts
-- NavAccountMenu.ts
-- ClanBoostDialog
+- PathFinder.ts
+- PlayerView
+- Schemas.ts
+- LobbyTeamView
+- RadialMenu
+- GameMapType
+- UserSettingModal
+- PseudoRandom
+- UnitImpl
+- types/index.ts
+- UserSettings
 - Main.ts
+- RailType
+- PlayerInfoOverlay
+- AudioMixer.ts
+- ClanShared.ts
+- LobbyQueue.test.ts
+- ProvisionalXpAtDeath.ts
+- ApiSchemas.ts
+- LobbyCard.ts
+- JoinLobbyModal
+- SteamLink.ts
+- ClanModalTestUtils.ts
+- NameBoxCalculatorPerf.ts
+- ClanDonationsView.ts
+- ProvisionalProgress.ts
+- HostedLobbyListing.test.ts
+- .x
+- ReplayViewer.ts
+- TransportReconnect.test.ts
+- RadialMenuElements.ts
+- .renderGameplaySettings
+- FfaTier.ts
+- ClanDetailView
+- DetailedGameViewModal.ts
+- GameXpPanel.ts
+- ClanApi.ts
+- GameInfoView
+- GameUpdateType
+- RosterLevelBadge.test.ts
+- dependencies
+- StatsColumns.ts
+- LegendCeremony
+- NavAccountMenu
+- RewardTrack
+- EventBus
+- SAMRadiusPass
+- HostedLobbyListing.test.ts
+- PlayerGameHistoryView.ts
+- ClanBoostDialog
+- game.mjs
 - package.json
 - StatsSchemas.ts
-- OModal
 - PublicAssetManifest.ts
-- ProvisionalProgress.ts
-- .dispose
-- TileSet
-- SAMRadiusPass
-- AttackImpl
+- UsernameInput.ts
+- MapPicker
+- DoomsdayClockExecution.test.ts
+- AccountSettingsPanel
+- ClanDonateDialog
 - TransformHandler
 - ClientRenderPipelinePerf.test.ts
 - EffectPreview.ts
 - BuildPreviewController
-- EngineConfig
+- TutorialPanel
 - BuildPreviewControllerPerf.ts
-- ParabolaUniversalPathFinder
-- MapPlaylist.ts
-- ProvisionalXpAtDeath.ts
+- Privilege.ts
+- MapPlaylist
+- translateText
 - CosmeticPreviewRenderer
-- AllPlayersStats
-- FullGamePerf.ts
-- clanFetch
+- MutableAlliance
+- FfaRatingPanel.ts
+- .dispose
 - EntitySchema.ts
-- ClanDonationsView.ts
-- ClanModalTestUtils.ts
-- IntentAuthorization.test.ts
+- GameConfigSettings
+- ProfileCard
+- WorkerClient
 - LobbyPlayerView.badgeFill.test.ts
-- GameUpdateType
-- LobbyTeamView
-- UsernameInput
-- WinModal.test.ts
+- UpdateRegister.test.ts
+- TurnstileToken.ts
+- ClientEnv
+- CreatorCodePanel
 - SinglePlayerModal
 - HomepagePromos.test.ts
 - FakePlayer
-- ClanGameHistoryView
+- TribesPanel
 - FakeIntersectionObserver
 - issue-lifecycle/github.ts
 - AdForensics.ts
-- TileRef
-- LocalServer.ts
-- PokiSDK
-- ClanMemberSearchPagination.test.ts
-- PrestigeFlow.ts
+- DesktopRelease.ts
+- SettingToggle
+- UsernameInput
+- FxSpritePass
+- WinModal.ts
 - rules.ts
 - scripts
 - Telemetry.ts
-- CreatorCodePanel
-- ReplayViewer
+- ClanBrowseView.ts
+- JoinLobbyModal.ts
 - LeaderboardPlayerList
-- ReplayStore.ts
+- AStarWaterHierarchical
 - ClientGameRunner.ts
 - client.js
-- LayerBoundaries.test.ts
+- GameHealthIndicators
 - rules
 - FriendsList
 - AdGatekeeper
-- SubscriptionPanel
+- RailroadPass
 - Map Data
 - TranslationSystem.test.ts
-- NationCreation.ts
+- PlayerLike
 - RankType
-- LobbyPresets.ts
-- ClanStatsBreakdown.ts
-- ClanBrowseView.ts
+- CosmeticSchemas.ts
+- PackedUnitUpdates.ts
+- PackedUnitUpdateDecoder
 - env
 - map_generator.go
 - HomepagePromos
-- zbin — compact binary serialization for zod schemas
-- LegendCeremony
-- PackedUnitUpdates.ts
+- LeaderboardFfaRankTabs.test.ts
+- EffectEditorState.ts
+- LobbySocket.ts
 - env
 - SavedGamesPanel
 - PlayerStatsSummary.ts
-- ClanModal
-- .player
-- NavNotificationsStore
+- IntentAuthorization.test.ts
+- TileRef
+- PokiSDK
 - ViverseSDK
 - SendResourceModal
-- PlayerProfileModal
+- GamePreviewBuilder.ts
 - WinModalProvisionalXp.test.ts
-- AdminBotRoutes.ts
+- ClanStatsBreakdown.ts
 - PlayerRow
-- SettingsModal
-- GraphicsPresetSelector.ts
-- PackedUnitUpdateDecoder
-- WaterNukeRebuildPerf.ts
-- NavNotificationsController
-- HostLobbyModal
-- steps
-- NukeTrajectoryPass
-- UnitView
-- ClanManageView
 - NavUtilityIcons
-- WinModalXp.test.ts
+- GraphicsPresetSelector.ts
+- zbin — compact binary serialization for zod schemas
+- WaterNukeRebuildPerf.ts
+- src/index.ts
 - benchmark/run.ts
+- steps
+- runInterrupt
+- UnitView
+- LocalServer
+- ensureServerList
+- DetailedGameViewModal
+- .width
 - labyrinth/manifest.json
-- WinCheckExecution
+- SocketIngress.ts
 - PlayerStatsTreeView
-- GameConfigSettings
+- FriendsList.ts
 - Medieval theme — design
-- AtlasMap.ts
+- AtlasMap
 - PerformanceOverlay
-- EndGameUpdatePerf.ts
-- TransportReconnect.test.ts
-- ControlPanel
+- FetchGameMapLoader
+- RailAdapter
+- SteamLinkModal.test.ts
 - with
 - GlobalDomTeardown.test.ts
-- Matchmaking.test.ts
+- LeaderboardClanTable
 - choppingblock/manifest.json
 - madagascar/manifest.json
-- SaleBanner
-- CreatorCodePanel.test.ts
-- GameMap
-- game.mjs
+- ClanModal
+- UserMeResponse
+- AbstractGraph
+- contained.mjs
 - PlayerStats
-- HeadsUpMessage
+- LayerBoundaries.test.ts
 - babelmandebstrait/manifest.json
 - baikal/manifest.json
 - baikalnukewars/manifest.json
@@ -214,8 +213,7 @@
 - morethanluck/manifest.json
 - vietnam/manifest.json
 - CrazyGamesSDK
-- PokiSDK.ts
-- CreatorCode.ts
+- ClanBansView
 - ZbDecodeError
 - aegean/manifest.json
 - beringsea/manifest.json
@@ -232,12 +230,12 @@
 - straitofhormuz/manifest.json
 - surrounded/manifest.json
 - taiwanstrait/manifest.json
-- DeleteAccountDialog
-- SteamHandoffModal
-- ServerEnv
+- HostLobbyModal
+- ListLobbyDialog
+- ServerEnv.ts
 - genStructureAtlas.ts
 - properties
-- GptSlot
+- NavNotificationsStore
 - hardening.test.ts
 - archipelagosea/manifest.json
 - branchingpaths/manifest.json
@@ -251,8 +249,8 @@
 - warshipwarship/manifest.json
 - world4000/manifest.json
 - resources/maps/world/manifest.json
-- ref_path
-- PlayerStatsTree.ts
+- LangSelector
+- generate.ts
 - updates
 - africa/manifest.json
 - alps/manifest.json
@@ -295,12 +293,12 @@
 - world10000/manifest.json
 - worldinverted/manifest.json
 - DesktopPresence.ts
-- FriendsList.ts
-- ReplayControls
-- HelpModal
+- GraphicsAdvancedSettings
+- FeaturedStream.ts
+- TokenLoginModal
 - codegen.go
 - properties
-- .start
+- StreamsFeed.ts
 - shared/package.json
 - achiran/manifest.json
 - amazonriver/manifest.json
@@ -359,18 +357,18 @@
 - yellowsea/manifest.json
 - yenisei/manifest.json
 - zealandia/manifest.json
-- NukeTrajectoryPerf.ts
+- PlayerGameHistoryView
 - LobbyPresetControls
-- LangSelector
-- fx-pass/index.ts
-- MapConsistency.test.ts
-- debug/index.ts
+- SettingsModal
+- Tag
+- EngineConfig
+- MultiTabModal
 - Players
 - zb.ts
 - close
 - madagascar/info.json
 - TrainStation
-- OButton
+- SinglePlayerModal.ts
 - didier/manifest.json
 - mars/manifest.json
 - onion/manifest.json
@@ -383,7 +381,7 @@
 - tourney3/manifest.json
 - tourney4/manifest.json
 - yangtzeriver/manifest.json
-- RailroadPass
+- GPURenderer
 - review
 - has-milestone
 - babelmandebstrait/info.json
@@ -392,11 +390,11 @@
 - labyrinth/info.json
 - vietnam/info.json
 - SnapshotCodec.ts
-- Tag
-- TurnstileToken.ts
-- PlayPageTopBar.test.ts
-- SaleCountdown
-- LeaderboardClanTable
+- MapGenerator
+- ReplayControls.ts
+- GoldRateTracker
+- AStarAdapter
+- split-packages/run.ts
 - deploy
 - with
 - aegean/info.json
@@ -409,11 +407,11 @@
 - newzealand/info.json
 - taiwanstrait/info.json
 - items
-- PatternPreviewCanvas
-- ContinueGameModal
-- LeaderboardModal
-- PokiBridge.ts
-- MarketingConsentToast
+- NukeTrajectoryPerf.ts
+- PokiSDK.ts
+- DeleteAccountDialog
+- MapConsistency.test.ts
+- state
 - GeneratorLogger
 - archipelagosea/info.json
 - beringstrait/info.json
@@ -426,8 +424,8 @@
 - straitofgibraltar/info.json
 - straitofhormuz/info.json
 - engine/package.json
-- ColumnPicker
-- FeaturedStream.ts
+- ConnectedComponents
+- DiffPlayerUpdatePerf.ts
 - testdata/maps/giantworldmap/manifest.json
 - testdata/maps/world/manifest.json
 - with
@@ -465,13 +463,13 @@
 - Console
 - issue-lifecycle/package.json
 - pr-gate/package.json
-- LeaderboardTribeTable.ts
-- UserSettingModal.graphics.test.ts
-- SettingSelect
-- state
-- lib.ts
-- .renderStickyUserRow
-- LeaderboardFfaRankTabs.test.ts
+- SubscriptionPanel
+- SteamHandoffModal
+- ToggleInputCard
+- AnalyzeCpuProfile.ts
+- RenderDesktopDescriptor.test.ts
+- SteamNotices.test.ts
+- MenuMusic.test.ts
 - Transport
 - Pathfinding Tests
 - big_plains/manifest.json
@@ -519,13 +517,12 @@
 - venice/info.json
 - yellowsea/info.json
 - type
-- EventBus
+- PokiBridge.ts
 - SettingSlider
-- FakeIntersectionObserver
-- ConfirmDialog
-- PokiSDK.test.ts
+- genAtlasMap.ts
+- PurchaseButton
 - Review Focus
-- check-move.ts
+- StreamingNow.ts
 - run
 - deploy.yml
 - steps
@@ -565,19 +562,19 @@
 - yangtzeriver/info.json
 - yenisei/info.json
 - sortImports
-- IdentityTokenCard
-- DoomsdayClockExecution.test.ts
-- FriendsList.notifications.test.ts
-- closure.ts
-- InGamePromo
-- InventoryLoadoutMenu
-- WinModal
-- GameUpdates.ts
-- GameMetrics
-- LinkResult.test.ts
+- .executeNextTick
 - StreamsFeed
-- FriendEntry
-- JoinLobbyModal
+- Tick
+- OButton
+- SharedStyles.ts
+- HelpModal
+- EmojiMessage
+- GameUpdates.ts
+- FfaTierBadge.ts
+- AtlasMap.ts
+- LeaderboardModal
+- NavNotificationsController
+- NukeSeveredAnnexation.test.ts
 - env
 - deploy-blue
 - brainrot/info.json
@@ -591,26 +588,26 @@
 - engine-api/package.json
 - engine-lib/package.json
 - TerrainSearchMap
-- PlayerProgress.test.ts
+- ClientTickPerf.ts
 - resources/manifest.json
-- SharedStyles.ts
-- MenuMusic.test.ts
-- ClanBansView
-- SteamLinkModal.test.ts
-- FakeIntersectionObserver
-- NavUtilityIcons.notifications.test.ts
-- IOSAddToHomeScreenBanner
+- PokiSDK.test.ts
+- TransportConnectionRefused.test.ts
+- Multi-Server Architecture — Implementation Plan
+- PurchaseNudgeModal
+- CLAUDE.md
+- Review Focus
+- .reset
 - range.sh
 - with
 - didierfrance/info.json
 - dyslexdria/info.json
 - milkyway/info.json
-- ClanBoostDialog.test.ts
-- FakeIntersectionObserver
-- FakeIntersectionObserver
+- PlayPageTopBar.test.ts
+- PlayerProgress.test.ts
+- Review Focus
 - Review Focus
 - OnboardingOverlay.ts
-- cut.ts
+- MatchmakingModal
 - processMap
 - build-deploy.sh script
 - /release <branch>
@@ -627,12 +624,12 @@
 - thebox/info.json
 - titan/info.json
 - tutorial/info.json
-- ToggleInputCard
+- Packages
 - zbin/package.json
-- StreamingNow
-- UnitImpl
+- EquippedCosmeticsRow.ts
+- Worker.worker.ts
 - DesktopNavBar
-- pathfinding.ts
+- FakePlayer
 - /release-notes <range>
 - commits.sh
 - jobs
@@ -648,30 +645,30 @@
 - engine-api/tsconfig.json
 - MobileNavBar
 - engine/tsconfig.json
-- GUI.test.ts
-- TokenLoginModal
-- RailNetworkImpl
-- ListLobbyDialog
-- PurchaseNudgeModal
+- InGameSettingsMenu.test.ts
+- Supply and encirclement — design
+- .renderStickyUserRow
+- ReplayControls
+- ApiTribeLeaderboard.test.ts
 - ByteWriter
 - DifficultyDisplay
 - RelationSmiley.ts
 - client/vite-env.d.ts
-- DifficultyInfo
+- FakeIntersectionObserver
 - cherry-pick-milestone.yml
 - steps
 - engine-lib/tsconfig.json
 - worker/tsconfig.json
-- MainLayout
+- ReachabilityGating.test.ts
 - Lemon Drizzle Cake
 - issue-lifecycle/index.ts
 - Issue Lifecycle
 - issue-lifecycle/tsconfig.json
 - pr-gate/tsconfig.json
 - Divider
-- decl-closure.ts
+- TwitchPlayer
 - ProfileShare
-- ClanCard
+- FakeIntersectionObserver
 - Authentication & Authorization Flow
 - env
 - on
@@ -688,17 +685,17 @@
 - MessageCategory
 - BFS
 - PR Gate
-- EffectsGrid
-- FfaSeason.ts
-- StreamsFeed.ts
-- Review Focus
+- MinHeap
+- WorkerClientInit.test.ts
+- ReplayEntry.ts
+- SoundManager.test.ts
 - FakeWarship
-- WorkerClient
-- PlayerProfileProgressionTab.test.ts
-- FakeWebSocket
-- ClanGameHistoryView.test.ts
-- FakeWebSocket
-- Player
+- FriendsList.notifications.test.ts
+- ClanMapView
+- run-openfront/SKILL.md
+- ContinueGameModal
+- CreatorCodePanel.test.ts
+- StatsImpl
 - update.sh
 - new-contribution-template-clean.md
 - new-contribution-template-examples.md
@@ -710,13 +707,13 @@
 - items
 - special_team_count
 - 🎮 Running the Game
-- imported-names.ts
-- isCompactViewport
-- SettingToggle
-- FakeWebSocket
-- FakePlayer
-- CapIcon
-- PlayerExecution
+- DetailedGameViewModalGatingWiring.test.ts
+- SaleCountdown
+- buildAssetHashes.ts
+- MapManifest.ts
+- ClanBoostDialog.test.ts
+- UsernameInput.test.ts
+- DeployIdentity.test.ts
 - Matchmaking integration harnesses
 - Pathfinding Playground
 - Development Workflow
@@ -724,14 +721,13 @@
 - PULL_REQUEST_TEMPLATE.md
 - format
 - custom_tribes
-- HostLobbyModal.test.ts
 - id
-- .trainType
+- ModalRouter
 - x
 - shared/tsconfig.json
 - zbin/tsconfig.json
-- intToUnitType
-- UserSettingModal
+- PlayerPanel.ts
+- MapLayerController.ts
 - display_name
 - default.ts
 - giantworldmap.ts
@@ -744,69 +740,108 @@
 - glsl.d.ts
 - server/README.md
 - github.com/openfrontio/OpenFrontIO/map-generator
-- .hasNukeState
+- NavUtilityIcons.notifications.test.ts
+- QuickChatExecution
+- SinglePlayerModalSavedGame.test.ts
+- ClientMemoryPerf.ts
+- GoogleTag.ts
+- ClanCard
+- WireSchemas.ts
+- .buildUnit
+- FakeIntersectionObserver
+- FakeIntersectionObserver
+- FakeIntersectionObserver
+- PackedMotionPlanKind
+- FfaSeason.ts
+- Auth.ts
+- UserSettingModal.graphics.test.ts
+- intToUnitType
+- SmoothingWaterTransformer
+- MockGameView
+- GameVersion.ts
+- computeViewHash
+- CreatorCode.ts
+- TerraNulliusImpl
+- NavUtilityIcons.quit.test.ts
 - .hasSamUpgrade
+- MainLayout
 - .hasTrainStation
+- TerritoryProbe
 - .hasTransportShipState
 - .hasWarshipState
 - .isActive
-- WireSchemas.ts
-- TwitchPlayer
-- .lastOwnerID
-- .loaded
-- FakeIntersectionObserver
+- NewLobbyPrompt
+- PlayerReportModal
 - .nukeTargetedBySam
 - .ownerID
 - .reachedTarget
-- GraphicsAdvancedSettings.ts
 - .targetable
-- .transportIsRetreating
+- FakeWebSocket
 - .underConstruction
 - .warshipIsInCombat
 - .warshipStateState
 - .warshipVeterancy
-- NavUtilityIcons.quit.test.ts
+- ReplayPanel
+- Server list v2: the API picks the server, the page comes from the CDN
+- FfaRatingSummary
+- FriendEntry
+- AllocationSampler
+- HeapSnapshotSummary.ts
+- .trainType
+- NationName.test.ts
+- HeapSnapshotRetainers.ts
+- .hasNukeState
+- .lastOwnerID
+- .loaded
+- .transportIsRetreating
+- GameModeSelectorGatingWiring.test.ts
 - SettingNumber
-- TerritoryProbe
+- InsufficientCurrencyDialog
+- GameServerApiCallers.test.ts
+- TradeTrainGolden.test.ts
+- CapIcon
+- PlutoniumIcon
+- UpdateTraefikHostRule.test.ts
+- UsernameVerifiedRoute.test.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `translateText()` - 995 edges
-2. `TileRef` - 715 edges
-3. `Player` - 664 edges
+2. `TileRef` - 723 edges
+3. `Player` - 669 edges
 4. `vitest` - 572 edges
-5. `Game` - 413 edges
-6. `UnitType` - 345 edges
-7. `GameView` - 271 edges
-8. `GameMapType` - 252 edges
-9. `UserSettings` - 250 edges
-10. `lit` - 247 edges
+5. `Game` - 416 edges
+6. `UnitType` - 349 edges
+7. `GameView` - 273 edges
+8. `PlayerInfo` - 252 edges
+9. `GameMapType` - 252 edges
+10. `UserSettings` - 250 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 1: Toggle, Capital unit type, tier rules` --references--> `UnitType`  [INFERRED]
-  docs/superpowers/plans/2026-11-13-capital-tech-tiers.md → packages/engine-api/src/game/GameTypes.ts
-- `Constraints` --references--> `UnitType`  [INFERRED]
-  docs/superpowers/specs/2026-11-13-capital-tech-tiers-design.md → packages/engine-api/src/game/GameTypes.ts
-- `Constraints` --references--> `UnitType`  [INFERRED]
-  docs/superpowers/specs/2026-11-13-medieval-theme-design.md → packages/engine-api/src/game/GameTypes.ts
-- `Task 1: Stone Walls type, tier ladder, Hydrogen Bomb off` --references--> `requiredCapitalTier()`  [INFERRED]
-  docs/superpowers/plans/2026-11-13-medieval-theme.md → packages/engine-lib/src/configuration/CapitalTiers.ts
-- `Task 1: Market at tier 1` --references--> `requiredCapitalTier()`  [INFERRED]
-  docs/superpowers/plans/2026-11-14-market-tiers-caravans.md → packages/engine-lib/src/configuration/CapitalTiers.ts
+- `Approaches considered` --references--> `PlayerExecution`  [INFERRED]
+  docs/superpowers/specs/2026-11-14-supply-encirclement-design.md → packages/engine/src/execution/PlayerExecution.ts
+- `Task 8: Client — lobby toggle, capital, locked and offline UI` --references--> `BuildMenu`  [INFERRED]
+  docs/superpowers/plans/2026-11-13-capital-tech-tiers.md → src/client/hud/layers/BuildMenu.ts
+- `Future (discussed, not built)` --references--> `MasterLobbyService`  [INFERRED]
+  docs/MultiServer.md → src/server/MasterLobbyService.ts
+- `Task 7: Nations upgrade their capital` --references--> `UpgradeStructureExecution`  [INFERRED]
+  docs/superpowers/plans/2026-11-13-capital-tech-tiers.md → packages/engine/src/execution/UpgradeStructureExecution.ts
+- `PR 1 — Widen game-ID validation to `{8,10}` (land early, soak)` --references--> `JoinLobbyModal`  [INFERRED]
+  docs/MultiServer.md → src/client/JoinLobbyModal.ts
 
 ## Import Cycles
 - 2-file cycle: `src/client/ClanModal.ts -> src/client/PlayerProfileModal.ts -> src/client/ClanModal.ts`
 - 2-file cycle: `src/client/GameModeSelector.ts -> src/client/Main.ts -> src/client/GameModeSelector.ts`
-- 2-file cycle: `src/client/components/clan/ClanShared.ts -> src/client/components/clan/ClanStatsBreakdown.ts -> src/client/components/clan/ClanShared.ts`
 - 2-file cycle: `src/client/ClientGameRunner.ts -> src/client/Transport.ts -> src/client/ClientGameRunner.ts`
 - 2-file cycle: `src/client/hud/layers/RadialMenu.ts -> src/client/hud/layers/RadialMenuElements.ts -> src/client/hud/layers/RadialMenu.ts`
 - 2-file cycle: `src/client/hud/layers/ChatIntegration.ts -> src/client/hud/layers/RadialMenuElements.ts -> src/client/hud/layers/ChatIntegration.ts`
+- 2-file cycle: `src/client/components/clan/ClanShared.ts -> src/client/components/clan/ClanStatsBreakdown.ts -> src/client/components/clan/ClanShared.ts`
+- 2-file cycle: `src/client/Api.ts -> src/client/Auth.ts -> src/client/Api.ts`
 - 2-file cycle: `src/client/view/GameView.ts -> src/client/view/UnitView.ts -> src/client/view/GameView.ts`
 - 2-file cycle: `src/client/view/PlayerView.ts -> src/client/view/UnitView.ts -> src/client/view/PlayerView.ts`
 - 2-file cycle: `src/client/view/GameView.ts -> src/client/view/PlayerView.ts -> src/client/view/GameView.ts`
-- 2-file cycle: `src/client/Api.ts -> src/client/Auth.ts -> src/client/Api.ts`
 - 2-file cycle: `packages/shared/src/CosmeticSchemas.ts -> packages/shared/src/WireSchemas.ts -> packages/shared/src/CosmeticSchemas.ts`
-- 2-file cycle: `packages/engine/src/game/GameImpl.ts -> packages/engine/src/game/PlayerImpl.ts -> packages/engine/src/game/GameImpl.ts`
 - 2-file cycle: `packages/engine/src/game/AllianceRequestImpl.ts -> packages/engine/src/game/GameImpl.ts -> packages/engine/src/game/AllianceRequestImpl.ts`
+- 2-file cycle: `packages/engine/src/game/GameImpl.ts -> packages/engine/src/game/PlayerImpl.ts -> packages/engine/src/game/GameImpl.ts`
 - 2-file cycle: `packages/engine/src/game/PlayerImpl.ts -> packages/engine/src/game/UnitImpl.ts -> packages/engine/src/game/PlayerImpl.ts`
 - 2-file cycle: `packages/engine/src/game/AttackImpl.ts -> packages/engine/src/game/PlayerImpl.ts -> packages/engine/src/game/AttackImpl.ts`
 - 2-file cycle: `packages/engine/src/execution/EmojiExecution.ts -> packages/engine/src/execution/nation/NationEmojiBehavior.ts -> packages/engine/src/execution/EmojiExecution.ts`
@@ -815,439 +850,435 @@
 - 2-file cycle: `packages/engine/src/game/Game.ts -> packages/engine/src/game/RailNetwork.ts -> packages/engine/src/game/Game.ts`
 - 2-file cycle: `packages/engine/src/execution/TrainExecution.ts -> packages/engine/src/game/TrainStation.ts -> packages/engine/src/execution/TrainExecution.ts`
 
-## Communities (762 total, 109 thin omitted)
+## Communities (801 total, 123 thin omitted)
 
-### Community 0 - "GameImpl.ts"
+### Community 0 - "PseudoRandom"
 Cohesion: 0.01
-Nodes (301): PlayerBuildable, Structures, CAPITAL_MAX_TIER, CAPITAL_UPGRADE_TICKS, GameMapSnapshot, GameMapState, Migration, SnapshotType (+293 more)
+Nodes (329): AllPlayers, PlayerBuildable, Structures, ATTACK_DELTA_INCOMING, ATTACK_DELTA_OUTGOING, CAPITAL_MAX_TIER, SUPPLY_TYPES, Migration (+321 more)
+
+### Community 1 - "Team"
+Cohesion: 0.06
+Nodes (25): Duos, Team, HumansVsNations, Quads, SpawnArea, Trios, assignTeams(), assignTeamsLobbyPreview() (+17 more)
 
 ### Community 2 - "GameTypes.ts"
-Cohesion: 0.02
-Nodes (245): Before/after tick check, Engine changes, Task 2: Place and relocate the capital, AllianceInfo, Cell, ColoredTeams, Difficulty, Easy (+237 more)
+Cohesion: 0.01
+Nodes (327): Task 2: Place and relocate the capital, Decided by the user, How it's built (Claude's calls), AllianceInfo, Cell, ColoredTeams, Difficulty, Easy (+319 more)
 
-### Community 3 - "GameImpl"
+### Community 3 - "client/ServerList.ts"
+Cohesion: 0.05
+Nodes (79): What the client does (`src/client/ServerList.ts`, `src/core/ServerList.ts`), Who may be told to update, and when (OPE-430), CommitSchema, commitsMatch(), isCommitLike(), isSiteLike(), LetterSchema, lettersForBuild() (+71 more)
+
+### Community 4 - "GameUpdates.ts"
+Cohesion: 0.01
+Nodes (267): `CDN_BASE` format, Flow, Game Architecture, Intents, Simulation Architecture, Static Assets / CDN, As built, Before/after tick check (+259 more)
+
+### Community 5 - "state"
 Cohesion: 0.03
-Nodes (4): packMotionPlans(), AllianceRequestImpl, Alliance, GameImpl
-
-### Community 5 - ".on"
-Cohesion: 0.04
-Nodes (12): EventConstructor, ClientGameRunner, HoverHighlightController, WarshipSelectionController, EmojiTable, PlayerActionHandler, emptyPlayerActions(), How the client pushes data (+4 more)
+Nodes (13): DoomsdayClockPanel, OvertimePanel, GameLeftSidebar, GameRightSidebar, HeadsUpMessage, ImmunityTimer, InGamePromo, ShowReplayPanelEvent (+5 more)
 
 ### Community 6 - "Player"
-Cohesion: 0.02
-Nodes (53): How it's built (Claude's calls), Gold, ConquestUpdate, assertNever(), calculateBoundingBox(), NationAllianceBehavior, boxGap(), NationAttackBehavior (+45 more)
+Cohesion: 0.01
+Nodes (89): Gold, TerraNullius, ConquestUpdate, hospitalPlagueResistance(), wouldNukeBreakAlliance(), euclDistFN(), assertNever(), boundingBoxCenter() (+81 more)
 
 ### Community 7 - "Config"
-Cohesion: 0.05
-Nodes (13): UnitInfo, BOULDER_RANGE, CAPITAL_SAM_COOLDOWN, Config, DOOMSDAY_CLOCK_DEFAULTS, OVERTIME_DEFAULTS, BarPass, openPlayback() (+5 more)
+Cohesion: 0.04
+Nodes (9): Global Constraints, Task 4: Archer Tower, Config, BarPass, openPlayback(), makeRenderer(), stub, calls (+1 more)
 
 ### Community 8 - "Unit"
 Cohesion: 0.02
-Nodes (40): Final check, Review Focus, Task 1: Toggle, Capital unit type, tier rules, Task 3: Tier gate on building, Task 4: Timed capital upgrade, Task 5: Capital defenses, nuke immunity, no self-delete, Task 6: Offline structures and tier economy, Task 7: Nations upgrade their capital (+32 more)
+Nodes (56): Capital and Tech Tiers Implementation Plan, Final check, Review Focus, Task 1: Toggle, Capital unit type, tier rules, Task 3: Tier gate on building, Task 4: Timed capital upgrade, Task 5: Capital defenses, nuke immunity, no self-delete, Task 6: Offline structures and tier economy (+48 more)
 
 ### Community 9 - "name-pass/index.ts"
-Cohesion: 0.04
-Nodes (43): buildEmojiLookup(), buildGlyphTables(), buildKernTable(), GlyphTables, parseAtlasData(), RawMsdfAtlas, buildCursorTex(), buildGlyphMetricsTex() (+35 more)
-
-### Community 10 - "LeaderboardPlayerList.ts"
 Cohesion: 0.03
-Nodes (61): FfaGameRatingResponse, FfaRatingGameDelta, PlayerLeaderboardEntry, PublicFfaRating, PublicPlayerGame, RankedLeaderboardEntry, RankedLeaderboardResponse, hasLinkedIdentity() (+53 more)
+Nodes (47): Task 5: Fort in the client (art, menus, text), buildEmojiLookup(), buildGlyphTables(), buildKernTable(), GlyphTables, parseAtlasData(), RawMsdfAtlas, buildCursorTex() (+39 more)
 
-### Community 11 - "translateText"
-Cohesion: 0.01
-Nodes (267): listedMaps, isVerifiedUsername(), PlayerStatsTree, UserMeResponse, assetUrl(), getAssetManifest(), getCdnBase(), GameEndInfo (+259 more)
+### Community 11 - "AccountModal"
+Cohesion: 0.05
+Nodes (8): AccountModal, loadPrestigeFlow(), fetchPlayerById(), desktopLinkGate(), PortalUser, consumeLoginResult(), KNOWN_RESULTS, LoginResult
 
-### Community 12 - "PseudoRandom"
+### Community 12 - "ReplayPlayerView"
 Cohesion: 0.03
-Nodes (84): PseudoRandom, readVersioned(), NationEmojiBehavior, respondToMIRV(), NationWarshipBehavior, TribeAttackBehavior, TribeExecution, launchNukeNearSam() (+76 more)
-
-### Community 13 - "PlayerImpl"
-Cohesion: 0.03
-Nodes (8): maxInt(), minInt(), toInt(), withinInt(), DisconnectSnapshot, createGameUpdatesMap(), Donation, PlayerImpl
+Nodes (3): ReplayGameView, ReplayPlayerView, ReplayUnitView
 
 ### Community 14 - "FeaturedStream"
-Cohesion: 0.12
-Nodes (6): featuredStream(), FeaturedStream, isCoarsePointer(), loadTwitchSdk(), todayKey(), broadcastKey()
+Cohesion: 0.13
+Nodes (5): featuredStream(), FeaturedStream, loadTwitchSdk(), todayKey(), broadcastKey()
 
 ### Community 16 - "vitest"
 Cohesion: 0.04
-Nodes (94): GameType, Private, Public, Singleplayer, ADMIN_BOT_CLIENT_ID, TokenPayload, ClientMessage, PartialGameRecord (+86 more)
+Nodes (92): Phase 0 — Test infrastructure (no production changes), GameType, Private, Public, Singleplayer, ADMIN_BOT_CLIENT_ID, replacer(), ClientMessage (+84 more)
 
-### Community 17 - "Cosmetics.ts"
+### Community 17 - "Api.ts"
 Cohesion: 0.01
-Nodes (293): NewsItem, UserSubscription, ColorPalette, ColorPaletteSchema, CosmeticNameSchema, CosmeticPack, CosmeticPackItem, CosmeticPackItemSchema (+285 more)
+Nodes (293): ClaimAllRewardsResponse, FfaRankLeaderboardResponse, FfaRankLeaderboardResponseSchema, FfaRankPositionResponseSchema, giftSubscriptionOf(), IdentityTokenAudiencesResponseSchema, IdentityTokenResponse, IdentityTokenResponseSchema (+285 more)
 
-### Community 18 - "Main.ts"
-Cohesion: 0.02
-Nodes (194): Paths on a `/v/<commit>/` page, GAME_ID_REGEX, giftSubscriptionOf(), isGrantedSubscription(), isSteamGrant(), paidSubscriptionOf(), RenewalPushedBy, subscriptionsOf() (+186 more)
+### Community 18 - "BootInterrupts.ts"
+Cohesion: 0.08
+Nodes (43): RenewalPushedBy, context(), BOOT_INTERRUPT_KEYS, BootInterrupt, BootInterruptContext, BootInterruptInputs, bootInterruptsAllowed(), CLAIM_PROMPT_INTERVAL_MS (+35 more)
 
 ### Community 19 - "GameServer"
 Cohesion: 0.03
-Nodes (39): Expected result, GameServer.ts — testing & refactor plan, Out of scope, Phase 0 — Test infrastructure (no production changes), Phase 1 — Characterization tests for uncovered paths, Phase 3 — Extract pure modules (lowest risk first), Phase 4 — Roster, Phase 6 — Lifecycle state machine (+31 more)
+Nodes (45): Expected result, GameServer.ts — testing & refactor plan, Out of scope, Phase 1 — Characterization tests for uncovered paths, Phase 3 — Extract pure modules (lowest risk first), Phase 4 — Roster, Phase 6 — Lifecycle state machine, Principles (+37 more)
 
 ### Community 20 - "RenderSettings"
 Cohesion: 0.02
-Nodes (67): maxHealthWithVeterancy(), DynamicInstanceBuffer, GLResult, GLUnavailableError, initGL(), REQUIRED_TEXTURE_SIZE, computeCellSize(), CoordinateGridPass (+59 more)
+Nodes (61): FrameData contract, DynamicInstanceBuffer, GLResult, GLUnavailableError, initGL(), REQUIRED_TEXTURE_SIZE, BorderComputePass, BorderScatterPass (+53 more)
 
-### Community 21 - "DetailedGameViewModal.ts"
-Cohesion: 0.09
-Nodes (37): adoptUnscopedProfiles(), compare(), DEFAULT_FILTER_PROFILE_KEY, DEFAULT_FILTERS, deleteFilterProfile(), emptyProfiles(), FILTER_PROFILES_KEY, filterAndSortLobbies() (+29 more)
+### Community 21 - "Worker.ts"
+Cohesion: 0.02
+Nodes (106): Diagnosis, PR 4 — cluster.json: config plumbing, delete NUM_WORKERS, letter minting, express-rate-limit@^8.5.1, TokenPayload, dotenv, express, express-rate-limit, finalizeGameRecord() (+98 more)
 
 ### Community 22 - "PathFinder.ts"
-Cohesion: 0.03
-Nodes (56): AbstractGraphAStarConfig, AStar, AStarAdapter, AStarConfig, AStarRail, AStarWater, AStarWaterConfig, getMagnitudePenalty() (+48 more)
-
-### Community 23 - "GameView"
 Cohesion: 0.02
-Nodes (29): Task 3: Client: landmark markers and info card, PlayerProfile, DoomsdayClockPanel, OvertimePanel, ChatModal, columnValues(), recordGoldRates(), ownLevelBadgeFrom() (+21 more)
+Nodes (105): Task 2: Cut-off tile bit, GameMap, zU16Array(), bestShoreDeploymentSource(), canBuildTransportShip(), targetTransportTile(), CraterBounds, WaterManagerSnapshot (+97 more)
+
+### Community 23 - "PlayerView"
+Cohesion: 0.02
+Nodes (33): PlayerActions, mountWebGLFrameLoop(), ChatIntegration, ChatModal, recordGoldRates(), MainRadialMenu, PlayerActionHandler, PlayerModerationModal (+25 more)
 
 ### Community 24 - "Schemas.ts"
 Cohesion: 0.02
-Nodes (110): AllianceExtensionIntent, AllianceExtensionIntentSchema, AllianceRejectIntent, AllianceRejectIntentSchema, AllianceRequestIntent, AllianceRequestIntentSchema, AllPlayersStatsSchema, AttackIntent (+102 more)
+Nodes (128): RankedType, ClanWars, FreeForAll, OneVOne, TwoVTwo, AllianceExtensionIntent, AllianceExtensionIntentSchema, AllianceRejectIntent (+120 more)
 
-### Community 25 - "SharedUtil.ts"
-Cohesion: 0.05
-Nodes (69): Commit plan, StampedIntent, assignTeams(), assignTeamsLobbyPreview(), friendGroups(), getMaxTeamSize(), humanTeams(), resolveTeamsList() (+61 more)
+### Community 25 - "LobbyTeamView"
+Cohesion: 0.09
+Nodes (10): ClientInfo, LobbyTeamView, sameBadge(), BADGE, cardRows(), getUserMe, LevelBadgeEl, pills() (+2 more)
 
-### Community 26 - "GPURenderer"
-Cohesion: 0.01
-Nodes (25): Task 5: Fort in the client (art, menus, text), mountWebGLFrameLoop(), FrameData contract, MapRenderer, BorderComputePass, BorderScatterPass, BorderStampPass, DefenseCoveragePass (+17 more)
+### Community 26 - "RadialMenu"
+Cohesion: 0.06
+Nodes (18): backIcon, CenterButtonState, CloseRadialMenuEvent, forwardClickToLayerBelow(), RadialMenu, RadialMenuConfig, RequiredRadialMenuConfig, resolveColor() (+10 more)
 
 ### Community 27 - "GameMapType"
 Cohesion: 0.01
-Nodes (168): Maps, Adding Flags, Categories, Command Line Flags, Create info.json, Creating a new map, 🛠️ Development Tools, Example (+160 more)
+Nodes (152): GameMapType, Achiran, Aegean, Africa, Alps, AmazonRiver, Antarctica, ArchipelagoSea (+144 more)
 
-### Community 28 - "UserSettings"
-Cohesion: 0.08
-Nodes (10): getPlayerCosmeticsRefs(), clampVolume(), getDefaultKeybinds(), loadoutSlotName(), parseLoadout(), UserSettings, resetSettings(), selectFlag() (+2 more)
+### Community 28 - "UserSettingModal"
+Cohesion: 0.04
+Nodes (23): desktopDisplay(), DesktopDisplayBounds, DesktopDisplayBridge, DesktopDisplayInfo, DesktopDisplayMode, DesktopDisplayPrefs, DesktopDisplayPrefsPatch, DesktopDisplaySnapshot (+15 more)
 
 ### Community 29 - "PseudoRandom"
 Cohesion: 0.03
-Nodes (66): CapitalExecution, pickCapitalTile(), placeCapital(), ConstructionExecution, CITIES_BEFORE_SAVING, DENSITY_STRUCTURE_TYPES, FACTORY_COASTAL_RATIO_MULTIPLIER, HIGH_GOLD_STRUCTURE_COOLDOWN_TICKS (+58 more)
-
-### Community 30 - "LocalProcessing.ts"
-Cohesion: 0.05
-Nodes (36): ConnectMessage, FetchGameMapLoader, MapData, GameRecord, gunzipInBrowser(), gzipInBrowser(), pipe(), ReplayBase (+28 more)
+Nodes (62): Relation, Distrustful, Friendly, Hostile, Neutral, CapitalExecution, pickCapitalTile(), placeCapital() (+54 more)
 
 ### Community 31 - "types/index.ts"
-Cohesion: 0.03
-Nodes (125): isTrailEffect(), NukeExplosionAttributes, decodePatternData(), computePlayerStatus(), ComputePlayerStatusOptions, NUKE_ACTIVE_TYPES, matrix, RelationMatrixResult (+117 more)
+Cohesion: 0.02
+Nodes (141): RailroadConstructionUpdate, RailroadDestructionUpdate, RailroadSnapUpdate, maxHealthWithVeterancy(), WirePlayer, Directory map, computeAllianceClusters(), find() (+133 more)
 
-### Community 32 - "NationAttackBehavior.ts"
-Cohesion: 0.05
-Nodes (27): Relation, Distrustful, Friendly, Hostile, Neutral, TerrainType, Highland, Impassable (+19 more)
-
-### Community 33 - "ClanShared.ts"
+### Community 32 - "UserSettings"
 Cohesion: 0.07
-Nodes (39): ClanDiscord, ClanJoinRequest, ClanMember, ClanMemberOrder, ClanMemberSort, fetchClanMembers(), renderLoadingSpinner(), ClanDetailView (+31 more)
+Nodes (10): clampVolume(), getDefaultKeybinds(), loadoutSlotName(), parseLoadout(), UserSettings, readCosmeticVisibility(), resetSettings(), selectFlag() (+2 more)
 
-### Community 34 - "ReplayFrameBuilder"
-Cohesion: 0.06
-Nodes (12): computeAllianceClusters(), find(), union(), RailroadCache, SpiralTrails, TrailManager, ReplayFrame, ReplayFrameBuilder (+4 more)
+### Community 33 - "Main.ts"
+Cohesion: 0.01
+Nodes (152): Paths on a `/v/<commit>/` page, Per topology, isSteamGrant(), stripVersionPrefix(), PublicGameInfo, AdmiralFn, AdmiralMeasureResult, applyGamTargeting() (+144 more)
 
-### Community 35 - "PlayerInfoOverlay.ts"
+### Community 34 - "RailType"
+Cohesion: 0.29
+Nodes (7): RailType, BOTTOM_LEFT, BOTTOM_RIGHT, HORIZONTAL, TOP_LEFT, TOP_RIGHT, VERTICAL
+
+### Community 35 - "PlayerInfoOverlay"
 Cohesion: 0.05
-Nodes (28): Nukes, AllianceView, distSortUnitWorld(), euclideanDistWorld(), PlayerInfoOverlay, ALLIANCE_REQUEST_ICON_ID, allianceRequestBlackIcon, allianceRequestWhiteIcon (+20 more)
+Nodes (31): Nukes, distSortUnitWorld(), euclideanDistWorld(), PlayerInfoOverlay, ALLIANCE_REQUEST_ICON_ID, allianceRequestBlackIcon, allianceRequestWhiteIcon, CROWN_ICON_ID (+23 more)
 
 ### Community 36 - "AudioMixer.ts"
-Cohesion: 0.03
-Nodes (53): howler, AMBIENCE_BY_TYPE, AmbienceController, AMBIENT_STRUCTURE_TYPES, ActiveSound, AudioMixer, audioMixer(), BUDGET (+45 more)
+Cohesion: 0.04
+Nodes (40): howler, ActiveSound, AudioMixer, audioMixer(), BUDGET, CATEGORY_TRIM, DROP_NEWEST, initAudioMixer() (+32 more)
 
-### Community 37 - "RosterLevelBadge.test.ts"
-Cohesion: 0.07
-Nodes (36): ClanTagSchema, inRange(), LEVEL_BADGE_MAX_LEVEL, LEVEL_BADGE_MAX_PRESTIGE, LevelBadge, packLevelBadge(), unpackLevelBadge(), ClientDevice (+28 more)
+### Community 37 - "ClanShared.ts"
+Cohesion: 0.05
+Nodes (52): ClanJoinRequest, ClanMember, approveClanRequest(), ClanMemberOrder, demoteMember(), denyClanRequest(), disbandClan(), fetchClanMembers() (+44 more)
 
-### Community 38 - "Worker.ts"
-Cohesion: 0.03
-Nodes (75): GameID, APP_REJECTION_MAX, APP_REJECTION_MIN, CLOSE_REASONS, CloseCode, CloseReason, isCloseReason(), isTerminalClose() (+67 more)
+### Community 38 - "LobbyQueue.test.ts"
+Cohesion: 0.06
+Nodes (24): LOBBY_QUEUE_CUTOFF_MS, ServerLobbyInfoMessage, ServerLobbyInfoMessageSchema, ServerStartGameMessage, ServerStartGameMessageSchema, PresencePayload, groupTokenOf(), GroupTokenTracker (+16 more)
 
-### Community 39 - "ScriptedGame.ts"
-Cohesion: 0.07
-Nodes (46): createGameRunnerFromSnapshot(), GameRunner, loadGameMap(), readSnapshotHeader(), API, EXEC_TYPE_BY_PROTO, execTypesIn(), expectOnTrack() (+38 more)
+### Community 39 - "ProvisionalXpAtDeath.ts"
+Cohesion: 0.08
+Nodes (48): XpRules, XpRulesSchema, projectProgress(), computeXp(), DailyXpState, ffaOutlasted(), gameMultiplier(), hasCustomGold() (+40 more)
 
 ### Community 40 - "ApiSchemas.ts"
-Cohesion: 0.01
-Nodes (307): RFC-9110, ADMIN_ROLES, BareClaim, BareClaimSchema, ClaimAllRewardsResponse, ClaimAllRewardsResponseSchema, ClaimRewardHeldResponseSchema, ClaimRewardResponse (+299 more)
+Cohesion: 0.02
+Nodes (122): ADMIN_ROLES, BareClaim, BareClaimSchema, ClaimAllRewardsResponseSchema, ClaimRewardHeldResponseSchema, ClaimRewardResponse, ClaimRewardResponseSchema, CurrencyBalancesSchema (+114 more)
 
-### Community 41 - "TribesPanel"
+### Community 41 - "LobbyCard.ts"
+Cohesion: 0.08
+Nodes (18): follow(), hideFloatingTooltip(), showFloatingTooltip(), customInfoIcon(), fitsByContain(), lobbyCard(), mapAspectRatios, TRUST_REQUIRED_KEYS (+10 more)
+
+### Community 42 - "JoinLobbyModal"
 Cohesion: 0.07
-Nodes (9): TribeName, Product, InsufficientCurrencyDialog, isOnSale(), PurchaseButton, renderPrice(), TribesPanel, InsufficientCurrency (+1 more)
+Nodes (7): JoinLobbyModal, getServerNow(), alertMocks, lobbyModal(), presenceMocks, renderConfig(), trackingModal()
 
-### Community 42 - "PlayerID"
+### Community 43 - "SteamLink.ts"
 Cohesion: 0.05
-Nodes (27): MessageType, ALLIANCE_ACCEPTED, ALLIANCE_BROKEN, ALLIANCE_EXPIRED, ALLIANCE_REJECTED, ALLIANCE_REQUEST, ATTACK_CANCELLED, ATTACK_FAILED (+19 more)
+Nodes (42): RFC-9110, hasLinkedIdentity(), responseHasLinkedIdentity(), isLoggedIn(), NotLoggedInWarning, isRealAccount(), resolveXpAccount(), XpAccount (+34 more)
 
-### Community 43 - "LobbySocket.ts"
-Cohesion: 0.09
-Nodes (12): ServerListStatus, ABNORMAL_CLOSE, countsMessage(), drainedMessage(), FakeWebSocket, fullMessage(), LIST, ListeningWebSocket (+4 more)
-
-### Community 44 - "Payments.ts"
-Cohesion: 0.04
-Nodes (51): PaymentsProvider, @stripe/stripe-js, PaymentsCheckoutRequest, InlineCheckout, InlineCheckoutConfig, TierListingRail, tierListingRail(), awaitSteamAuthorization() (+43 more)
+### Community 44 - "ClanModalTestUtils.ts"
+Cohesion: 0.08
+Nodes (39): ClanInfo, badgeTextFor(), bodyTextFor(), mockFetch(), mountView(), okPage(), renderGame(), typeLabelFor() (+31 more)
 
 ### Community 45 - "NameBoxCalculatorPerf.ts"
 Cohesion: 0.09
 Nodes (45): assignRectangle(), cachedHeights, cachedStack, calculateFontSize(), createGrid(), ensureBufferSize(), findLargestInscribedRectangle(), findLargestInscribedRectangleLegacy() (+37 more)
 
-### Community 46 - "GameRunner.ts"
-Cohesion: 0.07
-Nodes (42): GameMapSize, Compact, Normal, ErrorUpdate, MapFiles, MapManifest, GameStartInfo, Turn (+34 more)
+### Community 46 - "ClanDonationsView.ts"
+Cohesion: 0.09
+Nodes (12): ClanDonationPeriod, fetchClanDonationLeaderboard(), fetchClanDonations(), ClanDonationsView, CurrencyFilter, DonationsMode, FILTER_TABS, MODE_TABS (+4 more)
 
-### Community 47 - "ClientGameRunner.ts"
+### Community 47 - "ProvisionalProgress.ts"
 Cohesion: 0.02
-Nodes (77): GroupTokenEvent, PlayerCosmeticRefs, ReportReason, joinLobby(), LobbyConfig, showErrorModal(), actionButton(), ActionButtonProps (+69 more)
+Nodes (133): ProgressionConfig, TrackFlare, fetchPublicPlayerGames(), FlareCosmeticView, ensureProfileProgressionStyles(), formatProgressDate(), loadRewardTrack(), MilestoneRun (+125 more)
 
 ### Community 48 - "HostedLobbyListing.test.ts"
 Cohesion: 0.03
-Nodes (60): LOBBY_QUEUE_CUTOFF_MS, MAX_HOSTED_LOBBIES, PublicGameInfoSchema, PublicGameTypeSchema, SCHEDULED_PUBLIC_GAME_TYPES, ScheduledPublicGameTypeSchema, InternalGameInfo, InternalGameInfoSchema (+52 more)
+Nodes (72): MAX_HOSTED_LOBBIES, PublicGameInfoSchema, PublicGameTypeSchema, SCHEDULED_PUBLIC_GAME_TYPES, ScheduledPublicGameTypeSchema, InternalGameInfo, InternalGameInfoSchema, InternalPublicGamesSchema (+64 more)
 
-### Community 49 - "MapPicker"
-Cohesion: 0.09
-Nodes (5): MapCategory, MapInfo, MapDetails, MapPicker, mapsInCategory()
+### Community 49 - ".x"
+Cohesion: 0.15
+Nodes (9): hexDistFN(), isInIsometricTile(), isometricDistFN(), manhattanDistFN(), rectDistFN(), UnitGrid, boundingBoxTiles(), getParabolaControlPoints() (+1 more)
 
-### Community 51 - "GamePreviewBuilder.ts"
-Cohesion: 0.07
-Nodes (36): express@^5.2.1, formatPlayerDisplayName(), express, applyGameApiCorsHeaders(), DESKTOP_APP_ORIGIN, gameApiCors(), buildPreview(), countActivePlayers() (+28 more)
-
-### Community 52 - "ClanDonateDialog"
-Cohesion: 0.12
-Nodes (12): ClanCurrencyType, balanceToBigInt(), ClanDonateDialog, alertText(), amountInput(), currencyButton(), donateButton(), donateToClan (+4 more)
-
-### Community 53 - "Privilege.ts"
-Cohesion: 0.06
-Nodes (24): PlayerColor, PlayerCrown, PlayerEffect, PlayerSkin, CosmeticBackground, ClanTagResolution, CosmeticResult, countryCodes (+16 more)
-
-### Community 54 - "Landmark"
-Cohesion: 0.40
-Nodes (6): Review Focus, Task 1: Landmark map data: schema, loader, and the 7 maps, Task 2: Engine: landmark bonus while held, Landmark, Player, GameViewStubOptions
-
-### Community 55 - "components/LevelBadge.ts"
-Cohesion: 0.08
-Nodes (38): arcPath(), awaitingLarge, badgeDefs(), Chip, chipGeometry(), DefsHost, defsHosts, DIGITS (+30 more)
-
-### Community 56 - "GraphicsAdvancedSettings"
-Cohesion: 0.06
-Nodes (4): detailValue(), GraphicsAdvancedSettings, sliderValue(), GraphicsOverrides
-
-### Community 57 - "WinModal.ts"
+### Community 50 - "ReplayViewer.ts"
 Cohesion: 0.02
-Nodes (128): GameXpEligible, GameXpFlare, GameXpResponse, GameXpReward, XpBreakdown, cosmeticTypeLabel(), Caption, ClaimState (+120 more)
+Nodes (133): SpawnPhaseEndUpdate, MapLayer, ConnectMessage, GameRecord, createClientGame(), createWebGLView(), showGLGate(), trackGLInit() (+125 more)
 
-### Community 58 - ".renderGameplaySettings"
+### Community 51 - "TransportReconnect.test.ts"
+Cohesion: 0.03
+Nodes (44): APP_REJECTION_MAX, APP_REJECTION_MIN, CLOSE_REASONS, CloseCode, CloseReason, isCloseReason(), isTerminalClose(), PersistentIdSchema (+36 more)
+
+### Community 52 - "RadialMenuElements.ts"
+Cohesion: 0.04
+Nodes (54): BuildableAttacks, bulkCost(), maxBulkAmount(), NUKE_BULK_STEPS, STRUCTURE_BULK_STEPS, flattenedBuildTable, allianceIcon, allyBreakElement (+46 more)
+
+### Community 53 - ".renderGameplaySettings"
 Cohesion: 0.05
-Nodes (6): How a replay is made, Replays, Storage, Trying it locally, RandomNameStyle, isHalloweenSeason()
+Nodes (7): How a replay is made, Replays, Storage, Trying it locally, GameStartAlertController, RandomNameStyle, isHalloweenSeason()
+
+### Community 54 - "FfaTier.ts"
+Cohesion: 0.17
+Nodes (15): changeColor(), DIVIDED_BASES, DIVISION_RANK, DIVISIONS, FFA_TIER_BASES, FFA_TIER_NAME_KEYS, FfaDivision, ffaTierLabelOf() (+7 more)
+
+### Community 55 - "ClanDetailView"
+Cohesion: 0.13
+Nodes (3): ClanMemberSort, fetchClanDetail(), ClanDetailView
+
+### Community 56 - "DetailedGameViewModal.ts"
+Cohesion: 0.09
+Nodes (41): adoptUnscopedProfiles(), compare(), DEFAULT_FILTER_PROFILE_KEY, DEFAULT_FILTERS, deleteFilterProfile(), emptyProfiles(), FILTER_PROFILES_KEY, filterAndSortLobbies() (+33 more)
+
+### Community 57 - "GameXpPanel.ts"
+Cohesion: 0.02
+Nodes (138): GameXpEligible, GameXpFlare, GameXpResponse, GameXpResponseSchema, GameXpReward, XpBreakdown, cosmeticSelectionLabel(), cosmeticTypeLabel() (+130 more)
+
+### Community 58 - "ClanApi.ts"
+Cohesion: 0.05
+Nodes (60): RowLevelFields, ClanBan, ClanBanSchema, ClanBansResponse, ClanBansResponseSchema, ClanBoostPurchaseResponseSchema, ClanBoostStatus, ClanBoostStatusSchema (+52 more)
 
 ### Community 59 - "GameInfoView"
-Cohesion: 0.10
-Nodes (4): AnalyticsRecord, hasPlayed(), Ranking, GameInfoView
+Cohesion: 0.11
+Nodes (4): GameEndInfo, Ranking, GameInfoLoadedDetail, GameInfoView
 
-### Community 60 - "GameUpdates.ts"
-Cohesion: 0.02
-Nodes (134): As built, Decisions taken, Gotchas found while researching, Implementation: single-PR package split for #1701, Open questions, Scope and exit criteria, Target layout, Tooling changes the move forces (+126 more)
+### Community 60 - "GameUpdateType"
+Cohesion: 0.04
+Nodes (73): NameViewData, GameUpdateType, AllianceExpired, AllianceExtension, AllianceRequest, AllianceRequestReply, BonusEvent, BrokeAlliance (+65 more)
 
-### Community 61 - "AccountSettingsPanel"
+### Community 61 - "RosterLevelBadge.test.ts"
 Cohesion: 0.08
-Nodes (8): sendMagicLink(), AccountSettingsPanel, CopyButton, copiedLobbyLink(), copyToClipboardMock, redirectDomainFor(), setBootstrapConfig(), stubLocation()
+Nodes (36): UserMeResponseSchema, inRange(), LEVEL_BADGE_MAX_LEVEL, LEVEL_BADGE_MAX_PRESTIGE, LevelBadge, packLevelBadge(), unpackLevelBadge(), ClientInfoSchema (+28 more)
 
-### Community 62 - "ProfileProgression.ts"
-Cohesion: 0.02
-Nodes (103): isRewardClaimable(), PrestigeResponse, ProgressionConfig, PublicProgress, PublicProgressSchema, Reward, TrackFlare, ensureCeremonyStyles() (+95 more)
-
-### Community 63 - "RadialMenuElements.ts"
-Cohesion: 0.02
-Nodes (79): BuildableAttacks, bulkCost(), maxBulkAmount(), NUKE_BULK_STEPS, PlayerActions, STRUCTURE_BULK_STEPS, flattenedBuildTable, ChatIntegration (+71 more)
-
-### Community 64 - "dependencies"
+### Community 62 - "dependencies"
 Cohesion: 0.03
-Nodes (60): dependencies, colord@^2.9.3, compression@^1.8.1, dompurify@^3.4.13, dotenv@^17.4.2, ejs@^5.0.2, express-rate-limit@^8.5.1, @grafana/faro-web-sdk@^2.12.0 (+52 more)
+Nodes (60): dependencies, colord@^2.9.3, compression@^1.8.1, dompurify@^3.4.13, dotenv@^17.4.2, ejs@^5.0.2, express@^5.2.1, howler@^2.2.4 (+52 more)
 
-### Community 65 - "ZbContext"
-Cohesion: 0.04
-Nodes (41): decodeClientMessageUnvalidated(), MAX_MAPPING_SIZE, ZbContext, ZbTable, zb, ZbMethods, ClientBucket, ClientMsgRateLimiter (+33 more)
+### Community 63 - "StatsColumns.ts"
+Cohesion: 0.03
+Nodes (91): BuildMenus, renderNumber(), ALIGNMENT_CLASS, PlacedRow, StatsRow, StatsTable, allianceIcon, atomBombIcon (+83 more)
 
-### Community 66 - "AccountModal"
+### Community 65 - "NavAccountMenu"
+Cohesion: 0.03
+Nodes (34): DiscordUser, DiscordUserHeader, iconCard, iconGear, iconLogOut, iconShare, iconTag, iconUser (+26 more)
+
+### Community 66 - "RewardTrack"
+Cohesion: 0.11
+Nodes (3): arrow(), ensureRewardTrackStyles(), RewardTrack
+
+### Community 67 - "EventBus"
+Cohesion: 0.02
+Nodes (140): Task 3: Client: landmark markers and info card, BrokeAllianceUpdate, assetUrl(), getAssetManifest(), getCdnBase(), EventBus, EventConstructor, ReportReason (+132 more)
+
+### Community 68 - "SAMRadiusPass"
+Cohesion: 0.07
+Nodes (17): COLOR_ALLY, COLOR_ENEMY, COLOR_SELF, compareIntervalStart(), computeUncoveredArcs(), Interval, mergeIntervals(), normalizeAngle() (+9 more)
+
+### Community 69 - "HostedLobbyListing.test.ts"
+Cohesion: 0.07
+Nodes (22): ClientDeviceSchema, ClientPlatform, ClientPlatformSchema, encodeLobbyMessage(), ws, GameManager, hashPersistentID(), JoinResult (+14 more)
+
+### Community 70 - "PlayerGameHistoryView.ts"
 Cohesion: 0.06
-Nodes (6): AccountModal, loadPrestigeFlow(), desktopLinkGate(), consumeLoginResult(), KNOWN_RESULTS, LoginResult
-
-### Community 67 - "UnitDisplay.ts"
-Cohesion: 0.04
-Nodes (55): BuildMenus, renderNumber(), ALIGNMENT_CLASS, PlacedRow, StatsTable, allianceIcon, atomBombIcon, capitalIcon (+47 more)
-
-### Community 68 - "PreviewAnimationTicker"
-Cohesion: 0.08
-Nodes (31): RailroadConstructionUpdate, RailroadDestructionUpdate, RailroadSnapUpdate, computeRailTiles(), railDirection(), railExtremity(), RailroadAnim, RailTile (+23 more)
-
-### Community 69 - "ClanApi.ts"
-Cohesion: 0.06
-Nodes (47): RowLevelFields, ClanBanSchema, ClanBansResponse, ClanBansResponseSchema, ClanBoostPurchaseResponseSchema, ClanBoostStatusSchema, ClanBoostTierSchema, ClanBrowseFilterSchema (+39 more)
-
-### Community 70 - "NavAccountMenu.ts"
-Cohesion: 0.04
-Nodes (32): DiscordUser, DiscordUserHeader, levelBadgeLabel(), iconCard, iconGear, iconLogOut, iconShare, iconTag (+24 more)
+Nodes (26): PlayerGameModeFilter, PlayerGameTypeFilter, ClanGame, DayGroup, dayKey(), formatAbsoluteTime(), formatDayHeader(), groupByDay() (+18 more)
 
 ### Community 71 - "ClanBoostDialog"
-Cohesion: 0.16
-Nodes (3): ClanBoostStatus, ClanBoostTier, ClanBoostDialog
+Cohesion: 0.12
+Nodes (5): ClanBoostTier, fetchClanBoostStatus(), ClanBoostDialog, CurrencyDisplay, formatCurrencyAmount()
 
-### Community 72 - "Main.ts"
-Cohesion: 0.01
-Nodes (205): A pinned page is never "outdated", `latest`: the one switch, Opening a game at its server's version, Per topology, PR 5 — Per-game routing in the client (the seam PR 2 built), Roadmap (what lands where), Server list v2: the API picks the server, the page comes from the CDN, The one thing a feed cannot say: nothing at all (+197 more)
+### Community 72 - "game.mjs"
+Cohesion: 0.14
+Nodes (17): BASE_URL, gotoHome(), launch(), openSoloModal(), attack(), clickWorld(), findExpansionTile(), findSpawnTile() (+9 more)
 
 ### Community 73 - "package.json"
 Cohesion: 0.04
 Nodes (73): devDependencies, canvas@^3.2.3, concurrently@^9.2.4, cross-env@^10.1.0, d3@^7.9.0, husky@^9.1.7, jsdom@^29.1.1, lint-staged@^16.4.0 (+65 more)
 
 ### Community 74 - "StatsSchemas.ts"
-Cohesion: 0.06
-Nodes (62): ALLIANCE_INDEX_BROKEN_BY_OTHER, ALLIANCE_INDEX_EXPIRED, ALLIANCE_INDEX_FORMED, ALLIANCE_INDEX_HELD_TO_END, ALLIANCE_INDEX_LONGEST_HELD, ALLIANCE_INDEX_PEAK_CONCURRENT, ArchivedPlayerStatsSchema, AtLeastOneNumber (+54 more)
-
-### Community 75 - "OModal"
 Cohesion: 0.05
-Nodes (11): BannedModal, OModal, TroubleshootingModal, BrowserInfo, collectGraphicsDiagnostics(), GPUInfo, GraphicsDiagnostics, PerformanceInfo (+3 more)
+Nodes (65): ALLIANCE_INDEX_BROKEN_BY_OTHER, ALLIANCE_INDEX_EXPIRED, ALLIANCE_INDEX_FORMED, ALLIANCE_INDEX_HELD_TO_END, ALLIANCE_INDEX_LONGEST_HELD, ALLIANCE_INDEX_PEAK_CONCURRENT, AtLeastOneNumber, AtLeastOneNumberSchema (+57 more)
 
 ### Community 76 - "PublicAssetManifest.ts"
 Cohesion: 0.06
-Nodes (55): Roadmap item 4 in detail: the publish pipeline, Two hostnames per deployment, assertSafeAssetSegment(), buildAssetUrl(), encodeAssetPath(), isAbsoluteUrl(), normalizeAssetPath(), safeDecodeAssetSegment() (+47 more)
+Nodes (56): Roadmap item 4 in detail: the publish pipeline, Two hostnames per deployment, assertSafeAssetSegment(), buildAssetUrl(), encodeAssetPath(), isAbsoluteUrl(), normalizeAssetPath(), safeDecodeAssetSegment() (+48 more)
 
-### Community 77 - "ProvisionalProgress.ts"
-Cohesion: 0.07
-Nodes (55): GameXpFetchResult, applyGameXp(), checkedRecently(), CheckedSchema, emitChanged(), firstGameXp(), isOwnAccount(), loadStore() (+47 more)
-
-### Community 78 - ".dispose"
-Cohesion: 0.07
-Nodes (3): mipLevels(), SkinAtlasArray, PreviewTerritoryPass
-
-### Community 79 - "TileSet"
-Cohesion: 0.13
-Nodes (3): ReadonlyTileSet, nextCapacity(), TileSet
-
-### Community 80 - "SAMRadiusPass"
+### Community 77 - "UsernameInput.ts"
 Cohesion: 0.08
-Nodes (18): COLOR_ALLY, COLOR_ENEMY, COLOR_SELF, compareIntervalStart(), computeUncoveredArcs(), Interval, mergeIntervals(), normalizeAngle() (+10 more)
+Nodes (41): JoinUsernameSchema, MAX_USERNAME_LENGTH, MIN_USERNAME_LENGTH, RENDERABLE_NAME_CHAR_RE, RENDERABLE_NAME_HAS_ALNUM_RE, UsernameSchema, ANON_WORDS, anonWordName() (+33 more)
+
+### Community 78 - "MapPicker"
+Cohesion: 0.10
+Nodes (12): MapCategory, MapInfo, AtlasPin, getFavoriteMaps(), starIcon(), toggleFavoriteMap(), validMaps, featuredMaps (+4 more)
+
+### Community 79 - "DoomsdayClockExecution.test.ts"
+Cohesion: 0.07
+Nodes (18): doomsdayClockRequiredTiles(), doomsdayClockRotQuota(), doomsdayClockTroopFloor(), ROT_NOISE_SCALE, rotFrontNoise(), rotSpeckleNoise(), DoomsdayClockExecution, LowestN (+10 more)
+
+### Community 80 - "AccountSettingsPanel"
+Cohesion: 0.05
+Nodes (15): isSteamPrimaryUser(), AccountSettingsModal, ChangeUsernameModal, AccountSettingsPanel, ConflictModal, consumeLinkResult(), LINK_RESULT_KEYS, offerSteamConflictDiscard() (+7 more)
+
+### Community 81 - "ClanDonateDialog"
+Cohesion: 0.12
+Nodes (12): ClanCurrencyType, balanceToBigInt(), ClanDonateDialog, alertText(), amountInput(), currencyButton(), donateButton(), donateToClan (+4 more)
 
 ### Community 82 - "TransformHandler"
-Cohesion: 0.05
-Nodes (20): Drive a full game (WebGL, in-game interaction), How it works / in-game gotchas, Capturable Landmarks Implementation Plan, Global Constraints, LANDMARK_GOLD_PER_TICK, LANDMARK_TROOP_BONUS, FrameProfiler, GameRenderer (+12 more)
+Cohesion: 0.07
+Nodes (10): LANDMARK_TROOP_BONUS, LandmarkOverlay, mapInput(), loadAllSprites(), TransformHandler, alice, card(), hoverCard() (+2 more)
 
 ### Community 83 - "ClientRenderPipelinePerf.test.ts"
 Cohesion: 0.03
-Nodes (59): classifyOwner(), extractNukeTelegraphs(), TELEGRAPH_ENEMY, TELEGRAPH_FRIENDLY, TELEGRAPH_SELF, createUnitVao(), FLICKER_TYPES, HYDROGEN_BOMB_COL (+51 more)
+Nodes (69): Adding a new pass, Asset pipeline, Camera + input, CLAUDE.md — `src/client/render/`, Pass conventions, Pipeline, Render settings, TELEGRAPH_ENEMY (+61 more)
 
 ### Community 84 - "EffectPreview.ts"
 Cohesion: 0.06
 Nodes (45): StructuresEffectAttributes, TrailEffectAttributes, ATOM_BOMB, Band, BORDER_COLOR, dotRand(), effectPaint(), EffectScene (+37 more)
 
 ### Community 85 - "BuildPreviewController"
-Cohesion: 0.09
-Nodes (9): BuildableUnit, BuildPreviewController, findBestSilo(), checkRangeWarning(), createCoalescingFixture(), createFixture(), createTestFixture(), syncWithGhost() (+1 more)
+Cohesion: 0.07
+Nodes (11): BuildableUnit, computeNukeBlastCounts(), listNukeBreakAlliance(), BuildPreviewController, findBestSilo(), BuildMenu, checkRangeWarning(), createCoalescingFixture() (+3 more)
 
-### Community 86 - "EngineConfig"
-Cohesion: 0.01
-Nodes (50): Architecture, CDN / Static Assets, Commands, Key Files, Packages, Simulation Flow (Intent → Execution), Tech Stack, Testing Patterns (+42 more)
+### Community 86 - "TutorialPanel"
+Cohesion: 0.07
+Nodes (11): ControlPanel, TutorialPanel, STEP_DONE_LINGER_TICKS, TUTORIAL_STEPS, TutorialContext, TutorialHighlight, TutorialProgress, TutorialStep (+3 more)
 
 ### Community 87 - "BuildPreviewControllerPerf.ts"
-Cohesion: 0.07
-Nodes (38): baselineTargets, BenchmarkTarget, benchOptions, ColumnWidths, computeColumnWidths(), createBenchmarkFixture(), createControllerDependencies(), createMockConfig() (+30 more)
+Cohesion: 0.06
+Nodes (39): baselineTargets, BenchmarkTarget, benchOptions, ColumnWidths, computeColumnWidths(), createBenchmarkFixture(), createControllerDependencies(), createMockConfig() (+31 more)
 
-### Community 88 - "ParabolaUniversalPathFinder"
-Cohesion: 0.14
-Nodes (3): ParabolaUniversalPathFinder, DistanceBasedBezierCurve, Point
+### Community 88 - "Privilege.ts"
+Cohesion: 0.06
+Nodes (25): PlayerColor, PlayerCrown, PlayerEffect, PlayerSkin, winston, CosmeticBackground, ClanTagResolution, CosmeticResult (+17 more)
 
-### Community 89 - "MapPlaylist.ts"
-Cohesion: 0.05
-Nodes (41): Duos, PublicGameModifiers, Quads, Trios, GameConfig, GameConfigSchema, TeamCountConfig, SAM_CONSTRUCTION_TICKS (+33 more)
-
-### Community 90 - "ProvisionalXpAtDeath.ts"
+### Community 89 - "MapPlaylist"
 Cohesion: 0.08
-Nodes (49): XpRules, XpRulesSchema, projectProgress(), computeXp(), DailyXpState, ffaOutlasted(), gameMultiplier(), hasCustomGold() (+41 more)
+Nodes (24): PublicGameModifiers, TeamCountConfig, SAM_CONSTRUCTION_TICKS, ScheduledPublicGameType, getMapLandTiles(), landTilesCache, log, DEFAULT_MAP_WEIGHT (+16 more)
+
+### Community 90 - "translateText"
+Cohesion: 0.01
+Nodes (160): isVerifiedUsername(), PlayerLeaderboardEntry, PlayerProfile, PlayerStatsTree, PublicProgress, RankedLeaderboardEntry, TribeLeaderboardEntry, TribeLeaderboardResponse (+152 more)
 
 ### Community 91 - "CosmeticPreviewRenderer"
-Cohesion: 0.04
-Nodes (7): CosmeticRenderCanvas, Camera, FxPass, SpiralRibbonPass, renderDpr(), CosmeticPreviewRenderer, CosmeticPreviewMode
+Cohesion: 0.02
+Nodes (17): CosmeticRenderCanvas, Camera, FxPass, SpiralRibbonPass, StructurePass, TrailPass, flickerHashByte(), UnitPass (+9 more)
 
-### Community 92 - "AllPlayersStats"
-Cohesion: 0.09
-Nodes (18): WinUpdate, AllPlayersStats, Winner, ReplayedWinner, ClientSendWinnerMessage, LiveStats, decodeClientMessage(), GameEndUpdate (+10 more)
+### Community 93 - "FfaRatingPanel.ts"
+Cohesion: 0.14
+Nodes (8): FfaGameRatingResponse, ensureFfaRatingPanelStyles(), FFA_RATING_MIN_HUMANS, FfaRatingPanel, FfaRatingPanelView, ffaRatingPanelView(), HTMLElementTagNameMap, rated
 
-### Community 93 - "FullGamePerf.ts"
-Cohesion: 0.05
-Nodes (37): fmtMB(), fmtMs(), main(), Options, parseArgs(), PROJECT_ROOT, resolveMap(), table() (+29 more)
-
-### Community 94 - "clanFetch"
+### Community 94 - ".dispose"
 Cohesion: 0.06
-Nodes (24): approveClanRequest(), banClanMember(), buyClanBoost(), checkClanTagOwnership(), clanFetch(), denyClanRequest(), disbandClan(), donateToClan() (+16 more)
+Nodes (3): mipLevels(), SkinAtlasArray, PreviewTerritoryPass
 
 ### Community 95 - "EntitySchema.ts"
 Cohesion: 0.03
-Nodes (76): AllianceData, AttackData, EmojiData, BinaryReader, decoder, BinaryWriter, encoder, unzigzag() (+68 more)
+Nodes (80): Changing the format, Code, AllianceData, AttackData, EmojiData, BinaryReader, decoder, BinaryWriter (+72 more)
 
-### Community 96 - "ClanDonationsView.ts"
-Cohesion: 0.08
-Nodes (15): ClanDonation, ClanDonationLeaderboardResponse, ClanDonationPeriod, ClanDonationsResponse, ClanDonor, fetchClanDonationLeaderboard(), ClanDonationsView, CurrencyFilter (+7 more)
+### Community 96 - "GameConfigSettings"
+Cohesion: 0.06
+Nodes (31): DOOMSDAY_CLOCK_SPEEDS, doomsdayClockDrain(), DoomsdayClockDrainConfig, DoomsdayClockFloorConfig, DoomsdayClockProfile, DoomsdayClockSpeed, DoomsdayClockWaveState, doomsdayClockWaveState() (+23 more)
 
-### Community 97 - "ClanModalTestUtils.ts"
-Cohesion: 0.15
-Nodes (19): ClanInfo, Level, prestiged, unprestiged, detailView(), dispatchNavigateBack(), apiMockFactory(), authMockFactory() (+11 more)
-
-### Community 98 - "IntentAuthorization.test.ts"
+### Community 97 - "ProfileCard"
 Cohesion: 0.09
-Nodes (25): Phase 5 — Message ingress and intent dispatch, GameConfigPatch, adjustForTeams(), applyGameConfigPatch(), COPIED_KEYS, copy(), copyNullable(), hostCheatsEnabled() (+17 more)
+Nodes (7): ensureProfileCardStyles(), flourishAllowed(), isEmbedded(), PLAYED_OPEN_KEYS_KEPT, ProfileCard, ProfileCardProgress, PRESTIGE_3
+
+### Community 98 - "WorkerClient"
+Cohesion: 0.18
+Nodes (5): WorkerMessage, generateID(), WorkerClient, createClient(), MockWorker
 
 ### Community 99 - "LobbyPlayerView.badgeFill.test.ts"
 Cohesion: 0.10
 Nodes (19): LevelBadge, badgeArrived(), badgeFrameScheduled(), badgesDrawn(), dequeueBadge(), idleWaiters, offscreenDistance(), pendingBadges() (+11 more)
 
-### Community 100 - "GameUpdateType"
-Cohesion: 0.08
-Nodes (32): EncoderOptions, StreamingEncoder, EncodeCtx, VIEW_DATA_ROUTING, DEFAULT_KEYFRAME_INTERVAL, EncodedChunk, GzipFn, ReplayAppend (+24 more)
+### Community 100 - "UpdateRegister.test.ts"
+Cohesion: 0.07
+Nodes (24): file(), __dirname, SCRIPT, files, __dirname, extractFlagLatestBlock(), Result, runFlagLatest() (+16 more)
 
-### Community 101 - "LobbyTeamView"
-Cohesion: 0.13
-Nodes (4): ClientInfo, LobbyTeamView, sameBadge(), TeamPreviewData
+### Community 101 - "TurnstileToken.ts"
+Cohesion: 0.17
+Nodes (13): Window, requestTurnstileToken(), resolveTurnstileToken(), TURNSTILE_LOAD_FAILED_CODE, TURNSTILE_TIMEOUT_CODE, TURNSTILE_TOKEN_TIMEOUT_MS, TURNSTILE_TOKEN_TTL_MS, TurnstileApi (+5 more)
 
-### Community 102 - "UsernameInput"
-Cohesion: 0.02
-Nodes (75): MAX_USERNAME_LENGTH, MIN_USERNAME_LENGTH, RENDERABLE_NAME_CHAR_RE, isTemporaryUsername(), PutUsernameResponse, UpdateUsernameResult, steamStoreUrl(), steamUrl() (+67 more)
-
-### Community 103 - "WinModal.test.ts"
+### Community 102 - "ClientEnv"
 Cohesion: 0.09
-Nodes (14): RankedType, ClanWars, FreeForAll, OneVOne, TwoVTwo, FfaRatingGame, ffaRatingGameOf(), viewerHasFfaRating() (+6 more)
+Nodes (10): The static page: booting with no server of its own, ClientEnv, deriveServerHttpBase(), deriveServerWsBase(), NoServerError, resolveServerOrigin(), shareBootstrap(), joinLobby() (+2 more)
+
+### Community 103 - "CreatorCodePanel"
+Cohesion: 0.21
+Nodes (3): SetCreatorCodeResult, CreatorCodePanel, normalizeCreatorCodeInput()
 
 ### Community 104 - "SinglePlayerModal"
 Cohesion: 0.04
-Nodes (3): loadAchievementEligibleMaps(), SinglePlayerModal, preventDisallowedKeys()
+Nodes (6): generateSingleplayerGameID(), prewarmCosmetics(), loadAchievementEligibleMaps(), SinglePlayerModal, withDeadline(), preventDisallowedKeys()
 
 ### Community 105 - "HomepagePromos.test.ts"
 Cohesion: 0.13
-Nodes (6): displacedAdDisplay, menuChromeIsTornDown(), restoreMenuChrome(), dockFlex(), joinLobby(), resize()
+Nodes (6): displacedAdDisplay, hideMenuChrome(), restoreMenuChrome(), dockFlex(), joinLobby(), resize()
 
 ### Community 106 - "FakePlayer"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (7): FakeGame, FakePlayer, rotGame(), sdConfig(), teamGame(), twoPlayerGame(), warshipGame()
+
+### Community 107 - "TribesPanel"
+Cohesion: 0.07
+Nodes (12): GetMyTribeNamesResponse, TribeName, PurchaseTribeNameResult, TribesPanel, broadcast, settle(), signInPrompt(), steamOnly (+4 more)
 
 ### Community 109 - "issue-lifecycle/github.ts"
 Cohesion: 0.13
 Nodes (36): COMMENTS, LABEL_COLORS, LABEL_DESCRIPTIONS, LABELS, REPO, STALE_CLOSE_DAYS, STALE_WARN_DAYS, logActions() (+28 more)
 
 ### Community 110 - "AdForensics.ts"
-Cohesion: 0.11
-Nodes (27): AdOnPage, creativeAttributes(), describeAd(), findEscapedAds(), findStrayAdFrames(), frameOrigin(), idString(), newestByUnit (+19 more)
+Cohesion: 0.14
+Nodes (23): AdOnPage, creativeAttributes(), describeAd(), findEscapedAds(), findStrayAdFrames(), frameOrigin(), idString(), newestByUnit (+15 more)
 
-### Community 111 - "TileRef"
+### Community 111 - "DesktopRelease.ts"
+Cohesion: 0.13
+Nodes (18): ALLOWED_ROOTS, asMapping(), buildDescriptor(), BuildOpts, clearDesktopReleaseCache(), getDescriptor(), log, ReleaseAsset (+10 more)
+
+### Community 113 - "UsernameInput"
+Cohesion: 0.07
+Nodes (10): GamePortalName, ResolvedPlayerName, resolvePlayerName(), verifiedNameOptIn(), formatClaimDate(), resolveVerifiedDefaultCohort(), UsernameInput, validateClanTag() (+2 more)
+
+### Community 114 - "FxSpritePass"
+Cohesion: 0.07
+Nodes (4): FxAttackRingPass, FxShockwavePass, FxSpritePass, buildOptional()
+
+### Community 115 - "WinModal.ts"
 Cohesion: 0.02
-Nodes (16): TileRef, BonusEventUpdate, andFN(), GameMapImpl, GridPathPlan, TrainRailPathPlan, LowestN, FailedSamSalvo (+8 more)
-
-### Community 112 - "LocalServer.ts"
-Cohesion: 0.12
-Nodes (9): ReplayPanel, ReplaySpeedChangeEvent, SPEED_ORDER, defaultReplaySpeedMultiplier, ReplaySpeedMultiplier, fast, fastest, normal (+1 more)
-
-### Community 114 - "ClanMemberSearchPagination.test.ts"
-Cohesion: 0.10
-Nodes (16): ClanMembersResponse, ClanTransferView, clan, createDetailView(), createManageView(), createTransferView(), enterSearch(), member() (+8 more)
-
-### Community 115 - "PrestigeFlow.ts"
-Cohesion: 0.09
-Nodes (9): Progress, lastPrestigeRank(), levelCap(), newIdempotencyKey(), nextPrestigeRank(), prestigeCaps(), prestigeFlare(), PrestigeFlow (+1 more)
+Nodes (79): PrestigeResponse, Progress, ensureCeremonyStyles(), Honeycomb, honeycomb(), honeycombs, renderHoneycomb(), GameXpPanelState (+71 more)
 
 ### Community 116 - "rules.ts"
 Cohesion: 0.12
@@ -1258,32 +1289,36 @@ Cohesion: 0.05
 Nodes (41): scripts, build-dev, build-prod, dev, dev:all, dev:host, dev:prod, dev:staging (+33 more)
 
 ### Community 118 - "Telemetry.ts"
-Cohesion: 0.10
-Nodes (30): @grafana/faro-web-sdk, calledFromBundle(), DROPPED_EVENTS, environmentName(), errorSamplingRate(), EVENT_RATES, eventsSent, filterSignal() (+22 more)
+Cohesion: 0.08
+Nodes (37): @grafana/faro-web-sdk@^2.12.0, @grafana/faro-web-sdk, showErrorModal(), Percentiles, percentiles(), calledFromBundle(), DROPPED_EVENTS, environmentName() (+29 more)
 
-### Community 120 - "ReplayViewer"
-Cohesion: 0.02
-Nodes (30): Changing the format, Code, Render settings, GraphicsPresets, GraphicsPresetsSchema, PALETTE_NAMES, applyGraphicsOverrides(), applyHexColor() (+22 more)
+### Community 119 - "ClanBrowseView.ts"
+Cohesion: 0.18
+Nodes (9): ClanBrowseFilter, ClanBrowseResponse, ClanBrowseSort, clanBrowseSeed(), fetchClans(), browseFilterOptions, browseSortOptions, BrowseState (+1 more)
+
+### Community 120 - "JoinLobbyModal.ts"
+Cohesion: 0.12
+Nodes (28): hasMapDetails(), renderMapDetails(), defaultSaveName(), exitIcon, settingsIcon, treeIcon, manifests, terrainMapFileLoader (+20 more)
 
 ### Community 121 - "LeaderboardPlayerList"
 Cohesion: 0.11
-Nodes (5): FfaTierBase, emptyLadders(), emptyRankLadder(), LeaderboardPlayerList, toPlayerEntry()
+Nodes (6): RankedLeaderboardResponse, FfaTierBase, emptyLadders(), emptyRankLadder(), LeaderboardPlayerList, toPlayerEntry()
 
-### Community 122 - "ReplayStore.ts"
-Cohesion: 0.05
-Nodes (40): MapLayer, buildTerrainRowSpans(), PendingRect, TerrainRowSpansResult, TerrainRect, EventCollector, PackedEventLists, ConstructionStartEvent (+32 more)
+### Community 122 - "AStarWaterHierarchical"
+Cohesion: 0.12
+Nodes (7): distSort(), distSortUnit(), closestTile(), AbstractNode, AbstractGraphAStar, AStarWaterHierarchical, SourceResolver
 
 ### Community 123 - "ClientGameRunner.ts"
 Cohesion: 0.02
-Nodes (108): MAX_UPGRADE_AMOUNT, PlayerBuildableUnitType, Emoji, flattenedEmojiTable, GameEvent, collectThreateningSams(), EMPTY_ID_SET, ghostRailPathsEqual() (+100 more)
+Nodes (105): PlayerBuildableUnitType, GameEvent, GroupTokenEvent, PartialGameRecordSchema, PlayerCosmeticRefs, ClientGameRunner, LobbyConfig, collectThreateningSams() (+97 more)
 
 ### Community 124 - "client.js"
 Cohesion: 0.15
 Nodes (36): clearPoints(), COMPARISON_COLORS, findNodeAtPosition(), getPointAtPosition(), handleMapClick(), handleTransportClick(), hidePathInfo(), hideWelcomeScreen() (+28 more)
 
-### Community 125 - "LayerBoundaries.test.ts"
-Cohesion: 0.13
-Nodes (23): oxc-parser@^0.154.0, oxc-parser, ALLOWED, ALLOWLIST, ENGINE_NPM, ENGINE_SIDE, HOMEPAGE_RENDER_SETTINGS, homepageOnDemandImports() (+15 more)
+### Community 125 - "GameHealthIndicators"
+Cohesion: 0.04
+Nodes (21): GameHealth, GameHealthContext, GameHealthState, GameMetrics, FrameProfiler, GameHealthIndicators, Warning, warnings (+13 more)
 
 ### Community 126 - "rules"
 Cohesion: 0.05
@@ -1294,8 +1329,12 @@ Cohesion: 0.16
 Nodes (6): extractPublicIdFromUrl(), FriendsList, fetchFriends(), nextFriendRequestsSeq(), publishFriendRequests(), userMeGeneration()
 
 ### Community 128 - "AdGatekeeper"
-Cohesion: 0.11
-Nodes (9): AdblockState, AdGatekeeper, adGatekeeper, AdGatekeeperOptions, Listener, persistBlock(), readPersistedBlock(), DestroyUnitsResult (+1 more)
+Cohesion: 0.12
+Nodes (8): AdblockState, AdGatekeeper, adGatekeeper, AdGatekeeperOptions, Listener, persistBlock(), readPersistedBlock(), DestroyUnitsResult
+
+### Community 129 - "RailroadPass"
+Cohesion: 0.05
+Nodes (13): CrosshairPass, QUAD_VERTS, statusAtlasUrl, railDirection(), railExtremity(), RailroadPass, SAMInfo, GhostPreviewData (+5 more)
 
 ### Community 130 - "Map Data"
 Cohesion: 0.06
@@ -1305,25 +1344,17 @@ Nodes (34): Antarctica Map, Arctic Map, AWS Terrain Tiles, Bedmap3 Antarctica Da
 Cohesion: 0.10
 Nodes (33): intl-messageformat@^11.2.3, intl-messageformat, collectFromExpression(), DYNAMIC_KEY_PATTERNS, escapeRegex(), extractDataI18nKeys(), extractTranslationKeyLikeAttrs(), FLAG_DIR (+25 more)
 
-### Community 132 - "NationCreation.ts"
-Cohesion: 0.11
-Nodes (16): AdditionalNation, Nation, compactMapNationCount(), nationCountForGame(), NationPick, nationPickForGame(), generateNationName(), generateUniqueNationName() (+8 more)
-
 ### Community 133 - "RankType"
 Cohesion: 0.09
 Nodes (20): RankType, Atoms, ConqueredGold, ConquestBots, ConquestHumans, ConquestNations, Hydros, Lifetime (+12 more)
 
-### Community 134 - "LobbyPresets.ts"
-Cohesion: 0.23
-Nodes (11): TeamCountConfigSchema, DOOMSDAY_CLOCK_SPEEDS, deleteLobbyPreset(), LOBBY_PRESETS_KEY, LobbyPreset, LobbyPresetConfigSchema, LobbyPresetSchema, matchesPresetName() (+3 more)
+### Community 134 - "CosmeticSchemas.ts"
+Cohesion: 0.01
+Nodes (134): ColorPalette, CosmeticPackItem, CosmeticPackItemSchema, CosmeticPackSchema, CosmeticSchema, CrownSchema, Effect, EFFECT_TYPES (+126 more)
 
-### Community 135 - "ClanStatsBreakdown.ts"
-Cohesion: 0.13
-Nodes (10): ClanMemberStats, ClanMemberWL, RANKED_BREAKDOWN_KEYS, TEAM_BREAKDOWN_KEYS, renderWLBarRow(), ClanStatsBreakdown, hasGames(), labelForSubKey() (+2 more)
-
-### Community 136 - "ClanBrowseView.ts"
-Cohesion: 0.18
-Nodes (9): ClanBrowseFilter, ClanBrowseResponse, ClanBrowseSort, clanBrowseSeed(), fetchClans(), browseFilterOptions, browseSortOptions, BrowseState (+1 more)
+### Community 135 - "PackedUnitUpdates.ts"
+Cohesion: 0.08
+Nodes (28): OFFSET_HEALTH, OFFSET_ID, OFFSET_LAST_POS, OFFSET_LEVEL, OFFSET_MARKED_FOR_DELETION, OFFSET_NUKE_WAIT_TICKS, OFFSET_PACKED_A, OFFSET_PACKED_B (+20 more)
 
 ### Community 137 - "env"
 Cohesion: 0.06
@@ -1334,144 +1365,132 @@ Cohesion: 0.15
 Nodes (30): CombinedBinaryHeader, Coord, GeneratorArgs, LoggerFromContext(), convertToWebP(), createCombinedBinary(), createMapThumbnail(), createMiniMap() (+22 more)
 
 ### Community 139 - "HomepagePromos"
-Cohesion: 0.13
-Nodes (3): HomepagePromos, pageIsOpen(), reportEvent()
+Cohesion: 0.14
+Nodes (3): HomepagePromos, pageIsOpen(), menuChromeIsTornDown()
 
-### Community 140 - "zbin — compact binary serialization for zod schemas"
-Cohesion: 0.15
-Nodes (20): Boundaries, Compatibility: all peers must run the same build, Constraints go in the builder options, Contexts (dictionary compression), Encoding highlights, Errors, Limits, What auto-derives (+12 more)
+### Community 140 - "LeaderboardFfaRankTabs.test.ts"
+Cohesion: 0.29
+Nodes (9): fullPage(), open(), overall(), players(), row(), selectedTab(), settle(), tab() (+1 more)
 
-### Community 142 - "PackedUnitUpdates.ts"
-Cohesion: 0.08
-Nodes (28): OFFSET_HEALTH, OFFSET_ID, OFFSET_LAST_POS, OFFSET_LEVEL, OFFSET_MARKED_FOR_DELETION, OFFSET_NUKE_WAIT_TICKS, OFFSET_PACKED_A, OFFSET_PACKED_B (+20 more)
+### Community 141 - "EffectEditorState.ts"
+Cohesion: 0.06
+Nodes (36): lil-gui@^0.21.0, EffectAttributesFor, StructuresEffectAttributesSchema, TRAIL_EFFECT_TYPES, lil-gui, FluentSlider, ConfigProp, buildEffectEditor() (+28 more)
+
+### Community 142 - "LobbySocket.ts"
+Cohesion: 0.07
+Nodes (17): The one thing a feed cannot say: nothing at all, PublicGames, getRandomWorkerPath(), LobbySocketOptions, PublicLobbySocket, ServerListStatus, describeSocketClose(), ABNORMAL_CLOSE (+9 more)
 
 ### Community 143 - "env"
 Cohesion: 0.06
 Nodes (33): ADMIN_BOT_API_KEY, API_KEY, CDN_BASE, DEPLOY_TARGETS_DEV, DEPLOYMENT_ID, ENV, ENVIRONMENT, FARO_COLLECTOR_URL (+25 more)
 
 ### Community 144 - "SavedGamesPanel"
-Cohesion: 0.08
-Nodes (25): SavedGame, SavedGameSchema, SavedGamesListResponseSchema, SavedGamesPanel, authedFetch(), deleteSavedGame(), downloadSavedGame(), errorFor() (+17 more)
+Cohesion: 0.07
+Nodes (29): SavedGame, SavedGameSchema, SavedGamesListResponseSchema, HTMLElementTagNameMap, LoadSavedGameDetail, savedGameIdFrom(), savedGameShareUrl(), SavedGamesPanel (+21 more)
 
 ### Community 145 - "PlayerStatsSummary.ts"
 Cohesion: 0.08
 Nodes (17): buildPlayerStatsSummary(), formatPerGame(), INVERTED_UNIT_ICONS, METRIC_GROUPS, METRIC_ICONS, METRIC_LABELS, METRIC_SHORT_LABELS, METRIC_TONES (+9 more)
 
-### Community 146 - "ClanModal"
-Cohesion: 0.10
-Nodes (3): ClanModal, isListTab(), ProfileOrigin
+### Community 146 - "IntentAuthorization.test.ts"
+Cohesion: 0.09
+Nodes (23): Phase 5 — Message ingress and intent dispatch, GameConfigPatch, adjustForTeams(), applyGameConfigPatch(), COPIED_KEYS, copy(), copyNullable(), hostCheatsEnabled() (+15 more)
 
-### Community 147 - ".player"
-Cohesion: 0.02
-Nodes (28): euclDistFN(), SnapshotError, AllianceRejectExecution, BreakAllianceExecution, BoatRetreatExecution, DonateGoldExecution, MarkDisconnectedExecution, MirvExecution (+20 more)
+### Community 147 - "TileRef"
+Cohesion: 0.01
+Nodes (40): TileRef, PlayerID, TerrainType, Highland, Impassable, Mountain, Ocean, Plains (+32 more)
 
 ### Community 149 - "ViverseSDK"
-Cohesion: 0.11
-Nodes (4): hostMatches(), readSession(), ViverseSDK, writeSession()
+Cohesion: 0.09
+Nodes (6): hostMatches(), readSession(), ViverseSDK, viverseSDK, WrapperReply, writeSession()
 
-### Community 151 - "PlayerProfileModal"
-Cohesion: 0.02
-Nodes (85): PlayerProfile, fetchPublicPlayerProfile(), fetchClanGames(), CosmeticInfo, ffaSummaryFromProfile(), REQUEST_DATE_FORMAT, DESKTOP_STEP_KEYS, LIMITED_NOTES (+77 more)
+### Community 151 - "GamePreviewBuilder.ts"
+Cohesion: 0.10
+Nodes (23): formatPlayerDisplayName(), ClanTagSchema, buildPreview(), countActivePlayers(), formatDateTimeParts(), formatDuration(), normalizeTimestamp(), parseWinner() (+15 more)
 
 ### Community 152 - "WinModalProvisionalXp.test.ts"
 Cohesion: 0.11
 Nodes (27): aliveGame(), BREAKDOWN, CONFIG, currentLevel(), END_BREAKDOWN, endGame(), endServerXp(), endSnapshot() (+19 more)
 
-### Community 153 - "AdminBotRoutes.ts"
-Cohesion: 0.08
-Nodes (21): ID, IntentSchema, LobbyAccentSchema, applyListing(), fail(), lobbyResponse(), parseCreateGameRequest(), ParsedCreateGame (+13 more)
+### Community 153 - "ClanStatsBreakdown.ts"
+Cohesion: 0.14
+Nodes (8): RANKED_BREAKDOWN_KEYS, TEAM_BREAKDOWN_KEYS, renderWLBarRow(), ClanStatsBreakdown, hasGames(), labelForSubKey(), LEVEL_LEFT_PAD, SubKey
 
 ### Community 154 - "PlayerRow"
-Cohesion: 0.13
-Nodes (3): PlayerRow, basePlayer, RowOptions
-
-### Community 155 - "SettingsModal"
-Cohesion: 0.03
-Nodes (30): GameRightSidebar, ShowReplayPanelEvent, defaultSaveName(), SettingsModal, ShowSettingsModalEvent, PauseGameIntentEvent, clickFullscreen(), fakeGame() (+22 more)
+Cohesion: 0.12
+Nodes (4): PlayerInfo, PlayerRow, basePlayer, RowOptions
 
 ### Community 156 - "GraphicsPresetSelector.ts"
-Cohesion: 0.09
-Nodes (9): GraphicsPresetSelector, GraphicsPresetTools, BUILTIN_PRESETS, migrateLegacyGraphicsSettings(), parseGraphicsOverridesJson(), stableStringify(), GraphicsOverridesSchema, GRAPHICS_KEY (+1 more)
+Cohesion: 0.05
+Nodes (25): SettingColor, ambientSliderToValue(), ambientValueToSlider(), COSMETIC_CATEGORIES, CosmeticCategory, COSMETICS_SHOW_FROM_LABELS, falloffToUnitGlowSlider(), NUKE_COLOR_DEFAULT (+17 more)
+
+### Community 157 - "zbin — compact binary serialization for zod schemas"
+Cohesion: 0.15
+Nodes (20): Boundaries, Compatibility: all peers must run the same build, Constraints go in the builder options, Contexts (dictionary compression), Encoding highlights, Errors, Limits, What auto-derives (+12 more)
 
 ### Community 158 - "WaterNukeRebuildPerf.ts"
 Cohesion: 0.13
 Nodes (16): currentDir, finalizes, findSpan(), header, initialBuild, lastRootSpan(), mirvTargets, queueCrater() (+8 more)
 
-### Community 159 - "NavNotificationsController"
-Cohesion: 0.12
-Nodes (6): navNotifications, NavNotificationsController, {
-  fetchFriendRequests,
-  getCosmeticsHash,
-  getGamesPlayed,
-  getUserProfile,
-  isOnCrazyGames,
-  latestUserMeResponse,
-  nextFriendRequestsSeq,
-}, host(), linkedUser, pendingRequest
-
-### Community 160 - "HostLobbyModal"
+### Community 159 - "src/index.ts"
 Cohesion: 0.06
-Nodes (5): isValidGameID(), HostLobbyModal, parseBoundedFloatFromInput(), parseBoundedIntegerFromInput(), toOptionalNumber()
+Nodes (18): MAX_MAPPING_SIZE, ZbContext, ZbTable, zb, ZbMethods, Fuzz, FuzzSchema, IDS (+10 more)
+
+### Community 160 - "benchmark/run.ts"
+Cohesion: 0.13
+Nodes (25): AdapterResults, main(), printTableFooter(), printTableHeader(), printTableRow(), printUsage(), runBenchmark(), TABLE_HEADERS (+17 more)
 
 ### Community 161 - "steps"
 Cohesion: 0.07
 Nodes (26): DRY_RUN, GITHUB_TOKEN, PR_NUMBER, name, runs-on, steps, timeout-minutes, jobs (+18 more)
 
-### Community 162 - "NukeTrajectoryPass"
+### Community 162 - "runInterrupt"
 Cohesion: 0.13
-Nodes (10): Adding a new pass, Asset pipeline, Camera + input, CLAUDE.md — `src/client/render/`, Directory map, Pass conventions, Pipeline, NukeTrajectoryPass (+2 more)
+Nodes (15): BootInterruptPorts, entitled(), formatGrantDate(), forShownGrant(), lapseShownAfterDispatch(), nextBootInterrupt(), runBootInterrupt(), runInterrupt() (+7 more)
 
 ### Community 163 - "UnitView"
 Cohesion: 0.02
-Nodes (48): AllianceExpiredUpdate, AllianceExtensionUpdate, AllianceRequestReplyUpdate, BrokeAllianceUpdate, DisplayChatMessageUpdate, DisplayMessageUpdate, DonateEventUpdate, TargetPlayerUpdate (+40 more)
+Nodes (79): Decisions taken, MessageType, ALLIANCE_ACCEPTED, ALLIANCE_BROKEN, ALLIANCE_EXPIRED, ALLIANCE_REJECTED, ALLIANCE_REQUEST, ATTACK_CANCELLED (+71 more)
 
-### Community 164 - "ClanManageView"
-Cohesion: 0.18
-Nodes (4): demoteMember(), promoteMember(), updateClan(), ClanManageView
-
-### Community 166 - "WinModalXp.test.ts"
-Cohesion: 0.19
-Nodes (9): anonymous, eligible(), finishReveal(), { getUserMe, invalidateUserMe, fetchProgressionConfig, isLoggedIn }, panel(), reaching(), settle(), signedIn (+1 more)
-
-### Community 167 - "benchmark/run.ts"
+### Community 164 - "LocalServer"
 Cohesion: 0.13
-Nodes (25): AdapterResults, main(), printTableFooter(), printTableHeader(), printTableRow(), printUsage(), runBenchmark(), TABLE_HEADERS (+17 more)
+Nodes (12): admitted, key(), rememberAdmitted(), wasAdmitted(), getPersistentID(), compress(), LocalServer, persistentID (+4 more)
+
+### Community 165 - "ensureServerList"
+Cohesion: 0.15
+Nodes (17): A pinned page is never "outdated", Opening a game at its server's version, ClientDevice, createNextLobby(), fetchLobbyListed(), queueLobby(), setLobbyListed(), getPlayToken() (+9 more)
+
+### Community 166 - "DetailedGameViewModal"
+Cohesion: 0.10
+Nodes (4): boundValue(), DetailedGameViewModal, toggle(), newModal()
+
+### Community 167 - ".width"
+Cohesion: 0.13
+Nodes (3): WaterManager, expectMagnitudesMatchOracle(), scratchMagnitudes()
 
 ### Community 168 - "labyrinth/manifest.json"
 Cohesion: 0.08
 Nodes (25): additionalNations, categories, id, map, map16x, height, num_land_tiles, width (+17 more)
 
-### Community 169 - "WinCheckExecution"
-Cohesion: 0.18
-Nodes (6): isRankedTeamGame(), WinCheckExecution, checkWithTiles(), rankedFfaGame(), setup2v2(), setupClanWars()
+### Community 169 - "SocketIngress.ts"
+Cohesion: 0.08
+Nodes (23): decodeClientMessageUnvalidated(), ClientBucket, ClientMsgRateLimiter, RateLimitResult, Gatekeeper, guardGatekeeper(), IntentObservation, loadGatekeeper() (+15 more)
 
 ### Community 170 - "PlayerStatsTreeView"
-Cohesion: 0.11
-Nodes (3): PlayerStatsGameMode, PlayerStatsLeaf, PlayerStatsTreeView
+Cohesion: 0.07
+Nodes (19): isDifficulty(), isEnumValue(), isGameMode(), isGameType(), PlayerRecentStats, PlayerStatsGameMode, PlayerStatsGameModes, PlayerStatsLeaf (+11 more)
 
-### Community 171 - "GameConfigSettings"
-Cohesion: 0.09
-Nodes (17): DoomsdayClockSpeed, cardClass(), DIFFICULTY_ICON, DIFFICULTY_OPTIONS, ENABLES_ICON, GameConfigSettings, HOST_CHEATS_ICON, MAP_ICON (+9 more)
+### Community 171 - "FriendsList.ts"
+Cohesion: 0.21
+Nodes (15): FriendRequestsResponse, FriendRequestsResponseSchema, FriendsListResponse, FriendsListResponseSchema, SendFriendRequestResponse, SendFriendRequestResponseSchema, acceptFriendRequest(), deleteFriendRequest() (+7 more)
 
 ### Community 172 - "Medieval theme — design"
 Cohesion: 0.13
 Nodes (14): AI nations, Anti-goals, Approaches considered, Capital tier ladder (replaces the nuke tiers), Constraints, Decided after review, Goals, Intent (+6 more)
 
-### Community 173 - "AtlasMap.ts"
-Cohesion: 0.05
-Nodes (26): decodeArc(), formatNumber(), largeEnough(), main(), OUT, Point, project(), projection (+18 more)
-
-### Community 175 - "EndGameUpdatePerf.ts"
-Cohesion: 0.04
-Nodes (56): HashUpdate, UNIT_UPDATE_STRIDE, loadTerrainMap(), simpleHash(), Executor, createGame(), createNationsForGame(), createRandomNations() (+48 more)
-
-### Community 176 - "TransportReconnect.test.ts"
-Cohesion: 0.17
-Nodes (6): fromGame(), gameLoad(), Handler, page, Poki, FakeWebSocket
-
-### Community 177 - "ControlPanel"
-Cohesion: 0.07
-Nodes (11): ControlPanel, TutorialPanel, STEP_DONE_LINGER_TICKS, TUTORIAL_STEPS, TutorialContext, TutorialHighlight, TutorialProgress, TutorialStep (+3 more)
+### Community 177 - "SteamLinkModal.test.ts"
+Cohesion: 0.16
+Nodes (12): answerSteamLinkConflictMock, fetchSteamLinkTicketMock, getUserMeMock, invalidateUserMeMock, isLoggedInMock, makeUserMe(), reachCodeConfirm(), reachConfirmation() (+4 more)
 
 ### Community 178 - "with"
 Cohesion: 0.08
@@ -1481,9 +1500,9 @@ Nodes (23): jobs, stale, name, on, schedule, pull-requests, cron, permissions (+
 Cohesion: 0.11
 Nodes (14): vitest-canvas-mock@^1.1.4, vitest-canvas-mock, drained, order, disconnects, HTMLElementTagNameMap, lateUpdates, LEAK_DELAY_MS (+6 more)
 
-### Community 180 - "Matchmaking.test.ts"
-Cohesion: 0.09
-Nodes (12): alertMocks, apiMocks, envMocks, FakeNotification, FakeWebSocket, matchAndCheck(), openAndJoin(), openWith() (+4 more)
+### Community 180 - "LeaderboardClanTable"
+Cohesion: 0.13
+Nodes (8): ClanLeaderboardEntry, checkClanTagOwnership(), fetchClanExists(), fetchClanGames(), fetchClanLeaderboard(), LeaderboardClanTable, okJson(), spyBrowse()
 
 ### Community 181 - "choppingblock/manifest.json"
 Cohesion: 0.08
@@ -1493,21 +1512,25 @@ Nodes (23): additionalNations, categories, forced_modifiers, id, map, map16x, he
 Cohesion: 0.08
 Nodes (23): additionalNations, categories, forced_modifiers, id, map, map16x, height, num_land_tiles (+15 more)
 
-### Community 184 - "CreatorCodePanel.test.ts"
-Cohesion: 0.20
-Nodes (7): creator(), CreatorBinding, findButton(), findOButton(), input(), { setCreatorCode, clearCreatorCode, getUserMe }, type()
+### Community 183 - "ClanModal"
+Cohesion: 0.10
+Nodes (4): ClanModal, isListTab(), ClanGameHistoryCache, ProfileOrigin
 
-### Community 185 - "GameMap"
+### Community 184 - "UserMeResponse"
 Cohesion: 0.03
-Nodes (39): GameMap, TeamGameSpawnAreas, UnitPredicate, hexDistFN(), isInIsometricTile(), isometricDistFN(), manhattanDistFN(), rectDistFN() (+31 more)
+Nodes (18): UserMeResponse, EffectType, NukeExplosionType, CosmeticPreviewBubble, isPreviewableCosmetic(), EffectsGrid, EffectSlotSelection, PackContentsDialog (+10 more)
 
-### Community 186 - "game.mjs"
-Cohesion: 0.04
-Nodes (58): BASE_URL, gotoHome(), launch(), openSoloModal(), attack(), clickWorld(), findSpawnTile(), openRadialMenu() (+50 more)
+### Community 186 - "contained.mjs"
+Cohesion: 0.10
+Nodes (13): c, joinCountReaches(), joins(), c, c, consoles, pages, consoles (+5 more)
 
 ### Community 187 - "PlayerStats"
-Cohesion: 0.12
-Nodes (14): boatUnits, bombUnits, otherUnits, BUILDING_ORDER, buildingUnits, PlayerStatsTable, StatsRow, statsSection() (+6 more)
+Cohesion: 0.11
+Nodes (16): boatUnits, bombUnits, otherUnits, PlayerStats, BUILDING_ORDER, buildingUnits, PlayerStatsTable, StatsRow (+8 more)
+
+### Community 188 - "LayerBoundaries.test.ts"
+Cohesion: 0.13
+Nodes (23): oxc-parser@^0.154.0, oxc-parser, ALLOWED, ALLOWLIST, ENGINE_NPM, ENGINE_SIDE, HOMEPAGE_RENDER_SETTINGS, homepageOnDemandImports() (+15 more)
 
 ### Community 189 - "babelmandebstrait/manifest.json"
 Cohesion: 0.09
@@ -1541,17 +1564,13 @@ Nodes (22): additionalNations, categories, id, map, map16x, height, num_land_til
 Cohesion: 0.09
 Nodes (22): additionalNations, categories, id, map, map16x, height, num_land_tiles, width (+14 more)
 
-### Community 198 - "PokiSDK.ts"
-Cohesion: 0.11
-Nodes (8): isPokiHost(), keepPokiParams(), loadSdkScript(), PokiApi, pokiSDK, readSession(), Window, writeSession()
-
-### Community 199 - "CreatorCode.ts"
-Cohesion: 0.44
-Nodes (7): consumeCreatorCodePath(), normalizeCreatorCodeInput(), parseCreatorCodePath(), PENDING_CREATOR_CODE_KEY, resumePendingCreatorCode(), stashPendingCreatorCode(), takePendingCreatorCode()
+### Community 199 - "ClanBansView"
+Cohesion: 0.12
+Nodes (8): banClanMember(), buyClanBoost(), clanFetch(), fetchClanBans(), joinClan(), unbanClanMember(), ClanBansView, STATUS
 
 ### Community 200 - "ZbDecodeError"
-Cohesion: 0.19
-Nodes (6): decodeSnapshotValue(), ByteReader, ZbDecodeError, decodeContract(), lazyCodec(), readCount()
+Cohesion: 0.20
+Nodes (5): decodeSnapshotValue(), ByteReader, ZbDecodeError, lazyCodec(), readCount()
 
 ### Community 201 - "aegean/manifest.json"
 Cohesion: 0.09
@@ -1613,17 +1632,17 @@ Nodes (21): categories, id, map, map16x, height, num_land_tiles, width, map4x (+
 Cohesion: 0.09
 Nodes (21): categories, id, map, map16x, height, num_land_tiles, width, map4x (+13 more)
 
-### Community 217 - "SteamHandoffModal"
-Cohesion: 0.15
-Nodes (3): SteamHandoffModal, cancelLaunchMock, launchSteamJoinMock
+### Community 216 - "HostLobbyModal"
+Cohesion: 0.04
+Nodes (14): isValidGameID(), ListLobbyOptions, HostLobbyModal, getBotsForCompactMap(), getNationsForCompactMap(), getRandomMapType(), getUpdatedDisabledUnits(), nationsConfigToSlider() (+6 more)
 
-### Community 218 - "ServerEnv"
-Cohesion: 0.02
-Nodes (119): Diagnosis, Phase 2 — Inject the hidden dependencies, A non-`open` server stops offering ranked matches too (OPE-469), API-side (closed source, not a PR here) — matchmaking DO key, Decisions (settled 2026-09-08), Design summary, Future (discussed, not built), Multi-Server Architecture — Implementation Plan (+111 more)
+### Community 218 - "ServerEnv.ts"
+Cohesion: 0.05
+Nodes (38): IntentSchema, AssetManifest, ClusterConfig, ClusterEntry, ClusterEntrySchema, InstanceLetterSchema, GameEnv, Dev (+30 more)
 
 ### Community 219 - "genStructureAtlas.ts"
 Cohesion: 0.11
-Nodes (29): ACCENT_GREY, atlasPixels(), atlasPng(), chunk(), encodePng(), rgb(), structureAtlasPng(), unitAtlasPng() (+21 more)
+Nodes (28): ACCENT_GREY, atlasPixels(), atlasPng(), chunk(), encodePng(), rgb(), structureAtlasPng(), unitAtlasPng() (+20 more)
 
 ### Community 220 - "properties"
 Cohesion: 0.12
@@ -1681,13 +1700,13 @@ Nodes (20): categories, featured_rank, forced_modifiers, id, layers, map, map16x
 Cohesion: 0.09
 Nodes (21): categories, featured_rank, forced_modifiers, id, landmarks, layers, map, map16x (+13 more)
 
-### Community 235 - "ref_path"
-Cohesion: 0.02
-Nodes (131): Coordinates, CustomTribeSchema, featuredRankRule, LandmarkSchema, LayerPlacement, ListedModifierKey, MapInfoSchema, mapInfoShape (+123 more)
+### Community 235 - "LangSelector"
+Cohesion: 0.11
+Nodes (5): flattenTranslations(), LangSelector, defaultLocale(), resolvedDefaultLanguage(), makeSelector()
 
-### Community 236 - "PlayerStatsTree.ts"
-Cohesion: 0.12
-Nodes (16): isDifficulty(), isEnumValue(), isGameMode(), isGameType(), PlayerRecentStats, PlayerStatsGameModes, ALL_SELECTION, AllSelection (+8 more)
+### Community 236 - "generate.ts"
+Cohesion: 0.18
+Nodes (13): currentFile, generateScenarioContent(), generateScenarioForMap(), GenerationOptions, main(), mapsDirectory, pathfindingDir, Port (+5 more)
 
 ### Community 237 - "updates"
 Cohesion: 0.10
@@ -1857,9 +1876,13 @@ Nodes (19): additionalNations, categories, id, map, map16x, height, num_land_til
 Cohesion: 0.22
 Nodes (5): bridge(), DesktopPresence, desktopPresence, PresenceBridge, PresenceState
 
-### Community 279 - "FriendsList.ts"
-Cohesion: 0.21
-Nodes (15): FriendRequestsResponse, FriendRequestsResponseSchema, FriendsListResponse, FriendsListResponseSchema, SendFriendRequestResponse, SendFriendRequestResponseSchema, acceptFriendRequest(), deleteFriendRequest() (+7 more)
+### Community 279 - "GraphicsAdvancedSettings"
+Cohesion: 0.06
+Nodes (4): detailValue(), GraphicsAdvancedSettings, sliderValue(), GraphicsOverrides
+
+### Community 280 - "FeaturedStream.ts"
+Cohesion: 0.22
+Nodes (8): Corner, CORNER_CLASS, cornerFromCenter(), isCoarsePointer(), isOffFrame(), TwitchGlobal, TwitchPlayerCtor, Window
 
 ### Community 282 - "codegen.go"
 Cohesion: 0.16
@@ -1869,9 +1892,9 @@ Nodes (10): generateEnJSON(), generateMapsTS(), loadMapInfos(), parseCustomTribe
 Cohesion: 0.09
 Nodes (23): description, prefixItems, type, description, type, exclusiveMinimum, maximum, type (+15 more)
 
-### Community 284 - ".start"
-Cohesion: 0.09
-Nodes (11): GameHealth, GameHealthContext, GameHealthState, GameHealthIndicators, Warning, warnings, expectOffsets(), baseline() (+3 more)
+### Community 284 - "StreamsFeed.ts"
+Cohesion: 0.20
+Nodes (7): StreamsFeedSchema, EMPTY_FEED, Listener, streamsFeed, getStreams, entry, getStreamsMock
 
 ### Community 285 - "shared/package.json"
 Cohesion: 0.14
@@ -2105,25 +2128,9 @@ Nodes (18): categories, id, map, map16x, height, num_land_tiles, width, map4x (+
 Cohesion: 0.11
 Nodes (18): categories, id, map, map16x, height, num_land_tiles, width, map4x (+10 more)
 
-### Community 343 - "NukeTrajectoryPerf.ts"
-Cohesion: 0.08
-Nodes (20): benchmark@^2.1.4, benchmark, denseSams, enemyPlayer, giantSams, inGameStaticTrajectory, mapH, myPlayer (+12 more)
-
-### Community 345 - "LangSelector"
-Cohesion: 0.11
-Nodes (5): flattenTranslations(), LangSelector, defaultLocale(), resolvedDefaultLanguage(), makeSelector()
-
-### Community 346 - "fx-pass/index.ts"
-Cohesion: 0.08
-Nodes (6): FxAttackRingPass, calculateExplosionDurationMs(), FxShockwavePass, FxSpritePass, seededRandom(), buildOptional()
-
-### Community 347 - "MapConsistency.test.ts"
+### Community 346 - "Tag"
 Cohesion: 0.13
-Nodes (11): allMapKeys, EN_JSON, EN_JSON_META_KEYS, MAP_GEN_MAPS, mapsById, NationEntry, PREVIEW_FOLDER_EXCEPTIONS, readInfoJson() (+3 more)
-
-### Community 348 - "debug/index.ts"
-Cohesion: 0.11
-Nodes (25): lil-gui@^0.21.0, lil-gui, createClientGame(), createWebGLView(), ConfigProp, DebugNode, folder(), FolderNode (+17 more)
+Nodes (15): Tag, Array, BigInt, DeltaU32, False, Float, NegInt, NewString (+7 more)
 
 ### Community 349 - "Players"
 Cohesion: 0.11
@@ -2131,7 +2138,7 @@ Nodes (17): API Usage, Clan Leaderboard, Clan Map History, Clan Sessions, Clan s
 
 ### Community 350 - "zb.ts"
 Cohesion: 0.10
-Nodes (44): ZbEncodeError, arrayCodec(), attach(), bigintCodec, boolByteCodec, codecFor(), constCodec(), defOf() (+36 more)
+Nodes (45): ZbEncodeError, arrayCodec(), attach(), bigintCodec, boolByteCodec, codecFor(), constCodec(), decodeContract() (+37 more)
 
 ### Community 351 - "close"
 Cohesion: 0.11
@@ -2142,8 +2149,12 @@ Cohesion: 0.11
 Nodes (17): additionalNations, author, categories, description, forced_modifiers, id, location, lat (+9 more)
 
 ### Community 353 - "TrainStation"
-Cohesion: 0.03
-Nodes (24): ReachableStation, RecomputeRailClusterExecution, TrainExecution, RailNetwork, createRailNetwork(), GhostRailroad, StationManagerImpl, getOrientedRailroad() (+16 more)
+Cohesion: 0.02
+Nodes (30): RecomputeRailClusterExecution, RailNetwork, GhostRailNetworkState, GhostRailroad, GhostTrainStation, RailGraphStation, RailNetworkImpl, RailPathFinderService (+22 more)
+
+### Community 354 - "SinglePlayerModal.ts"
+Cohesion: 0.07
+Nodes (21): TeamCountConfigSchema, GameStartingModal, deleteLobbyPreset(), LOBBY_PRESETS_KEY, LobbyPreset, LobbyPresetConfig, LobbyPresetConfigSchema, LobbyPresetSchema (+13 more)
 
 ### Community 355 - "didier/manifest.json"
 Cohesion: 0.11
@@ -2193,9 +2204,9 @@ Nodes (17): categories, id, map, map16x, height, num_land_tiles, width, map4x (+
 Cohesion: 0.11
 Nodes (17): categories, id, map, map16x, height, num_land_tiles, width, map4x (+9 more)
 
-### Community 367 - "RailroadPass"
-Cohesion: 0.06
-Nodes (11): CrosshairPass, railDirection(), railExtremity(), RailroadPass, SAMInfo, GhostPreviewData, render(), preview() (+3 more)
+### Community 367 - "GPURenderer"
+Cohesion: 0.02
+Nodes (66): findEffect(), isTrailEffect(), NukeExplosionAttributes, decodePatternData(), PatternDecoder, PlayerCosmetics, colord, getCachedCosmetics() (+58 more)
 
 ### Community 368 - "review"
 Cohesion: 0.12
@@ -2229,17 +2240,21 @@ Nodes (16): additionalNations, author, categories, description, id, location, la
 Cohesion: 0.24
 Nodes (7): encodeSnapshotValue(), SnapshotByteWriter, SnapshotCodecError, textEncoder, TYPED_ARRAYS, TypedArray, typedArrayKind()
 
-### Community 376 - "Tag"
-Cohesion: 0.13
-Nodes (15): Tag, Array, BigInt, DeltaU32, False, Float, NegInt, NewString (+7 more)
+### Community 376 - "MapGenerator"
+Cohesion: 0.10
+Nodes (18): Maps, Adding Flags, Categories, Command Line Flags, Create info.json, Creating a new map, 🛠️ Development Tools, Example (+10 more)
 
-### Community 377 - "TurnstileToken.ts"
+### Community 377 - "ReplayControls.ts"
+Cohesion: 0.04
+Nodes (21): getIdentityTokenAudiences(), CopyButton, IdentityTokenCard, continueIcon, exitButton(), exitFullscreenIcon, exitIcon, fullscreenIcon (+13 more)
+
+### Community 378 - "GoldRateTracker"
 Cohesion: 0.19
-Nodes (12): Window, requestTurnstileToken(), resolveTurnstileToken(), TURNSTILE_LOAD_FAILED_CODE, TURNSTILE_TIMEOUT_CODE, TURNSTILE_TOKEN_TIMEOUT_MS, TURNSTILE_TOKEN_TTL_MS, TurnstileApi (+4 more)
+Nodes (4): GoldRateTracker, goldRateTracker, GoldSample, Sample
 
-### Community 380 - "LeaderboardClanTable"
-Cohesion: 0.24
-Nodes (3): ClanLeaderboardEntry, ClanLeaderboardResponse, LeaderboardClanTable
+### Community 380 - "split-packages/run.ts"
+Cohesion: 0.12
+Nodes (23): packageOf(), rel(), specifierFor(), args, changed, clauseText(), dryRun, Edit (+15 more)
 
 ### Community 381 - "deploy"
 Cohesion: 0.12
@@ -2289,17 +2304,21 @@ Nodes (15): author, categories, description, id, location, lat, lon, name (+7 mo
 Cohesion: 0.15
 Nodes (17): description, items, type, items, additionalProperties, required, description, items (+9 more)
 
-### Community 393 - "PatternPreviewCanvas"
-Cohesion: 0.19
-Nodes (4): generatePreviewDataUrl(), paintPattern(), PatternPreviewCanvas, previewKey()
+### Community 393 - "NukeTrajectoryPerf.ts"
+Cohesion: 0.08
+Nodes (20): benchmark@^2.1.4, benchmark, denseSams, enemyPlayer, giantSams, inGameStaticTrajectory, mapH, myPlayer (+12 more)
 
-### Community 396 - "PokiBridge.ts"
-Cohesion: 0.21
-Nodes (13): AdStarted, call(), connectPokiBridge(), getURLParam(), isPokiBridged(), listen(), pageId, pending (+5 more)
+### Community 394 - "PokiSDK.ts"
+Cohesion: 0.11
+Nodes (8): isPokiHost(), keepPokiParams(), loadSdkScript(), PokiApi, pokiSDK, readSession(), Window, writeSession()
 
-### Community 397 - "MarketingConsentToast"
-Cohesion: 0.14
-Nodes (3): MarketingConsentToast, Consent, { setMarketingConsent }
+### Community 396 - "MapConsistency.test.ts"
+Cohesion: 0.13
+Nodes (11): allMapKeys, EN_JSON, EN_JSON_META_KEYS, MAP_GEN_MAPS, mapsById, NationEntry, PREVIEW_FOLDER_EXCEPTIONS, readInfoJson() (+3 more)
+
+### Community 397 - "state"
+Cohesion: 0.04
+Nodes (9): withdrawClanRequest(), ClanMyRequestsView, ConfirmDialog, CustomCurrencyCard, IOSAddToHomeScreenBanner, MarketingConsentToast, Consent, { setMarketingConsent } (+1 more)
 
 ### Community 398 - "GeneratorLogger"
 Cohesion: 0.14
@@ -2349,9 +2368,9 @@ Nodes (14): author, categories, id, location, lat, lon, name, nations (+6 more)
 Cohesion: 0.17
 Nodes (14): dependencies, @openfront/engine-api@0.0.0, @openfront/engine-lib@0.0.0, @openfront/zbin@0.0.0, zod@^4.4.2, exports, @openfront/engine-api, @openfront/engine-lib (+6 more)
 
-### Community 411 - "FeaturedStream.ts"
-Cohesion: 0.20
-Nodes (9): Corner, CORNER_CLASS, cornerFromCenter(), isOffFrame(), TwitchGlobal, TwitchPlayerCtor, Window, watchUrl() (+1 more)
+### Community 411 - "DiffPlayerUpdatePerf.ts"
+Cohesion: 0.12
+Nodes (24): allianceArrayEqual(), attackArrayMembershipEqual(), diffPlayerUpdate(), emojiArrayEqual(), numberArrayEqual(), packAttackTroopDeltas(), stringArrayEqual(), stringSetEqual() (+16 more)
 
 ### Community 412 - "testdata/maps/giantworldmap/manifest.json"
 Cohesion: 0.13
@@ -2501,33 +2520,29 @@ Nodes (13): dependencies, @octokit/rest@^21.0.2, tsx@^4.21.0, description, engin
 Cohesion: 0.16
 Nodes (13): dependencies, @octokit/rest@^21.0.2, tsx@^4.21.0, description, engines, node, npm, @octokit/rest (+5 more)
 
-### Community 449 - "LeaderboardTribeTable.ts"
-Cohesion: 0.08
-Nodes (12): SteamUser, TribeLeaderboardEntry, TribeLeaderboardResponse, TribeStatsResponse, fetchTribeLeaderboard(), fetchTribeLeaderboardPage(), fetchTribeStats(), SteamUserHeader (+4 more)
+### Community 450 - "SteamHandoffModal"
+Cohesion: 0.11
+Nodes (11): canHandOffToSteam(), launchSteamJoin(), SteamHandoffMode, steamHandoffMode(), steamJoinUrl(), SteamHandoffModal, build(), { onCrazyGames } (+3 more)
 
-### Community 450 - "UserSettingModal.graphics.test.ts"
-Cohesion: 0.23
-Nodes (10): MAP_LAYERS_KEY, control(), flip(), graphicsPanel(), LAYERS, mountGraphics(), pickColor(), slide() (+2 more)
+### Community 452 - "AnalyzeCpuProfile.ts"
+Cohesion: 0.20
+Nodes (8): byId, inclusiveByFn, p, parent, Profile, ProfileNode, rows, selfMicros
 
-### Community 452 - "state"
-Cohesion: 0.08
-Nodes (4): CustomCurrencyCard, FluentSlider, SteamWishlist, state
+### Community 453 - "RenderDesktopDescriptor.test.ts"
+Cohesion: 0.22
+Nodes (9): CLI, __dirname, REPO_ROOT, run(), RunResult, stage(), STAGING_ENV, TEMPLATE_SHA (+1 more)
 
-### Community 453 - "lib.ts"
-Cohesion: 0.23
-Nodes (13): MOCK_CALLS, ModuleRef, packageDir(), packageOf(), probe(), RefKind, rel(), RESOLVE_EXT (+5 more)
+### Community 454 - "SteamNotices.test.ts"
+Cohesion: 0.13
+Nodes (16): conversionLineKey(), ownedSinceLaunch(), resetSteamNoticesForTest(), seen(), STEAM_LICENCE_INTRO_NOTICE, STEAM_LICENCE_LAUNCH, STEAM_NOTICE_KEYS, steamNoticeCopy() (+8 more)
 
-### Community 454 - ".renderStickyUserRow"
-Cohesion: 0.35
-Nodes (4): isPrestigedOrLegend(), levelBadgeSlot(), LevelFields, rowBadge()
-
-### Community 455 - "LeaderboardFfaRankTabs.test.ts"
-Cohesion: 0.29
-Nodes (9): fullPage(), open(), overall(), players(), row(), selectedTab(), settle(), tab() (+1 more)
+### Community 455 - "MenuMusic.test.ts"
+Cohesion: 0.18
+Nodes (9): howlInstances, lastVolume(), MockHowl, realAdd, registered, setVolumeLocked(), themes(), volumeWrites() (+1 more)
 
 ### Community 456 - "Transport"
-Cohesion: 0.06
-Nodes (15): Intent, clientDevice(), compress(), LocalServer, poolRedirectLatch(), Transport, makeGameStartInfo(), makeServer() (+7 more)
+Cohesion: 0.08
+Nodes (6): Intent, poolRedirectLatch(), Transport, connect(), makeTransport(), Watchdog
 
 ### Community 457 - "Pathfinding Tests"
 Cohesion: 0.14
@@ -2713,21 +2728,25 @@ Nodes (12): author, categories, description, id, location, lat, lon, name (+4 mo
 Cohesion: 0.18
 Nodes (13): items, minItems, type, items, type, enum, type, categories (+5 more)
 
-### Community 503 - "EventBus"
-Cohesion: 0.02
-Nodes (115): Team, Team, EventBus, colord, StatsRow, Controller, alignClusterOrder(), AttackEntry (+107 more)
+### Community 503 - "PokiBridge.ts"
+Cohesion: 0.21
+Nodes (13): AdStarted, call(), connectPokiBridge(), getURLParam(), isPokiBridged(), listen(), pageId, pending (+5 more)
 
-### Community 507 - "PokiSDK.test.ts"
-Cohesion: 0.25
-Nodes (3): FakePoki, reload(), WrapperMessage
+### Community 506 - "genAtlasMap.ts"
+Cohesion: 0.19
+Nodes (17): decodeArc(), formatNumber(), largeEnough(), main(), OUT, Point, project(), projection (+9 more)
+
+### Community 507 - "PurchaseButton"
+Cohesion: 0.19
+Nodes (4): isOnSale(), PurchaseButton, renderPrice(), PurchaseResult
 
 ### Community 508 - "Review Focus"
-Cohesion: 0.20
-Nodes (9): Medieval Theme Implementation Plan, Review Focus, Task 1: Stone Walls type, tier ladder, Hydrogen Bomb off, Task 2: Walls defense bonus + Boulder, Task 3: Plague, Task 5: AI nations, Task 6: Art and map rendering, Task 7: HUD, menus and text (+1 more)
+Cohesion: 0.18
+Nodes (10): Global Constraints, Medieval Theme Implementation Plan, Review Focus, Task 1: Stone Walls type, tier ladder, Hydrogen Bomb off, Task 2: Walls defense bonus + Boulder, Task 3: Plague, Task 5: AI nations, Task 6: Art and map rendering (+2 more)
 
-### Community 509 - "check-move.ts"
-Cohesion: 0.27
-Nodes (9): args, EXPECTED, git(), problems, show(), withoutImports(), moduleRefs(), parse() (+1 more)
+### Community 509 - "StreamingNow.ts"
+Cohesion: 0.16
+Nodes (7): LiveStream, compactViewportQuery(), isCompactViewport(), formatViewers(), StreamingNow, watchUrl(), getStreams
 
 ### Community 510 - "run"
 Cohesion: 0.23
@@ -2885,44 +2904,49 @@ Nodes (11): author, categories, id, location, lat, lon, name, nations (+3 more)
 Cohesion: 0.15
 Nodes (12): ignorePatterns, printWidth, $schema, sortImports, groups, ignoreCase, newlinesBetween, order (+4 more)
 
-### Community 550 - "DoomsdayClockExecution.test.ts"
-Cohesion: 0.08
-Nodes (31): doomsdayClockDrain(), DoomsdayClockDrainConfig, DoomsdayClockFloorConfig, DoomsdayClockProfile, doomsdayClockRequiredTiles(), doomsdayClockRotQuota(), doomsdayClockTroopFloor(), DoomsdayClockWaveState (+23 more)
-
-### Community 551 - "FriendsList.notifications.test.ts"
-Cohesion: 0.22
-Nodes (7): {
-  acceptFriendRequest,
-  deleteFriendRequest,
-  fetchFriendRequests,
-  fetchFriends,
-  nextFriendRequestsSeq,
-  publishFriendRequests,
-}, FriendsElement, mount(), newerRequest, otherAccountRequest, pendingRequest, settle()
-
-### Community 552 - "closure.ts"
-Cohesion: 0.22
-Nodes (7): all, argv, excluded, graph, queue, via, file()
-
-### Community 556 - "GameUpdates.ts"
-Cohesion: 0.06
-Nodes (56): HumanDisconnects, HumanStatsSnapshot, PlayerBorderTiles, SnapshotHeader, AttackClusteredPositionsMessage, AttackClusteredPositionsResultMessage, BaseWorkerMessage, ExtractSnapshotErrorMessage (+48 more)
-
-### Community 557 - "GameMetrics"
-Cohesion: 0.17
-Nodes (5): GameMetrics, Percentiles, percentiles(), reportMeasurement(), reportMeasurement
-
-### Community 558 - "LinkResult.test.ts"
-Cohesion: 0.22
-Nodes (5): ConflictModal, account, alertMock, fetchSteamLinkConflictMock, loadModalMock
-
-### Community 559 - "StreamsFeed"
+### Community 550 - "StreamsFeed"
 Cohesion: 0.39
 Nodes (3): StreamsFeed, isFeedFresh(), StreamsFeedPoller
 
-### Community 561 - "JoinLobbyModal"
-Cohesion: 0.03
-Nodes (17): GameInfo, PublicGameInfo, boundValue(), DetailedGameViewModal, toggle(), GameStartAlertController, LobbyCardOptions, JoinLobbyModal (+9 more)
+### Community 551 - "Tick"
+Cohesion: 0.04
+Nodes (9): Tick, AllianceRequestUpdate, AllianceView, Strike, AllianceImpl, AllianceRequestImpl, AllianceRequest, Embargo (+1 more)
+
+### Community 553 - "SharedStyles.ts"
+Cohesion: 0.36
+Nodes (5): documentStylesSheet(), populate(), queue, repopulate(), StrictSheet
+
+### Community 554 - "HelpModal"
+Cohesion: 0.13
+Nodes (3): HelpModal, structureIconUrl(), matchMediaDescriptor
+
+### Community 556 - "GameUpdates.ts"
+Cohesion: 0.11
+Nodes (33): PlayerBorderTiles, PlayerProfile, AttackClusteredPositionsMessage, AttackClusteredPositionsResultMessage, BaseWorkerMessage, ExtractSnapshotErrorMessage, ExtractSnapshotResultMessage, GameErrorMessage (+25 more)
+
+### Community 557 - "FfaTierBadge.ts"
+Cohesion: 0.15
+Nodes (10): FFA_CALIBRATION_GAMES, ffaTierLabel(), ParsedFfaTier, FFA_BADGE_IMAGE_PX, FFA_BADGE_SIZE_CLASSES, FfaBadgeSize, FfaTierBadge, ffaTierImagePath() (+2 more)
+
+### Community 558 - "AtlasMap.ts"
+Cohesion: 0.06
+Nodes (16): listedMaps, mapPlayerCounts(), AtlasPaths, continents, labelsBelow, loadAtlasPaths(), pins, MapDetails (+8 more)
+
+### Community 560 - "NavNotificationsController"
+Cohesion: 0.12
+Nodes (6): navNotifications, NavNotificationsController, {
+  fetchFriendRequests,
+  getCosmeticsHash,
+  getGamesPlayed,
+  getUserProfile,
+  isOnCrazyGames,
+  latestUserMeResponse,
+  nextFriendRequestsSeq,
+}, host(), linkedUser, pendingRequest
+
+### Community 561 - "NukeSeveredAnnexation.test.ts"
+Cohesion: 0.18
+Nodes (15): arm, armTip, cleanCut(), cornerPair(), crater(), defenderTilesIn(), fallout(), longArmCases (+7 more)
 
 ### Community 562 - "env"
 Cohesion: 0.18
@@ -2961,8 +2985,8 @@ Cohesion: 0.18
 Nodes (10): categories, id, location, lat, lon, name, nations, $schema (+2 more)
 
 ### Community 571 - "split-packages/run.ts"
-Cohesion: 0.12
-Nodes (20): args, changed, clauseText(), dryRun, Edit, fileMoves, flagged, importedName() (+12 more)
+Cohesion: 0.05
+Nodes (49): The codemod, typescript@^7.0.2, typescript, args, EXPECTED, git(), problems, show() (+41 more)
 
 ### Community 572 - "engine-api/package.json"
 Cohesion: 0.22
@@ -2976,29 +3000,37 @@ Nodes (10): dependencies, @openfront/engine-api@0.0.0, zod@^4.4.2, exports, @ope
 Cohesion: 0.18
 Nodes (5): SearchMapTileType, Land, Shore, Water, TerrainSearchMap
 
-### Community 575 - "PlayerProgress.test.ts"
-Cohesion: 0.17
-Nodes (8): board(), entry(), page(), fetchPublicPlayerProgressMock, getUserMeMock, noteFigureMock, OWN, PUBLIC
+### Community 575 - "ClientTickPerf.ts"
+Cohesion: 0.22
+Nodes (13): CpuProfile, CpuProfileNode, main(), Options, parseArgs(), printReport(), quantile(), startViteServer() (+5 more)
 
 ### Community 576 - "resources/manifest.json"
 Cohesion: 0.18
 Nodes (10): dir, display, display_override, icons, id, lang, name, orientation (+2 more)
 
-### Community 577 - "SharedStyles.ts"
-Cohesion: 0.36
-Nodes (5): documentStylesSheet(), populate(), queue, repopulate(), StrictSheet
+### Community 577 - "PokiSDK.test.ts"
+Cohesion: 0.25
+Nodes (3): FakePoki, reload(), WrapperMessage
 
-### Community 578 - "MenuMusic.test.ts"
+### Community 578 - "TransportConnectionRefused.test.ts"
+Cohesion: 0.20
+Nodes (5): connectTransport(), FakeWebSocket, lobbyConfig(), modalMocks, sockets
+
+### Community 579 - "Multi-Server Architecture — Implementation Plan"
+Cohesion: 0.12
+Nodes (16): API-side (closed source, not a PR here) — matchmaking DO key, Decisions (settled 2026-09-08), Design summary, Future (discussed, not built), Multi-Server Architecture — Implementation Plan, PR 1 — Widen game-ID validation to `{8,10}` (land early, soak), PR 2 — Absorb #5164: pin tabs to their deployment, drain, version gate, PR 3 — Loud close on worker-ID mismatch (live bug, independent) (+8 more)
+
+### Community 581 - "CLAUDE.md"
+Cohesion: 0.29
+Nodes (5): Commands, Key Files, Tech Stack, Testing Patterns, UI Text / i18n
+
+### Community 582 - "Review Focus"
 Cohesion: 0.18
-Nodes (9): howlInstances, lastVolume(), MockHowl, realAdd, registered, setVolumeLocked(), themes(), volumeWrites() (+1 more)
+Nodes (6): Global Constraints, Market from the Start, Hidden Locked Items, Caravans — Implementation Plan, Review Focus, Task 1: Market at tier 1, Task 2: Hide items above the player's tier, Task 3: Horses and travellers instead of trains
 
-### Community 580 - "SteamLinkModal.test.ts"
-Cohesion: 0.16
-Nodes (12): answerSteamLinkConflictMock, fetchSteamLinkTicketMock, getUserMeMock, invalidateUserMeMock, isLoggedInMock, makeUserMe(), reachCodeConfirm(), reachConfirmation() (+4 more)
-
-### Community 582 - "NavUtilityIcons.notifications.test.ts"
-Cohesion: 0.40
-Nodes (4): { closeMobileSidebar, markVersionSeen, notificationState }, Mountable, openMenu(), trigger()
+### Community 583 - ".reset"
+Cohesion: 0.12
+Nodes (13): setConfig(), setBootstrapConfig(), setBootstrapConfig(), setBootstrapConfig(), setBootstrapConfig(), staticPage(), setBootstrapConfig(), config() (+5 more)
 
 ### Community 584 - "range.sh"
 Cohesion: 0.40
@@ -3020,21 +3052,21 @@ Nodes (9): additionalNations, author, categories, description, id, name, nations
 Cohesion: 0.20
 Nodes (9): author, categories, description, display_name, id, name, nations, $schema (+1 more)
 
-### Community 589 - "ClanBoostDialog.test.ts"
+### Community 590 - "PlayerProgress.test.ts"
 Cohesion: 0.29
-Nodes (9): alertText(), buyButton(), buyClanBoost, fetchClanBoostStatus, flush(), open(), q(), status() (+1 more)
+Nodes (5): fetchPublicPlayerProgressMock, getUserMeMock, noteFigureMock, OWN, PUBLIC
+
+### Community 591 - "Review Focus"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Review Focus, Supply and Encirclement — Implementation Plan, Task 1: Fort unit type (engine), Task 3: Supply pass, dirty flag, drain, Task 4: Combat modifiers, Task 6: Hatch over cut-off land, Task 7: AI nations use supply (+1 more)
 
 ### Community 592 - "Review Focus"
-Cohesion: 0.14
-Nodes (11): Task 4: Archer Tower, Anti-goals (a failure even if it works), Approaches considered, Capital and tech tiers — design, Constraints, Decided by the user, Goals, Intent (+3 more)
+Cohesion: 0.20
+Nodes (9): Anti-goals (a failure even if it works), Approaches considered, Capital and tech tiers — design, Constraints, Goals, Intent, Left to the builder, Non-goals (+1 more)
 
 ### Community 593 - "OnboardingOverlay.ts"
 Cohesion: 0.07
 Nodes (25): EXPAND_TURNS, OnboardingOverlay, Target, TOUCH_TEXT, VIEW_X, VIEW_Y, ATTACK_TARGETS, BOAT_TARGETS (+17 more)
-
-### Community 594 - "cut.ts"
-Cohesion: 0.17
-Nodes (10): The codemod, cut, found, [from, to, list], missing, moved, names, sf (+2 more)
 
 ### Community 595 - "processMap"
 Cohesion: 0.14
@@ -3100,17 +3132,21 @@ Nodes (8): author, categories, description, id, name, nations, $schema, translat
 Cohesion: 0.22
 Nodes (8): author, categories, hidden, id, name, nations, $schema, translation_key
 
+### Community 611 - "Packages"
+Cohesion: 0.25
+Nodes (12): Architecture, CDN / Static Assets, Packages, Simulation Flow (Intent → Execution), atan2(), atanUnit(), exp(), f64 (+4 more)
+
 ### Community 612 - "zbin/package.json"
 Cohesion: 0.25
 Nodes (8): dependencies, zod@^4.4.2, exports, zod, name, private, type, version
 
-### Community 614 - "UnitImpl"
-Cohesion: 0.05
-Nodes (3): SamLauncherState, AllUnitParams, UnitImpl
+### Community 613 - "EquippedCosmeticsRow.ts"
+Cohesion: 0.06
+Nodes (21): DefaultPattern, EquippedCosmeticsRow, rarityRing, DEFAULT_PRIMARY, DEFAULT_SECONDARY, generatePreviewDataUrl(), paintPattern(), patternCache (+13 more)
 
-### Community 616 - "pathfinding.ts"
-Cohesion: 0.07
-Nodes (44): currentFile, generateScenarioContent(), generateScenarioForMap(), GenerationOptions, main(), mapsDirectory, pathfindingDir, Port (+36 more)
+### Community 614 - "Worker.worker.ts"
+Cohesion: 0.25
+Nodes (12): MainThreadMessage, RunTurnsResultMessage, ctx, drain(), gameUpdate(), onMessage(), scheduleDrain(), sendGameUpdateBatch() (+4 more)
 
 ### Community 617 - "/release-notes <range>"
 Cohesion: 0.25
@@ -3168,12 +3204,24 @@ Nodes (7): compilerOptions, lib, types, exclude, extends, include, ../../tsconfi
 Cohesion: 0.25
 Nodes (7): compilerOptions, lib, types, exclude, extends, include, ../../tsconfig.base.json
 
-### Community 634 - "RailNetworkImpl"
-Cohesion: 0.04
-Nodes (9): GhostRailNetworkState, GhostTrainStation, RailGraphStation, RailNetworkImpl, RailPathFinderService, RailPathFinderServiceImpl, StationManager, RailSpatialGrid (+1 more)
+### Community 632 - "InGameSettingsMenu.test.ts"
+Cohesion: 0.18
+Nodes (10): ShowSettingsModalEvent, api, identity, open(), SNAPSHOT, TestMenu, openMenu(), settle() (+2 more)
+
+### Community 633 - "Supply and encirclement — design"
+Cohesion: 0.17
+Nodes (11): Anti-goals, Approaches considered, Behaviour, Constraints, Decided (user), Goals, Intent, Left to the builder (+3 more)
+
+### Community 634 - ".renderStickyUserRow"
+Cohesion: 0.35
+Nodes (4): isPrestigedOrLegend(), levelBadgeSlot(), LevelFields, rowBadge()
+
+### Community 636 - "ApiTribeLeaderboard.test.ts"
+Cohesion: 0.47
+Nodes (3): board(), entry(), page()
 
 ### Community 637 - "ByteWriter"
-Cohesion: 0.15
+Cohesion: 0.19
 Nodes (4): ByteWriter, Codec, mappedCodec(), countBytes()
 
 ### Community 639 - "RelationSmiley.ts"
@@ -3200,6 +3248,10 @@ Nodes (6): compilerOptions, lib, types, extends, include, ../../tsconfig.base.js
 Cohesion: 0.29
 Nodes (6): compilerOptions, lib, types, extends, include, ../../../../tsconfig.base.json
 
+### Community 646 - "ReachabilityGating.test.ts"
+Cohesion: 0.19
+Nodes (7): MANUAL_RETRY_COOLDOWN_MS, advancePastRetryCooldown(), confirmOutage(), { lobbiesCallbackRef }, mountGated(), mountSelector(), publicLobby()
+
 ### Community 647 - "Lemon Drizzle Cake"
 Cohesion: 0.29
 Nodes (6): For the drizzle topping, For the sponge, Ingredients, Lemon Drizzle Cake, Method, Tips
@@ -3220,13 +3272,9 @@ Nodes (6): compilerOptions, paths, exclude, extends, include, ../../tsconfig.jso
 Cohesion: 0.29
 Nodes (6): compilerOptions, paths, exclude, extends, include, ../../tsconfig.json
 
-### Community 653 - "decl-closure.ts"
-Cohesion: 0.17
-Nodes (9): typescript@^7.0.2, typescript, [file, rootList], keep, order, owner, queue, refs (+1 more)
-
 ### Community 654 - "ProfileShare"
-Cohesion: 0.12
-Nodes (8): discordShareText(), ProfileShare, shareRingEnabled(), useNativeShare(), xShareUrl(), copyToClipboardMock, platform, showToastMock
+Cohesion: 0.09
+Nodes (16): ACTIONS, chatIcon, discordShareText(), linkIcon, ProfileShare, RING_KEYFRAMES, ringTemplate, ShareAction (+8 more)
 
 ### Community 656 - "Authentication & Authorization Flow"
 Cohesion: 0.33
@@ -3288,37 +3336,40 @@ Nodes (6): MessageCategory, ALLIANCE, ATTACK, CHAT, NUKE, TRADE
 Cohesion: 0.33
 Nodes (6): Gate logic (first match wins), Known limitations, Local testing, PR Gate, Toggling dry-run in production, Tweaking rules
 
-### Community 672 - "EffectsGrid"
-Cohesion: 0.09
-Nodes (21): EFFECT_TYPES, EffectAttributesFor, EffectType, NUKE_EXPLOSION_TYPES, NukeExplosionType, StructuresEffectAttributesSchema, TRAIL_EFFECT_TYPES, EffectsGrid (+13 more)
+### Community 673 - "WorkerClientInit.test.ts"
+Cohesion: 0.16
+Nodes (8): HumanDisconnects, HumanStatsSnapshot, HumanDisconnectsResultMessage, createGameWorker(), readSnapshotHeader(), mapFiles, start, worker
 
-### Community 673 - "FfaSeason.ts"
-Cohesion: 0.46
-Nodes (4): dayOf(), dayOfIso(), formatSeasonDate(), seasonTiming()
-
-### Community 674 - "StreamsFeed.ts"
-Cohesion: 0.15
-Nodes (9): getStreams(), formatViewers(), EMPTY_FEED, Listener, streamsFeed, getStreams, getStreams, entry (+1 more)
-
-### Community 675 - "Review Focus"
+### Community 674 - "ReplayEntry.ts"
 Cohesion: 0.29
-Nodes (6): Global Constraints, Market from the Start, Hidden Locked Items, Caravans — Implementation Plan, Review Focus, Task 1: Market at tier 1, Task 2: Hide items above the player's tier, Task 3: Horses and travellers instead of trains
+Nodes (8): openReplayViewer(), replayViewerHref(), sentBackToClassic(), versionedViewerUrl(), handOverRecord(), findVersionedShell(), versionedReplayUrl(), shell
 
-### Community 677 - "WorkerClient"
-Cohesion: 0.11
-Nodes (11): `CDN_BASE` format, Flow, Game Architecture, Intents, Simulation Architecture, Static Assets / CDN, WorkerMessage, generateID() (+3 more)
+### Community 675 - "SoundManager.test.ts"
+Cohesion: 0.21
+Nodes (8): build(), currentMusic(), { howlerVolume }, howlInstances, MockHowl, musicHowls(), onIOS(), setVolumeLocked()
 
-### Community 678 - "PlayerProfileProgressionTab.test.ts"
-Cohesion: 0.29
-Nodes (7): PROVISIONAL_PROGRESS_CHANGED, CardEl, fetchPublicPlayerProgressMock, ModalShell, openOnProgression(), settle(), withProgress
+### Community 677 - "FriendsList.notifications.test.ts"
+Cohesion: 0.22
+Nodes (7): {
+  acceptFriendRequest,
+  deleteFriendRequest,
+  fetchFriendRequests,
+  fetchFriends,
+  nextFriendRequestsSeq,
+  publishFriendRequests,
+}, FriendsElement, mount(), newerRequest, otherAccountRequest, pendingRequest, settle()
 
-### Community 680 - "ClanGameHistoryView.test.ts"
-Cohesion: 0.24
-Nodes (10): ClanGamesResponse, badgeTextFor(), bodyTextFor(), FakeIntersectionObserver, mockFetch(), mountView(), okPage(), renderGame() (+2 more)
+### Community 679 - "run-openfront/SKILL.md"
+Cohesion: 0.25
+Nodes (7): Drive it (agent path), Gotchas, Prerequisites (one-time per machine, no sudo), Run (human path), Run the dev server, Test, Troubleshooting
 
-### Community 683 - "Player"
-Cohesion: 0.02
-Nodes (21): AllPlayers, TerraNullius, BoatUnitType, NukeType, OtherUnitType, PlayerStats, DonateTroopsExecution, EmbargoExecution (+13 more)
+### Community 682 - "CreatorCodePanel.test.ts"
+Cohesion: 0.20
+Nodes (7): creator(), CreatorBinding, findButton(), findOButton(), input(), { setCreatorCode, clearCreatorCode, getUserMe }, type()
+
+### Community 683 - "StatsImpl"
+Cohesion: 0.07
+Nodes (4): NukeType, OtherUnitType, _bigint(), StatsImpl
 
 ### Community 684 - "update.sh"
 Cohesion: 0.60
@@ -3364,13 +3415,29 @@ Nodes (5): special_team_count, description, maximum, minimum, type
 Cohesion: 0.40
 Nodes (5): Client Only, Connecting to staging or production backends, Development Mode, 🎮 Running the Game, Server Only
 
-### Community 695 - "imported-names.ts"
-Cohesion: 0.33
-Nodes (5): names, prefixes, target, abs(), listSourceFiles()
+### Community 695 - "DetailedGameViewModalGatingWiring.test.ts"
+Cohesion: 0.20
+Nodes (5): broadcast, { lobbiesCallbackRef }, lobby(), pushLobbies(), remountModal()
 
-### Community 701 - "PlayerExecution"
-Cohesion: 0.07
-Nodes (24): Capital and Tech Tiers Implementation Plan, Global Constraints, Global Constraints, Review Focus, Supply and Encirclement — Implementation Plan, Task 1: Fort unit type (engine), Task 2: Cut-off tile bit, Task 3: Supply pass, dirty flag, drain (+16 more)
+### Community 697 - "buildAssetHashes.ts"
+Cohesion: 0.38
+Nodes (7): ALLOWED_ROOTS, AssetHash, hashDirectory(), hashSourceTree(), isOverlayServable(), main(), walk()
+
+### Community 698 - "MapManifest.ts"
+Cohesion: 0.08
+Nodes (25): Coordinates, CustomTribeSchema, featuredRankRule, LandmarkSchema, LayerPlacement, ListedModifierKey, MapInfoSchema, mapInfoShape (+17 more)
+
+### Community 699 - "ClanBoostDialog.test.ts"
+Cohesion: 0.29
+Nodes (9): alertText(), buyButton(), buyClanBoost, fetchClanBoostStatus, flush(), open(), q(), status() (+1 more)
+
+### Community 700 - "UsernameInput.test.ts"
+Cohesion: 0.17
+Nodes (4): checkClanTagOwnership, getUserMe, invalidateUserMe, { showInGameAlert, showInGameConfirm }
+
+### Community 701 - "DeployIdentity.test.ts"
+Cohesion: 0.32
+Nodes (7): __dirname, extractBlock(), failure(), Identity, Inputs, resolve(), SCRIPT
 
 ### Community 702 - "Matchmaking integration harnesses"
 Cohesion: 0.40
@@ -3404,6 +3471,10 @@ Nodes (4): items, type, anyOf, custom_tribes
 Cohesion: 0.50
 Nodes (4): description, pattern, type, id
 
+### Community 711 - "ModalRouter"
+Cohesion: 0.03
+Nodes (36): GameStatsModal, loadPastGameXpCard(), ModalRouter, closeMobileSidebar(), initNavigation(), FakeGameInfoView, ModalShell, FakeGameInfoView (+28 more)
+
 ### Community 712 - "x"
 Cohesion: 0.50
 Nodes (4): x, maximum, minimum, type
@@ -3416,9 +3487,13 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 Cohesion: 0.50
 Nodes (3): extends, include, ../../tsconfig.base.json
 
-### Community 716 - "UserSettingModal"
-Cohesion: 0.04
-Nodes (24): desktopDisplay(), DesktopDisplayBounds, DesktopDisplayBridge, DesktopDisplayInfo, DesktopDisplayMode, DesktopDisplayPrefs, DesktopDisplayPrefsPatch, DesktopDisplaySnapshot (+16 more)
+### Community 715 - "PlayerPanel.ts"
+Cohesion: 0.05
+Nodes (33): Emoji, flattenedEmojiTable, actionButton(), ActionButtonProps, ButtonVariant, getButtonStyles(), EmojiSection, emojiSections (+25 more)
+
+### Community 716 - "MapLayerController.ts"
+Cohesion: 0.25
+Nodes (7): Capturable Landmarks Implementation Plan, Global Constraints, TerrainMapData, MapLayerController, MAP_LAYERS_KEY, LAYERS, startGame()
 
 ### Community 717 - "display_name"
 Cohesion: 0.50
@@ -3436,33 +3511,93 @@ Nodes (3): MAP_NAME, PORTS, ROUTES
 Cohesion: 0.50
 Nodes (4): width, exclusiveMinimum, maximum, type
 
+### Community 733 - "NavUtilityIcons.notifications.test.ts"
+Cohesion: 0.40
+Nodes (4): { closeMobileSidebar, markVersionSeen, notificationState }, Mountable, openMenu(), trigger()
+
+### Community 736 - "SinglePlayerModalSavedGame.test.ts"
+Cohesion: 0.13
+Nodes (10): SnapshotHeader, ReadSnapshotHeaderResultMessage, api, dialogs, header(), SNAPSHOT, worker, __dirname (+2 more)
+
+### Community 737 - "ClientMemoryPerf.ts"
+Cohesion: 0.39
+Nodes (8): Checkpoint, fmtMB(), main(), Options, parseArgs(), printReport(), startViteServer(), stopViteServer()
+
+### Community 738 - "GoogleTag.ts"
+Cohesion: 0.18
+Nodes (5): GoogleTag, GptSlot, PubAdsService, SlotRenderEndedEvent, Window
+
 ### Community 740 - "WireSchemas.ts"
 Cohesion: 0.02
-Nodes (102): JoinUsernameSchema, MappedID, LOBBY_LABEL_MAX, sanitizeLobbyLabel(), ArchivedPlayerRecordSchema, ClientAnalyticsRecord, ClientHashMessage, ClientHashSchema (+94 more)
+Nodes (127): Phase 2 — Inject the hidden dependencies, AllPlayersStats, GameStartInfoSchema, Winner, ArchivedPlayerStatsSchema, ReplayedWinner, ColorPaletteSchema, CosmeticNameSchema (+119 more)
 
-### Community 748 - "GraphicsAdvancedSettings.ts"
-Cohesion: 0.10
-Nodes (13): SettingColor, ambientSliderToValue(), ambientValueToSlider(), COSMETIC_CATEGORIES, CosmeticCategory, COSMETICS_SHOW_FROM_LABELS, falloffToUnitGlowSlider(), NUKE_COLOR_DEFAULT (+5 more)
+### Community 745 - "PackedMotionPlanKind"
+Cohesion: 0.67
+Nodes (3): PackedMotionPlanKind, GridPathSet, TrainRailPathSet
+
+### Community 746 - "FfaSeason.ts"
+Cohesion: 0.46
+Nodes (4): dayOf(), dayOfIso(), formatSeasonDate(), seasonTiming()
+
+### Community 747 - "Auth.ts"
+Cohesion: 0.02
+Nodes (82): PutUsernameResponse, TokenPayloadSchema, base64urlToUuid(), uuidToBase64url(), JwksSchema, SetVisibilityResult, UpdateUsernameResult, getAudience() (+74 more)
+
+### Community 748 - "UserSettingModal.graphics.test.ts"
+Cohesion: 0.25
+Nodes (9): control(), flip(), graphicsPanel(), LAYERS, mountGraphics(), pickColor(), slide(), TestModal (+1 more)
+
+### Community 753 - "GameVersion.ts"
+Cohesion: 0.42
+Nodes (5): composeGameVersion(), currentGameVersion(), currentGitCommit(), renderNavVersion(), taggedGameVersion()
+
+### Community 754 - "computeViewHash"
+Cohesion: 0.20
+Nodes (5): computeViewHash(), Fnv32, jsonReplacer(), computeViewHash(), Fnv32
+
+### Community 755 - "CreatorCode.ts"
+Cohesion: 0.56
+Nodes (6): consumeCreatorCodePath(), parseCreatorCodePath(), PENDING_CREATOR_CODE_KEY, resumePendingCreatorCode(), stashPendingCreatorCode(), takePendingCreatorCode()
+
+### Community 756 - "TerraNulliusImpl"
+Cohesion: 0.15
+Nodes (7): Gotchas found while researching, Implementation: single-PR package split for #1701, Open questions, Scope and exit criteria, Tooling changes the move forces, Verification gates, TerraNulliusImpl
+
+### Community 778 - "Server list v2: the API picks the server, the page comes from the CDN"
+Cohesion: 0.25
+Nodes (7): A non-`open` server stops offering ranked matches too (OPE-469), `latest`: the one switch, Roadmap (what lands where), Server list v2: the API picks the server, the page comes from the CDN, The ranked queue is keyed by site (infra #738), The server list, Why
+
+### Community 794 - "GameServerApiCallers.test.ts"
+Cohesion: 0.40
+Nodes (3): lastCall(), lastUrl(), mocks
+
+### Community 795 - "TradeTrainGolden.test.ts"
+Cohesion: 0.33
+Nodes (3): config, DISTANCES, makeConfig()
+
+### Community 799 - "UpdateTraefikHostRule.test.ts"
+Cohesion: 0.50
+Nodes (4): __dirname, extractRuleBlock(), hostRuleFor(), SCRIPT
 
 ## Knowledge Gaps
-- **337 isolated node(s):** `Easy`, `Medium`, `Hard`, `Impossible`, `Singleplayer` (+332 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10318 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **109 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **337 isolated node(s):** `fast`, `fastest`, `normal`, `slow`, `Atoms` (+332 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10322 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **123 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `GameImpl.ts`, `ApiUserMeLogout.test.ts`, `GameTypes.ts`, `Config`, `name-pass/index.ts`, `LeaderboardPlayerList.ts`, `translateText`, `ResolvedCosmetic`, `Cosmetics.ts`, `Main.ts`, `RenderSettings`, `DetailedGameViewModal.ts`, `PathFinder.ts`, `GameView`, `Schemas.ts`, `SharedUtil.ts`, `GPURenderer`, `GameMapType`, `PseudoRandom`, `LocalProcessing.ts`, `types/index.ts`, `ClanShared.ts`, `AudioMixer.ts`, `RosterLevelBadge.test.ts`, `Worker.ts`, `FriendsList.notifications.test.ts`, `ApiSchemas.ts`, `ScriptedGame.ts`, `DoomsdayClockExecution.test.ts`, `LobbySocket.ts`, `Payments.ts`, `GameMetrics`, `LinkResult.test.ts`, `ClientGameRunner.ts`, `GameRunner.ts`, `JoinLobbyModal`, `GameUpdates.ts`, `NameBoxCalculatorPerf.ts`, `ClanDonateDialog`, `GamePreviewBuilder.ts`, `HostedLobbyListing.test.ts`, `WinModal.ts`, `GameUpdates.ts`, `AccountSettingsPanel`, `ProfileProgression.ts`, `PlayerProgress.test.ts`, `RadialMenuElements.ts`, `SharedStyles.ts`, `AccountModal`, `UnitDisplay.ts`, `MenuMusic.test.ts`, `ClanApi.ts`, `NavAccountMenu.ts`, `NavUtilityIcons.notifications.test.ts`, `Main.ts`, `package.json`, `StatsSchemas.ts`, `SteamLinkModal.test.ts`, `PublicAssetManifest.ts`, `ClanBoostDialog.test.ts`, `ProvisionalProgress.ts`, `.dispose`, `TileSet`, `OnboardingOverlay.ts`, `TransformHandler`, `ClientRenderPipelinePerf.test.ts`, `EffectPreview.ts`, `EngineConfig`, `MapPlaylist.ts`, `ProvisionalXpAtDeath.ts`, `CosmeticPreviewRenderer`, `AllPlayersStats`, `FullGamePerf.ts`, `clanFetch`, `ClanDonationsView.ts`, `ClanModalTestUtils.ts`, `IntentAuthorization.test.ts`, `LobbyPlayerView.badgeFill.test.ts`, `LobbyTeamView`, `UsernameInput`, `WinModal.test.ts`, `HomepagePromos.test.ts`, `AdForensics.ts`, `TileRef`, `LocalServer.ts`, `ClanMemberSearchPagination.test.ts`, `rules.ts`, `Telemetry.ts`, `ReplayViewer`, `TokenLoginModal`, `ReplayStore.ts`, `ClientGameRunner.ts`, `PurchaseNudgeModal`, `LayerBoundaries.test.ts`, `FriendsList`, `AdGatekeeper`, `RankType`, `LobbyPresets.ts`, `ProfileShare`, `SavedGamesPanel`, `PlayerStatsSummary.ts`, `PlayerProfileModal`, `WinModalProvisionalXp.test.ts`, `AdminBotRoutes.ts`, `PlayerRow`, `SettingsModal`, `GraphicsPresetSelector.ts`, `NavNotificationsController`, `HostLobbyModal`, `FfaSeason.ts`, `StreamsFeed.ts`, `UnitView`, `EffectsGrid`, `WorkerClient`, `WinModalXp.test.ts`, `PlayerProfileProgressionTab.test.ts`, `ClanGameHistoryView.test.ts`, `TransportReconnect.test.ts`, `GlobalDomTeardown.test.ts`, `Matchmaking.test.ts`, `CreatorCodePanel.test.ts`, `GameMap`, `game.mjs`, `PlayerStats`, `HeadsUpMessage`, `HostLobbyModal.test.ts`, `CreatorCode.ts`, `ZbDecodeError`, `UserSettingModal`, `SteamHandoffModal`, `ServerEnv`, `genStructureAtlas.ts`, `hardening.test.ts`, `WireSchemas.ts`, `ref_path`, `NavUtilityIcons.quit.test.ts`, `DesktopPresence.ts`, `HelpModal`, `.start`, `ZbContext`, `PreviewAnimationTicker`, `LangSelector`, `TrainStation`, `RailroadPass`, `TurnstileToken.ts`, `PlayPageTopBar.test.ts`, `MarketingConsentToast`, `FeaturedStream.ts`, `LeaderboardTribeTable.ts`, `UserSettingModal.graphics.test.ts`, `LeaderboardFfaRankTabs.test.ts`, `Transport`, `EventBus`, `SettingSlider`, `ConfirmDialog`, `PokiSDK.test.ts`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `PseudoRandom`, `Team`, `GameTypes.ts`, `client/ServerList.ts`, `GameUpdates.ts`, `state`, `Config`, `name-pass/index.ts`, `AccountModal`, `Api.ts`, `BootInterrupts.ts`, `GameServer`, `RenderSettings`, `Worker.ts`, `PathFinder.ts`, `PlayerView`, `Schemas.ts`, `LobbyTeamView`, `RadialMenu`, `UserSettingModal`, `PseudoRandom`, `types/index.ts`, `Main.ts`, `PlayerInfoOverlay`, `AudioMixer.ts`, `ClanShared.ts`, `LobbyQueue.test.ts`, `ProvisionalXpAtDeath.ts`, `ApiSchemas.ts`, `SharedStyles.ts`, `HelpModal`, `SteamLink.ts`, `ClanModalTestUtils.ts`, `JoinLobbyModal`, `AtlasMap.ts`, `ProvisionalProgress.ts`, `ClanDonationsView.ts`, `LobbyCard.ts`, `NavNotificationsController`, `TransportReconnect.test.ts`, `RadialMenuElements.ts`, `ReplayViewer.ts`, `FfaTier.ts`, `NukeSeveredAnnexation.test.ts`, `DetailedGameViewModal.ts`, `GameXpPanel.ts`, `ClanApi.ts`, `GameUpdateType`, `RosterLevelBadge.test.ts`, `StatsColumns.ts`, `NavAccountMenu`, `PokiSDK.test.ts`, `EventBus`, `PurchaseNudgeModal`, `TransportConnectionRefused.test.ts`, `PlayerGameHistoryView.ts`, `.reset`, `ClanBoostDialog`, `package.json`, `StatsSchemas.ts`, `SAMRadiusPass`, `PublicAssetManifest.ts`, `UsernameInput.ts`, `PlayerProgress.test.ts`, `PlayPageTopBar.test.ts`, `AccountSettingsPanel`, `ClanDonateDialog`, `TransformHandler`, `OnboardingOverlay.ts`, `EffectPreview.ts`, `BuildPreviewController`, `ClientRenderPipelinePerf.test.ts`, `DoomsdayClockExecution.test.ts`, `MapPlaylist`, `translateText`, `CosmeticPreviewRenderer`, `FfaRatingPanel.ts`, `.dispose`, `ProfileCard`, `WorkerClient`, `LobbyPlayerView.badgeFill.test.ts`, `Packages`, `EquippedCosmeticsRow.ts`, `ClientEnv`, `TurnstileToken.ts`, `UpdateRegister.test.ts`, `HomepagePromos.test.ts`, `TribesPanel`, `AdForensics.ts`, `DesktopRelease.ts`, `UsernameInput`, `WinModal.ts`, `rules.ts`, `Telemetry.ts`, `InGameSettingsMenu.test.ts`, `ClientGameRunner.ts`, `ApiTribeLeaderboard.test.ts`, `GameHealthIndicators`, `FriendsList`, `AdGatekeeper`, `FakeIntersectionObserver`, `RailroadPass`, `RankType`, `CosmeticSchemas.ts`, `ReachabilityGating.test.ts`, `LeaderboardFfaRankTabs.test.ts`, `EffectEditorState.ts`, `ProfileShare`, `LobbySocket.ts`, `SavedGamesPanel`, `PlayerStatsSummary.ts`, `IntentAuthorization.test.ts`, `TileRef`, `ViverseSDK`, `WinModalProvisionalXp.test.ts`, `PlayerRow`, `GraphicsPresetSelector.ts`, `src/index.ts`, `runInterrupt`, `UnitView`, `LocalServer`, `ensureServerList`, `FriendsList.notifications.test.ts`, `SoundManager.test.ts`, `SocketIngress.ts`, `CreatorCodePanel.test.ts`, `FetchGameMapLoader`, `SteamLinkModal.test.ts`, `GlobalDomTeardown.test.ts`, `LeaderboardClanTable`, `DetailedGameViewModalGatingWiring.test.ts`, `UserMeResponse`, `buildAssetHashes.ts`, `MapManifest.ts`, `ClanBoostDialog.test.ts`, `PlayerStats`, `DeployIdentity.test.ts`, `LayerBoundaries.test.ts`, `UsernameInput.test.ts`, `ModalRouter`, `ClanBansView`, `ZbDecodeError`, `PlayerPanel.ts`, `MapLayerController.ts`, `HostLobbyModal`, `ServerEnv.ts`, `genStructureAtlas.ts`, `NavUtilityIcons.notifications.test.ts`, `hardening.test.ts`, `SinglePlayerModalSavedGame.test.ts`, `NameBoxCalculatorPerf.ts`, `WireSchemas.ts`, `FfaSeason.ts`, `Auth.ts`, `LangSelector`, `UserSettingModal.graphics.test.ts`, `MockGameView`, `GameVersion.ts`, `HostedLobbyListing.test.ts`, `CreatorCode.ts`, `NavUtilityIcons.quit.test.ts`, `DesktopPresence.ts`, `GameModeSelectorGatingWiring.test.ts`, `TokenLoginModal`, `GameServerApiCallers.test.ts`, `StreamsFeed.ts`, `UpdateTraefikHostRule.test.ts`, `UsernameVerifiedRoute.test.ts`, `HostedLobbyListing.test.ts`, `SinglePlayerModal.ts`, `GPURenderer`, `ReplayControls.ts`, `GoldRateTracker`, `state`, `SteamHandoffModal`, `RenderDesktopDescriptor.test.ts`, `SteamNotices.test.ts`, `MenuMusic.test.ts`, `SettingSlider`, `StreamingNow.ts`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `translateText()` (e.g. with `.initialize()` and `ClanDonationsView.test.ts`) actually correct?**
   _`translateText()` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Easy`, `Medium`, `Hard` to the rest of the system?**
+- **What connects `fast`, `fastest`, `normal` to the rest of the system?**
   _337 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `GameImpl.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.014249328301417945 - nodes in this community are weakly interconnected._
-- **Why does `translateText()` connect `translateText` to `GameTypes.ts`, `MultiTabModal`, `.on`, `LeaderboardPlayerList.ts`, `FeaturedStream`, `ResolvedCosmetic`, `Cosmetics.ts`, `Main.ts`, `RenderSettings`, `DetailedGameViewModal.ts`, `GameView`, `types/index.ts`, `ClanShared.ts`, `PlayerInfoOverlay.ts`, `AudioMixer.ts`, `RosterLevelBadge.test.ts`, `DoomsdayClockExecution.test.ts`, `ApiSchemas.ts`, `TribesPanel`, `InventoryLoadoutMenu`, `WinModal`, `Payments.ts`, `ClientGameRunner.ts`, `FriendEntry`, `JoinLobbyModal`, `MapPicker`, `ClanDonateDialog`, `components/LevelBadge.ts`, `GraphicsAdvancedSettings`, `WinModal.ts`, `.renderGameplaySettings`, `GameInfoView`, `AccountSettingsPanel`, `ProfileProgression.ts`, `RadialMenuElements.ts`, `AccountModal`, `UnitDisplay.ts`, `NavAccountMenu.ts`, `ClanBoostDialog`, `Main.ts`, `IOSAddToHomeScreenBanner`, `OModal`, `OnboardingOverlay.ts`, `TransformHandler`, `MapPlaylist.ts`, `CosmeticPreviewRenderer`, `clanFetch`, `ClanDonationsView.ts`, `ToggleInputCard`, `LobbyTeamView`, `UsernameInput`, `StreamingNow`, `SinglePlayerModal`, `ClanGameHistoryView`, `LocalServer.ts`, `PrestigeFlow.ts`, `CreatorCodePanel`, `ReplayViewer`, `LeaderboardPlayerList`, `TokenLoginModal`, `ListLobbyDialog`, `PurchaseNudgeModal`, `ClientGameRunner.ts`, `FriendsList`, `DifficultyInfo`, `SubscriptionPanel`, `RankType`, `ClanStatsBreakdown.ts`, `ClanBrowseView.ts`, `LegendCeremony`, `ProfileShare`, `ClanCard`, `SavedGamesPanel`, `PlayerStatsSummary.ts`, `ClanModal`, `PlayerProfileModal`, `PlayerRow`, `SettingsModal`, `GraphicsPresetSelector.ts`, `EffectsGrid`, `FfaSeason.ts`, `HostLobbyModal`, `UnitView`, `ClanManageView`, `NavUtilityIcons`, `PlayerStatsTreeView`, `GameConfigSettings`, `AtlasMap.ts`, `PerformanceOverlay`, `ControlPanel`, `SaleBanner`, `PlayerStats`, `HeadsUpMessage`, `CreatorCode.ts`, `UserSettingModal`, `DeleteAccountDialog`, `SteamHandoffModal`, `genStructureAtlas.ts`, `PlayerStatsTree.ts`, `GraphicsAdvancedSettings.ts`, `FriendsList.ts`, `.start`, `LobbyPresetControls`, `OButton`, `RailroadPass`, `LeaderboardClanTable`, `PatternPreviewCanvas`, `ContinueGameModal`, `LeaderboardModal`, `MarketingConsentToast`, `ColumnPicker`, `FeaturedStream.ts`, `LeaderboardTribeTable.ts`, `state`, `.renderStickyUserRow`, `Transport`, `EventBus`, `ConfirmDialog`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Should `PseudoRandom` be split into smaller, more focused modules?**
+  _Cohesion score 0.010892259703670163 - nodes in this community are weakly interconnected._
+- **Why does `translateText()` connect `translateText` to `Team`, `state`, `UnitDisplay`, `AccountModal`, `FeaturedStream`, `Api.ts`, `RenderSettings`, `PlayerView`, `LobbyTeamView`, `RadialMenu`, `UserSettingModal`, `types/index.ts`, `UserSettings`, `Main.ts`, `PlayerInfoOverlay`, `AudioMixer.ts`, `ClanShared.ts`, `OButton`, `ApiSchemas.ts`, `LobbyCard.ts`, `SteamLink.ts`, `HelpModal`, `FfaTierBadge.ts`, `ClanDonationsView.ts`, `AtlasMap.ts`, `ProvisionalProgress.ts`, `JoinLobbyModal`, `LeaderboardModal`, `ReplayViewer.ts`, `RadialMenuElements.ts`, `.renderGameplaySettings`, `FfaTier.ts`, `ClanDetailView`, `DetailedGameViewModal.ts`, `GameXpPanel.ts`, `GameInfoView`, `StatsColumns.ts`, `LegendCeremony`, `NavAccountMenu`, `RewardTrack`, `EventBus`, `PurchaseNudgeModal`, `PlayerGameHistoryView.ts`, `ClanBoostDialog`, `UsernameInput.ts`, `MapPicker`, `AccountSettingsPanel`, `ClanDonateDialog`, `TransformHandler`, `OnboardingOverlay.ts`, `MatchmakingModal`, `BuildPreviewController`, `TutorialPanel`, `CosmeticPreviewRenderer`, `FfaRatingPanel.ts`, `GameConfigSettings`, `ProfileCard`, `EquippedCosmeticsRow.ts`, `ClientEnv`, `CreatorCodePanel`, `SinglePlayerModal`, `TribesPanel`, `UsernameInput`, `WinModal.ts`, `Telemetry.ts`, `ClanBrowseView.ts`, `JoinLobbyModal.ts`, `LeaderboardPlayerList`, `.renderStickyUserRow`, `ClientGameRunner.ts`, `ReplayControls`, `GameHealthIndicators`, `FriendsList`, `RailroadPass`, `RankType`, `CosmeticSchemas.ts`, `EffectEditorState.ts`, `ProfileShare`, `LobbySocket.ts`, `SavedGamesPanel`, `PlayerStatsSummary.ts`, `ViverseSDK`, `ClanStatsBreakdown.ts`, `PlayerRow`, `NavUtilityIcons`, `GraphicsPresetSelector.ts`, `UnitView`, `ensureServerList`, `ClanMapView`, `DetailedGameViewModal`, `ContinueGameModal`, `PlayerStatsTreeView`, `FriendsList.ts`, `AtlasMap`, `PerformanceOverlay`, `LeaderboardClanTable`, `ClanModal`, `UserMeResponse`, `PlayerStats`, `ClanBansView`, `ModalRouter`, `PlayerPanel.ts`, `HostLobbyModal`, `ListLobbyDialog`, `ClanCard`, `WireSchemas.ts`, `FfaSeason.ts`, `Auth.ts`, `MockGameView`, `NewLobbyPrompt`, `PlayerReportModal`, `ReplayPanel`, `FriendEntry`, `GraphicsAdvancedSettings`, `FeaturedStream.ts`, `InsufficientCurrencyDialog`, `TokenLoginModal`, `PlayerGameHistoryView`, `LobbyPresetControls`, `SettingsModal`, `MultiTabModal`, `SinglePlayerModal.ts`, `ReplayControls.ts`, `DeleteAccountDialog`, `state`, `SubscriptionPanel`, `SteamHandoffModal`, `ToggleInputCard`, `Transport`, `PurchaseButton`, `StreamingNow.ts`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TileRef` (e.g. with `Task 2: Place and relocate the capital` and `Task 2: Engine: landmark bonus while held`) actually correct?**
   _`TileRef` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `GameTypes.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.016420620509986578 - nodes in this community are weakly interconnected._
+- **Should `Team` be split into smaller, more focused modules?**
+  _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
