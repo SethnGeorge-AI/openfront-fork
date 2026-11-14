@@ -219,7 +219,9 @@ export class NationNukeBehavior {
       numRandomTiles,
     );
     const candidates = new Set(
-      randomTiles.concat(structures.map((u) => u.tile())),
+      randomTiles
+        .concat(structures.map((u) => u.tile()))
+        .concat(this.tilesInReach(nukeTarget, silos, randomTiles)),
     );
     this.removeOldNukeEvents();
 
@@ -272,6 +274,36 @@ export class NationNukeBehavior {
       types.push(UnitType.AtomBomb);
     }
     return types;
+  }
+
+  /**
+   * Boulders only fly boulderRange tiles from a Trebuchet (silo), so random
+   * tiles across a big target are mostly out of reach. For each Trebuchet,
+   * pull each random target tile back toward it to the edge of its reach and
+   * keep the ones the target still owns: the near side of the target's land.
+   */
+  private tilesInReach(
+    target: Player,
+    silos: Unit[],
+    targetTiles: TileRef[],
+  ): TileRef[] {
+    const game = this.game;
+    const reach = game.config().boulderRange();
+    const out: TileRef[] = [];
+    for (const silo of silos) {
+      const sx = game.x(silo.tile());
+      const sy = game.y(silo.tile());
+      for (const t of targetTiles) {
+        const dist = game.manhattanDist(silo.tile(), t);
+        if (dist <= reach) continue; // already a candidate
+        const f = reach / dist;
+        const x = sx + Math.trunc((game.x(t) - sx) * f);
+        const y = sy + Math.trunc((game.y(t) - sy) * f);
+        const pulled = game.ref(x, y);
+        if (game.owner(pulled) === target) out.push(pulled);
+      }
+    }
+    return out;
   }
 
   private findBestNukeTile(

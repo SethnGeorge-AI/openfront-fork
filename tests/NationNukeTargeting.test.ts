@@ -237,6 +237,41 @@ describe("Nation nuke targeting", () => {
   });
 });
 
+describe("Nation boulders (medieval theme)", () => {
+  // The default TestConfig blast (radius 1), so only reach decides.
+  async function boulderDuel() {
+    const game = await setup("big_plains", { difficulty: Difficulty.Hard }, [
+      new PlayerInfo("nation", PlayerType.Nation, null, "nation_id"),
+      new PlayerInfo("human", PlayerType.Human, null, "human_id"),
+    ]);
+    (game.config() as TestConfig).setBoulderRange(60);
+    const nation = game.player("nation_id");
+    const human = game.player("human_id");
+    conquerRect(game, nation, 0, 0, 15, 15);
+    nation.buildUnit(UnitType.MissileSilo, game.ref(5, 5), {});
+    nation.addGold(40_000_000n);
+    conquerRect(game, human, ISLAND.min, ISLAND.min, ISLAND.max, ISLAND.max);
+    nation.updateRelation(human, -100);
+    return { game, nation, human };
+  }
+
+  it("does not throw a boulder at land beyond its trebuchet's 60 tiles", async () => {
+    const { game, nation } = await boulderDuel();
+    expect(launchNukes(game, nation)).toHaveLength(0);
+  });
+
+  it("throws one at land within reach", async () => {
+    const { game, nation } = await boulderDuel();
+    conquerRect(game, nation, 100, 100, 112, 112);
+    const silo = nation.buildUnit(UnitType.MissileSilo, game.ref(105, 105), {});
+    const nukes = launchNukes(game, nation);
+    expect(nukes).toHaveLength(1);
+    expect(
+      game.manhattanDist(silo.tile(), nukes[0].targetTile()!),
+    ).toBeLessThanOrEqual(60);
+  });
+});
+
 describe("Nation nuke targets in team games", () => {
   it("Hard: nukes the most built-up player of the biggest other team", async () => {
     // Columns: our team holds half the map, the "wide"/"built" team 30%, "third" 20%

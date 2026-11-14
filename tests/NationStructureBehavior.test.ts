@@ -310,6 +310,7 @@ describe("NationStructureBehavior.tryBuildDefensePost", () => {
       incomingAttacks: () => attacks,
       gold: () => 1_000_000n,
       units: () => [],
+      canBuild: () => false,
     };
   }
 
@@ -438,7 +439,9 @@ describe("NationStructureBehavior defense posts (real simulation)", () => {
       .filter(
         (e): e is ConstructionExecution =>
           e instanceof ConstructionExecution &&
-          e["constructionType"] === UnitType.DefensePost,
+          // Stone Walls stand in for a post wherever they're buildable.
+          (e["constructionType"] === UnitType.DefensePost ||
+            e["constructionType"] === UnitType.Walls),
       )
       .map((e) => e["tile"]);
   }
@@ -530,7 +533,7 @@ describe("NationStructureBehavior defense posts (real simulation)", () => {
 
     // One post per threatening neighbor.
     for (let i = 0; i < 2; i++) game.executeNextTick();
-    expect(nation.units(UnitType.DefensePost)).toHaveLength(1);
+    expect(nation.units(UnitType.DefensePost, UnitType.Walls)).toHaveLength(1);
     expect(proactive(game, nation)).toBe(false);
   });
 

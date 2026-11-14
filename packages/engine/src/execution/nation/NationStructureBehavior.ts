@@ -366,7 +366,7 @@ export class NationStructureBehavior {
 
     const player = this.player;
     if (
-      player.units(UnitType.DefensePost).length >=
+      player.units(UnitType.DefensePost, UnitType.Walls).length >=
       cityCount * PROACTIVE_DEFENSE_POSTS_PER_CITY
     )
       return false;
@@ -410,9 +410,12 @@ export class NationStructureBehavior {
     if (player.gold() < this.cost(UnitType.DefensePost)) return false;
     const tile = this.findDefensePostTile(frontTiles, minDist, maxDist);
     if (tile === null) return false;
-    this.game.addExecution(
-      new ConstructionExecution(player, UnitType.DefensePost, tile),
-    );
+    // Stone Walls (tier 2) defend harder than a post where they're allowed.
+    const type =
+      player.canBuild(UnitType.Walls, tile) !== false
+        ? UnitType.Walls
+        : UnitType.DefensePost;
+    this.game.addExecution(new ConstructionExecution(player, type, tile));
     return true;
   }
 
@@ -488,7 +491,8 @@ export class NationStructureBehavior {
     const rangeSquared = range ** 2;
 
     let count = 0;
-    for (const dp of this.player.units(UnitType.DefensePost)) {
+    // Stone Walls count as posts: the AI builds them in a post's place.
+    for (const dp of this.player.units(UnitType.DefensePost, UnitType.Walls)) {
       for (const frontTile of frontTiles) {
         if (game.euclideanDistSquared(dp.tile(), frontTile) <= rangeSquared) {
           count++;
@@ -517,7 +521,7 @@ export class NationStructureBehavior {
 
     const spreadRangeSquared = (game.config().defensePostRange() * 1.5) ** 2;
     const existingDPTiles = player
-      .units(UnitType.DefensePost)
+      .units(UnitType.DefensePost, UnitType.Walls)
       .map((u) => u.tile());
     const nearExistingPost = (t: TileRef) =>
       existingDPTiles.some(
