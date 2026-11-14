@@ -37,9 +37,9 @@ export function requiredCapitalTier(type: UnitType): number {
   switch (type) {
     case UnitType.City:
     case UnitType.DefensePost:
+    case UnitType.Factory:
       return 1;
     case UnitType.Port:
-    case UnitType.Factory:
     case UnitType.Walls:
       return 2;
     case UnitType.SAMLauncher:

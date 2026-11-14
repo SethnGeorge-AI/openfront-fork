@@ -122,10 +122,11 @@ describe("Offline structures", () => {
     };
     const spawn = (t: number) => (exec as any).spawnTrain(station, t);
     spawn(game.ticks() + 10_000);
-    expect(reachedCluster).toBe(false); // tier 1: offline, stops first
-    capital().increaseLevel();
+    expect(reachedCluster).toBe(true); // tier 1 Market: online, goes on
+    reachedCluster = false;
+    capital().decreaseLevel(); // lose the capital: tier 0, Market offline
     spawn(game.ticks() + 20_000);
-    expect(reachedCluster).toBe(true); // tier 2: online, goes on
+    expect(reachedCluster).toBe(false); // offline, stops first
   });
 
   test("an offline port is not a trade destination", async () => {

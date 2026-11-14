@@ -32,14 +32,15 @@ function buildTile(game: Game, player: Player) {
 }
 
 describe("Capital tier gate", () => {
-  test("tier 1 builds City and DefensePost, not Port/SAM/Silo", async () => {
+  test("tier 1 builds City, DefensePost and Market, not Port/SAM/Silo", async () => {
     const { game, player } = await spawned({ capitals: true });
     const t = buildTile(game, player);
     expect(player.canBuild(UnitType.City, t)).not.toBe(false);
     expect(player.canBuild(UnitType.DefensePost, t)).not.toBe(false);
+    expect(player.canBuild(UnitType.Factory, t)).not.toBe(false);
+    expect(player.canBuild(UnitType.Port, t)).toBe(false);
     expect(player.canBuild(UnitType.SAMLauncher, t)).toBe(false);
     expect(player.canBuild(UnitType.MissileSilo, t)).toBe(false);
-    expect(player.canBuild(UnitType.Factory, t)).toBe(false);
   });
 
   test("tier 3 unlocks SAM and Silo", async () => {

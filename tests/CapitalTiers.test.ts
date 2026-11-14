@@ -14,7 +14,7 @@ describe("Capital tiers", () => {
     expect(requiredCapitalTier(UnitType.City)).toBe(1);
     expect(requiredCapitalTier(UnitType.DefensePost)).toBe(1);
     expect(requiredCapitalTier(UnitType.Port)).toBe(2);
-    expect(requiredCapitalTier(UnitType.Factory)).toBe(2);
+    expect(requiredCapitalTier(UnitType.Factory)).toBe(1);
     expect(requiredCapitalTier(UnitType.SAMLauncher)).toBe(3);
     expect(requiredCapitalTier(UnitType.MissileSilo)).toBe(3);
     expect(requiredCapitalTier(UnitType.AtomBomb)).toBe(3);
