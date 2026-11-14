@@ -57,6 +57,10 @@ describe("structure pixel art", () => {
     },
   );
 
+  it("draws the Fort distinct from the Walls", () => {
+    expect(STRUCTURE_ART.Fort).not.toEqual(STRUCTURE_ART.Walls);
+  });
+
   it("gives each structure an inline SVG icon", () => {
     for (const type of STRUCTURE_ART_ORDER) {
       expect(structureIconUrl(type)).toMatch(/^data:image\/svg\+xml,/);

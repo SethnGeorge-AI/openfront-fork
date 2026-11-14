@@ -11,6 +11,7 @@ export function gameAtTier(tier: number, capitals = true) {
     [UnitType.Factory]: 1,
     [UnitType.Port]: 2,
     [UnitType.Walls]: 2,
+    [UnitType.Fort]: 2,
     [UnitType.AtomBomb]: 3,
     [UnitType.MIRV]: 5,
   };
