@@ -44,6 +44,7 @@ import {
   wallsIcon,
   warshipIcon,
 } from "../HotbarIcons";
+import { isTierLocked } from "../TierLock";
 import { TutorialHighlight, TutorialHighlightEvent } from "../Tutorial";
 
 /** How long a build button has to be held before it shows its details (cost etc.) */
@@ -580,6 +581,7 @@ export class UnitDisplay extends LitElement implements Controller {
   private isUnitDisplayed(unitType: PlayerBuildableUnitType): boolean {
     return (
       !this.game.config().isUnitDisabled(unitType) &&
+      !isTierLocked(this.game, unitType) &&
       (!this.tutorialMode || unitType === UnitType.AtomBomb)
     );
   }

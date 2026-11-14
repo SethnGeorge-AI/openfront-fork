@@ -6,7 +6,6 @@ import {
   PlayerBuildableUnitType,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
-import { capitalTier } from "@openfront/engine-lib/configuration/CapitalTiers";
 import { renderNumber } from "@openfront/engine-lib/Format";
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import { EventBus } from "@openfront/shared/EventBus";
@@ -40,6 +39,7 @@ import {
   wallsIcon,
   warshipIcon,
 } from "../HotbarIcons";
+import { isTierLocked } from "../TierLock";
 const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
 
 export interface BuildItemDisplay {
@@ -377,14 +377,6 @@ export class BuildMenu extends LitElement implements Controller {
     return unit ? unit.canBuild !== false || unit.canUpgrade !== false : false;
   }
 
-  /** Capital tier `type` still needs, or 0 when it isn't locked. */
-  public lockedTier(type: UnitType): number {
-    const player = this.game?.myPlayer();
-    if (!player) return 0;
-    const needed = this.game.config().requiredTierFor(type, player);
-    return needed > capitalTier(player) ? needed : 0;
-  }
-
   public cost(item: BuildItemDisplay): Gold {
     for (const bu of this.playerBuildables ?? []) {
       if (bu.type === item.unitType) {
@@ -441,7 +433,6 @@ export class BuildMenu extends LitElement implements Controller {
                   return html``;
                 }
                 const enabled = this.canBuildOrUpgrade(item);
-                const lockedTier = this.lockedTier(item.unitType);
                 return html`
                   <button
                     class="build-button"
@@ -449,13 +440,9 @@ export class BuildMenu extends LitElement implements Controller {
                       this.sendBuildOrUpgrade(buildableUnit, this.clickedTile)}
                     ?disabled=${!enabled}
                     title=${
-                      lockedTier > 0
-                        ? translateText("build_menu.requires_tier", {
-                            tier: lockedTier,
-                          })
-                        : !enabled
-                          ? translateText("build_menu.not_enough_money")
-                          : ""
+                      !enabled
+                        ? translateText("build_menu.not_enough_money")
+                        : ""
                     }
                   >
                     <img
@@ -468,13 +455,7 @@ export class BuildMenu extends LitElement implements Controller {
                       ${item.key && translateText(item.key)}
                     </span>
                     <span class="build-description"
-                      >${
-                        lockedTier > 0
-                          ? translateText("build_menu.requires_tier", {
-                              tier: lockedTier,
-                            })
-                          : item.description && translateText(item.description)
-                      }</span
+                      >${item.description && translateText(item.description)}</span
                     >
                     <span class="build-cost" translate="no">
                       ${renderNumber(
@@ -536,7 +517,11 @@ export class BuildMenu extends LitElement implements Controller {
 
   private getBuildableUnits(): BuildItemDisplay[][] {
     return buildTable.map((row) =>
-      row.filter((item) => !this.game?.config()?.isUnitDisabled(item.unitType)),
+      row.filter(
+        (item) =>
+          !this.game?.config()?.isUnitDisabled(item.unitType) &&
+          !isTierLocked(this.game, item.unitType),
+      ),
     );
   }
 

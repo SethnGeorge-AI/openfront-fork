@@ -1,40 +1,28 @@
-import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
+import { UnitType } from "@openfront/engine-api/game/GameTypes";
 import { BuildMenu } from "../../src/client/hud/layers/BuildMenu";
+import { gameAtTier } from "./TierLock.test";
 
-function menuAtTier(tier: number, capitals = true): BuildMenu {
-  const player = {
-    type: () => PlayerType.Human,
-    units: (t: UnitType) =>
-      t === UnitType.Capital && tier > 0 ? [{ level: () => tier }] : [],
-  };
-  const menu = new BuildMenu();
-  menu.game = {
-    myPlayer: () => player,
-    config: () => ({
-      requiredTierFor: (type: UnitType) => {
-        if (!capitals) return 0;
-        const tiers: Partial<Record<UnitType, number>> = {
-          [UnitType.Port]: 2,
-          [UnitType.MIRV]: 5,
-        };
-        return tiers[type] ?? 0;
-      },
-    }),
-  } as any;
-  return menu;
+function types(menu: BuildMenu): UnitType[] {
+  return (menu as any)
+    .getBuildableUnits()
+    .flat()
+    .map((i: any) => i.unitType);
 }
 
 describe("BuildMenu capital tiers", () => {
-  test("a Port is locked behind tier 2 for a tier-1 player", () => {
-    expect(menuAtTier(1).lockedTier(UnitType.Port)).toBe(2);
+  test("hides tier-locked items and shows them once unlocked", () => {
+    const menu = new BuildMenu();
+    menu.game = gameAtTier(1);
+    expect(types(menu)).not.toContain(UnitType.Port);
+    expect(types(menu)).toContain(UnitType.City);
+    expect(types(menu)).toContain(UnitType.Factory);
+    menu.game = gameAtTier(2);
+    expect(types(menu)).toContain(UnitType.Port);
   });
 
-  test("unlocked once the player reaches the tier", () => {
-    expect(menuAtTier(2).lockedTier(UnitType.Port)).toBe(0);
-    expect(menuAtTier(2).lockedTier(UnitType.MIRV)).toBe(5);
-  });
-
-  test("never locked with capitals off", () => {
-    expect(menuAtTier(0, false).lockedTier(UnitType.MIRV)).toBe(0);
+  test("hides nothing with capitals off", () => {
+    const menu = new BuildMenu();
+    menu.game = gameAtTier(0, false);
+    expect(types(menu)).toContain(UnitType.MIRV);
   });
 });

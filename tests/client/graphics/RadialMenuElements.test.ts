@@ -97,10 +97,12 @@ describe("RadialMenuElements", () => {
       isPlayer: vi.fn(() => true),
       isTraitor: vi.fn(() => false),
       isDisconnected: vi.fn(() => false),
+      units: vi.fn(() => []),
     } as unknown as PlayerView;
 
     mockGame = {
       inSpawnPhase: vi.fn(() => false),
+      myPlayer: vi.fn(() => mockPlayer),
       owner: vi.fn(() => mockPlayer),
       isLand: vi.fn(() => true),
       config: vi.fn(() => ({
@@ -110,6 +112,7 @@ describe("RadialMenuElements", () => {
           }),
         }),
         isUnitDisabled: vi.fn(() => false),
+        requiredTierFor: vi.fn(() => 0),
       })),
     } as unknown as GameView;
 

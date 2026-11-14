@@ -41,6 +41,7 @@ function makeDisplay(
     myPlayer: () => player,
     inSpawnPhase: () => false,
     config: () => ({
+      requiredTierFor: () => 0,
       isUnitDisabled: (unitType: UnitType) => disabledUnits.includes(unitType),
       gameConfig: () => ({ tutorial }),
     }),

@@ -1,4 +1,4 @@
-import { UnitType } from "@openfront/engine-api/game/GameTypes";
+import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
 import { EventBus } from "@openfront/shared/EventBus";
 import "../../src/client/hud/layers/UnitDisplay";
 import type { UnitDisplay } from "../../src/client/hud/layers/UnitDisplay";
@@ -8,6 +8,7 @@ function makeDisplay(capital: object | null, gold = 10_000_000n, ticks = 0) {
   const player = {
     gold: () => gold,
     isAlive: () => true,
+    type: () => PlayerType.Human,
     units: (t: UnitType) =>
       t === UnitType.Capital && capital ? [capital] : [],
   };
@@ -19,6 +20,8 @@ function makeDisplay(capital: object | null, gold = 10_000_000n, ticks = 0) {
     ticks: () => ticks,
     config: () => ({
       isUnitDisabled: () => false,
+      requiredTierFor: (t: UnitType) =>
+        t === UnitType.Port || t === UnitType.Walls ? 2 : 0,
       gameConfig: () => ({}),
     }),
   } as any;
@@ -87,5 +90,21 @@ describe("UnitDisplay capital button", () => {
     display.querySelector<HTMLElement>(".capital-button")!.click();
     expect(sent).toHaveLength(1);
     display.remove();
+  });
+});
+
+describe("UnitDisplay tier hiding", () => {
+  test("hides Port and Walls below tier 2 and shows them at tier 2", async () => {
+    for (const [tier, shown] of [
+      [1, false],
+      [2, true],
+    ] as const) {
+      const { display } = makeDisplay(capital(tier));
+      await display.updateComplete;
+      const html = display.innerHTML;
+      expect(html.includes("port")).toBe(shown);
+      expect(html.includes("walls")).toBe(shown);
+      display.remove();
+    }
   });
 });
