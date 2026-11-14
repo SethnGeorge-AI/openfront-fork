@@ -206,7 +206,7 @@ describe("ChatModal", () => {
     ]);
     expect(titles("Attack")).toEqual([
       "Attack ___!",
-      "Launch a MIRV at ___!",
+      "Send the plague to ___!",
       "Attack the crown!",
       "Let’s team up against ___!",
     ]);
