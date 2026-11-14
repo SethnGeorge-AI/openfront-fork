@@ -133,3 +133,27 @@ describe("supply combat integration", () => {
     expect(defenderNearSupply(game, a, p)).toBe(true);
   });
 });
+
+describe("near-supply sources", () => {
+  test("an offline Fort gives no x1.15", async () => {
+    const game = await setup("plains", { instantBuild: true, capitals: true });
+    const pi = new PlayerInfo("p", PlayerType.Human, null, "p");
+    game.addPlayer(pi);
+    game.addExecution(new SpawnExecution("game_id", pi, game.ref(5, 10)));
+    executeTicks(game, 60);
+    const p = game.player("p");
+    // A strip east from the spawn, far past the capital's 20-tile reach.
+    for (let x = 0; x <= 60; x++)
+      if (game.owner(game.ref(x, 10)) !== p) p.conquer(game.ref(x, 10));
+    const capital = p.units(UnitType.Capital)[0];
+    expect(capital.level()).toBe(1);
+    const fort = p.buildUnit(UnitType.Fort, game.ref(55, 10), {});
+    executeTicks(game, 25);
+    const t = game.ref(56, 10);
+    expect(game.isCutOff(t)).toBe(false);
+    expect(game.config().isStructureOffline(fort)).toBe(true);
+    expect(defenderNearSupply(game, t, p)).toBe(false);
+    capital.increaseLevel(); // tier 2: the Fort comes online
+    expect(defenderNearSupply(game, t, p)).toBe(true);
+  });
+});

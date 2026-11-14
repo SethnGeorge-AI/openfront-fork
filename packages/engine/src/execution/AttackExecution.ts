@@ -14,6 +14,7 @@ import {
   WALLS_RANGE,
 } from "@openfront/engine-lib/configuration/CapitalTiers";
 import {
+  isSupplySource,
   SUPPLY_NEAR_RANGE,
   SUPPLY_TYPES,
 } from "@openfront/engine-lib/configuration/Supply";
@@ -49,7 +50,7 @@ export function defenderHasWallsNearby(
   return mg.hasUnitNearby(tile, WALLS_RANGE, UnitType.Walls, defender.id());
 }
 
-/** `tile` is supplied (not cut off) and within range of a supply source. */
+/** `tile` is supplied (not cut off) and within range of an active supply source. */
 export function defenderNearSupply(
   mg: Game,
   tile: TileRef,
@@ -57,8 +58,12 @@ export function defenderNearSupply(
 ): boolean {
   return (
     !mg.isCutOff(tile) &&
-    SUPPLY_TYPES.some((t) =>
-      mg.hasUnitNearby(tile, SUPPLY_NEAR_RANGE, t, defender.id()),
+    mg.anyUnitNearby(
+      tile,
+      SUPPLY_NEAR_RANGE,
+      SUPPLY_TYPES,
+      (u) => isSupplySource(u, mg.config()),
+      defender.id(),
     )
   );
 }
