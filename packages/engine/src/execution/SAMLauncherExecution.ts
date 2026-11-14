@@ -18,6 +18,10 @@ import type {
   SnapshotWriter,
 } from "../snapshot/SnapshotContext";
 import { SAMMissileExecution } from "./SAMMissileExecution";
+import { ShellExecution } from "./ShellExecution";
+
+/** Ticks between an Archer Tower's arrows at enemy boats. */
+const ARROW_INTERVAL = 100;
 
 type Target = {
   unit: Unit;
@@ -332,6 +336,38 @@ export class SAMLauncherExecution implements Execution {
     this.mg = mg;
   }
 
+  /**
+   * Archer Tower arrows: every ARROW_INTERVAL ticks (phased by unit id, so no
+   * extra state), shoot the nearest enemy boat in range. The capital's SAM
+   * part only intercepts.
+   */
+  private shootArrows(ticks: number): void {
+    const sam = this.sam!;
+    if (sam.type() !== UnitType.SAMLauncher) return;
+    if ((ticks + sam.id()) % ARROW_INTERVAL !== 0) return;
+    const owner = sam.owner();
+    const range = this.mg.config().dynamicSamRange(sam, ticks);
+    let target: Unit | null = null;
+    let best = Infinity;
+    for (const { unit, distSquared } of this.mg.nearbyUnits(sam.tile(), range, [
+      UnitType.TransportShip,
+      UnitType.Warship,
+    ])) {
+      if (!isUnit(unit) || !unit.isActive()) continue;
+      if (unit.owner() === owner || owner.isFriendly(unit.owner())) continue;
+      if (
+        distSquared < best ||
+        (distSquared === best && target !== null && unit.id() < target.id())
+      ) {
+        target = unit;
+        best = distSquared;
+      }
+    }
+    if (target !== null) {
+      this.mg.addExecution(new ShellExecution(sam.tile(), owner, sam, target));
+    }
+  }
+
   tick(ticks: number): void {
     if (this.mg === null || this.player === null) {
       throw new Error("Not initialized");
@@ -370,6 +406,8 @@ export class SAMLauncherExecution implements Execution {
     if (this.player !== this.sam.owner()) {
       this.player = this.sam.owner();
     }
+
+    this.shootArrows(ticks);
 
     while (this.sam.missileTimerQueue().length > 0) {
       const frontTime = this.sam.missileTimerQueue()[0];

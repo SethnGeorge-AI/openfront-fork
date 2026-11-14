@@ -53,9 +53,7 @@ export class PlagueExecution implements Execution {
         return;
       }
       this.target = mg.player(owner.id());
-      this.from.removeGold(
-        mg.unitInfo(UnitType.MIRV).cost(mg, this.from),
-      );
+      this.from.removeGold(mg.unitInfo(UnitType.MIRV).cost(mg, this.from));
       mg.recordMirvLaunch();
       this.perTick = Math.max(
         1,

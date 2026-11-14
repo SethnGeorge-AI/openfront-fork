@@ -484,13 +484,13 @@ export class Config {
     return 100;
   }
 
+  /** Archer Tower reach (the SAM launcher, medieval theme): 30 at level 1, +6 a level, max 60. */
   samRange(level: number): number {
-    // rational growth function (level 1 = 70, level 5 just above hydro range, asymptotically approaches 150)
-    return this.maxSamRange() - 480 / (level + 5);
+    return Math.min(this.maxSamRange(), 24 + 6 * level);
   }
 
   maxSamRange(): number {
-    return 150;
+    return 60;
   }
 
   structureMinDist(): number {

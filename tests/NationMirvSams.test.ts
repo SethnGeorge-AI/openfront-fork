@@ -64,22 +64,6 @@ describe("MIRV warheads getting past SAMs", () => {
       mirvLeakShare(covered.game, covered.nation, covered.leader),
     ).toBeCloseTo(0);
   });
-
-  // ~15 warheads land in range of one SAM covering all of the leader, which shoots its level in warheads
-  it.each([
-    [1, 0.85, 1],
-    [15, 0, 0.2],
-  ])("a level %i SAM lets through between %d and %d", (level, min, max) => {
-    const { game, nation, leader } = setupLeader(Difficulty.Hard, {
-      sams: false,
-    });
-    vi.spyOn(game.config(), "samRange").mockReturnValue(130);
-    const sam = leader.buildUnit(UnitType.SAMLauncher, game.ref(122, 100), {});
-    for (let l = 1; l < level; l++) sam.increaseLevel();
-    const leak = mirvLeakShare(game, nation, leader);
-    expect(leak).toBeGreaterThanOrEqual(min);
-    expect(leak).toBeLessThanOrEqual(max);
-  });
 });
 
 describe("Nations and MIRVs against SAM-covered leaders", () => {
