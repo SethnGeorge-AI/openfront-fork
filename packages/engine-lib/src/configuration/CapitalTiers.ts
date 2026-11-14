@@ -41,6 +41,7 @@ export function requiredCapitalTier(type: UnitType): number {
       return 1;
     case UnitType.Port:
     case UnitType.Walls:
+    case UnitType.Hospital:
       return 2;
     case UnitType.SAMLauncher:
     case UnitType.MissileSilo:
@@ -78,6 +79,16 @@ export function capitalGoldMultiplierPct(tier: number): number {
 /** Troop growth factor: +5% per tier above 1. */
 export function capitalTroopMultiplier(tier: number): number {
   return 1 + 0.05 * Math.max(0, tier - 1);
+}
+
+/** Troop growth factor for `hospitals` working Hospitals: +1% each. */
+export function hospitalTroopBonus(hospitals: number): number {
+  return 1 + 0.01 * hospitals;
+}
+
+/** Share of Plague losses Hospitals prevent: 10% each, at most 50%. */
+export function hospitalPlagueResistance(hospitals: number): number {
+  return Math.min(0.5, 0.1 * hospitals);
 }
 
 /** The capital's level, or 0 with no capital. */

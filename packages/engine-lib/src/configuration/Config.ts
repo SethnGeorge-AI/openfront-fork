@@ -17,6 +17,7 @@ import {
   CAPITAL_SAM_COOLDOWN,
   capitalTier,
   capitalTroopMultiplier,
+  hospitalTroopBonus,
   isOffline,
   requiredCapitalTier,
 } from "./CapitalTiers";
@@ -206,6 +207,15 @@ export class Config {
     return requiredCapitalTier(type);
   }
 
+  /** Hospitals the player owns that are built and not offline. */
+  workingHospitals(player: PlayerLike): number {
+    let n = 0;
+    for (const h of player.units(UnitType.Hospital)) {
+      if (!this.isStructureOffline(h)) n++;
+    }
+    return n;
+  }
+
   isStructureOffline(unit: UnitLike): boolean {
     return isOffline(unit, this.capitalsEnabled());
   }
@@ -281,6 +291,7 @@ export class Config {
       case UnitType.Capital:
         info = { constructionDuration: 0, upgradable: true };
         break;
+      case UnitType.Hospital:
       case UnitType.City:
       case UnitType.Factory:
         info = {
@@ -430,6 +441,8 @@ export class Config {
     toAdd *= 1 + LANDMARK_TROOP_BONUS * landmarksHeld;
     const tier = this.capitalsEnabled() ? capitalTier(player) : 0;
     if (tier > 1) toAdd *= capitalTroopMultiplier(tier);
+    const hospitals = this.workingHospitals(player);
+    if (hospitals > 0) toAdd *= hospitalTroopBonus(hospitals);
 
     const ratio = 1 - player.troops() / max;
     toAdd *= ratio;

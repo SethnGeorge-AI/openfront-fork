@@ -1,5 +1,6 @@
 import { TileRef } from "@openfront/engine-api/game/GameMap";
 import { MessageType, UnitType } from "@openfront/engine-api/game/GameTypes";
+import { hospitalPlagueResistance } from "@openfront/engine-lib/configuration/CapitalTiers";
 import {
   zInt,
   zPlayerRef,
@@ -79,7 +80,12 @@ export class PlagueExecution implements Execution {
       this.end();
       return;
     }
-    this.target.removeTroops(Math.min(this.perTick, this.target.troops()));
+    // Each working Hospital of the target cuts the loss (at most by half).
+    const resistance = hospitalPlagueResistance(
+      mg.config().workingHospitals(this.target),
+    );
+    const loss = Math.floor(this.perTick * (1 - resistance));
+    this.target.removeTroops(Math.min(loss, this.target.troops()));
     this.ticksLeft--;
     if (this.ticksLeft === 0) this.end();
   }

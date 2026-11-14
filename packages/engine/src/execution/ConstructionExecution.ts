@@ -163,6 +163,8 @@ export class ConstructionExecution implements Execution {
         break;
       case UnitType.Walls:
         break; // passive: defends through AttackExecution's nearby check
+      case UnitType.Hospital:
+        break; // passive: read by troop growth and Plague
       case UnitType.Factory:
         this.mg.addExecution(new FactoryExecution(this.structure!));
         break;
@@ -180,6 +182,7 @@ export class ConstructionExecution implements Execution {
       case UnitType.MissileSilo:
       case UnitType.DefensePost:
       case UnitType.Walls:
+      case UnitType.Hospital:
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:
