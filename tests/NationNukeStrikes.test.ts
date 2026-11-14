@@ -405,7 +405,8 @@ describe("Nation nuke saving", () => {
     [Difficulty.Hard, false, 0, 10_000_000n],
     [Difficulty.Hard, false, 1500, 5_075_000n],
     [Difficulty.Impossible, false, 3000, 150_000n],
-    [Difficulty.Hard, true, 3000, 10_000_000n],
+    // Team games save up to one boulder (150k), and this nation has 1M: real price.
+    [Difficulty.Hard, true, 3000, 150_000n],
   ])(
     "%s, teams: %s, %i ticks after a launch, an atom bomb that felt like 10M feels like %i",
     async (difficulty, teams, ago, perceived) => {

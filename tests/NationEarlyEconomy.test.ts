@@ -199,14 +199,14 @@ describe("Nation economy at the start", () => {
     },
   );
 
-  // A MIRV and a hydrogen bomb cost 30M: Hard saves for it within 5 minutes of income, Impossible
+  // A plague (MIRV) and a boulder cost 25.15M: Hard saves for it within 5 minutes of income, Impossible
   // within 6, and income earned so far counts twice as the current rate
   it.each([
     [Difficulty.Medium, 4, 0n, 4_200_000n],
-    [Difficulty.Hard, 4, 2_900_000n, 1_000_000n],
-    [Difficulty.Hard, 4, 3_000_000n, 3_400_000n],
-    [Difficulty.Impossible, 5, 2_400_000n, 1_000_000n],
-    [Difficulty.Impossible, 5, 2_500_000n, 3_000_000n],
+    [Difficulty.Hard, 4, 2_500_000n, 1_000_000n],
+    [Difficulty.Hard, 4, 2_550_000n, 3_400_000n],
+    [Difficulty.Impossible, 5, 2_050_000n, 1_000_000n],
+    [Difficulty.Impossible, 5, 2_100_000n, 3_000_000n],
   ])(
     "%s: with %i cities and %i gold earned in the first minute, the next city feels like %i",
     (difficulty, owned, income, perceived) => {
@@ -372,8 +372,9 @@ describe("Nation structure upgrades", () => {
     (difficulty) => {
       const { nation, cityLevels } = withCities(difficulty);
       expect(cityLevels).toBeGreaterThan(900);
-      expect(nation.gold()).toBeGreaterThanOrEqual(30_000_000n);
-      expect(nation.gold()).toBeLessThan(31_000_000n);
+      // Keeps the 25.15M plague-and-boulder savings.
+      expect(nation.gold()).toBeGreaterThanOrEqual(25_150_000n);
+      expect(nation.gold()).toBeLessThan(26_150_000n);
     },
   );
 

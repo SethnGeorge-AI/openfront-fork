@@ -802,6 +802,13 @@ export class NationStructureBehavior {
     return targetCount - owned;
   }
 
+  /** A hydrogen bomb's cost, or a Boulder's when hydrogen bombs are disabled (medieval theme). */
+  private bigStrikeCost(): Gold {
+    return this.game.config().isUnitDisabled(UnitType.HydrogenBomb)
+      ? this.cost(UnitType.AtomBomb)
+      : this.cost(UnitType.HydrogenBomb);
+  }
+
   private cost(type: UnitType, extraUnits: number = 0): Gold {
     return this.game.unitInfo(type).cost(this.game, this.player, extraUnits);
   }
@@ -917,7 +924,7 @@ export class NationStructureBehavior {
     // Save up a limited amount in team games, synced with NationNukeBehavior
     // Saving up for a MIRV is not relevant
     if (this.game.config().gameConfig().gameMode === GameMode.Team) {
-      return this.cost(UnitType.HydrogenBomb);
+      return this.bigStrikeCost();
     }
 
     const mirvEnabled = !config.isUnitDisabled(UnitType.MIRV);
@@ -926,8 +933,8 @@ export class NationStructureBehavior {
 
     // Not for a MIRV that SAMs would shoot down
     if (mirvEnabled && this.isMirvWorthSavingFor()) {
-      // Save up for MIRV + Hydrogen Bomb
-      return this.cost(UnitType.MIRV) + this.cost(UnitType.HydrogenBomb);
+      // Save up for a MIRV (Plague) and one big strike
+      return this.cost(UnitType.MIRV) + this.bigStrikeCost();
     }
     if (hydroEnabled) {
       // Save up for 5 hydrogen bombs

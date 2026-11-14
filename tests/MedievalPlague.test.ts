@@ -84,4 +84,14 @@ describe("Plague (MIRV)", () => {
     executeTicks(game, 50);
     await expectSnapshotRoundTrip(game, "plains", 260);
   });
+
+  test("stops when the target becomes an ally", async () => {
+    const { game, p, e } = await threePlayers();
+    game.addExecution(new PlagueExecution(p, e.spawnTile()!));
+    executeTicks(game, 10);
+    expect(isPlagueOn(game, e)).toBe(true);
+    p.createAllianceRequest(e)?.accept();
+    executeTicks(game, 2);
+    expect(isPlagueOn(game, e)).toBe(false);
+  });
 });

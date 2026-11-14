@@ -18,6 +18,7 @@ import { NationEmojiBehavior } from "@openfront/engine/execution/nation/NationEm
 import { NationNukeBehavior } from "@openfront/engine/execution/nation/NationNukeBehavior";
 import { NationWarshipBehavior } from "@openfront/engine/execution/nation/NationWarshipBehavior";
 import { NationExecution } from "@openfront/engine/execution/NationExecution";
+import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
 import { SAMLauncherExecution } from "@openfront/engine/execution/SAMLauncherExecution";
 import { UpgradeStructureExecution } from "@openfront/engine/execution/UpgradeStructureExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
@@ -191,6 +192,106 @@ describe("NationNukeBehavior - maybeDestroyEnemySam", () => {
     for (const bomb of atomBombs) {
       expect(bomb.targetTile()).toBe(samTile);
     }
+  });
+
+  test("Impossible: no salvo or trebuchet upgrades at an archer tower beyond boulder reach", async () => {
+    // Impossible difficulty with 2 players forces findBestNukeTarget to
+    // return the human. The SAM covers all human territory so every nuke
+    // trajectory is interceptable, keeping bestValue ≤ 0 and triggering
+    // maybeDestroyEnemySam.
+    const game = await setup("big_plains", {
+      difficulty: Difficulty.Impossible,
+      infiniteGold: true,
+      instantBuild: true,
+    });
+    // Real reach: the trebuchets (20..30) are ~90 tiles from the tower (75,75).
+    (game.config() as TestConfig).setBoulderRange(60);
+
+    const nationInfo = new PlayerInfo(
+      "nation",
+      PlayerType.Nation,
+      null,
+      "nation_id",
+    );
+    const humanInfo = new PlayerInfo(
+      "human",
+      PlayerType.Human,
+      null,
+      "human_id",
+    );
+
+    game.addPlayer(nationInfo);
+    game.addPlayer(humanInfo);
+
+    const nation = game.player("nation_id");
+    const human = game.player("human_id");
+
+    // Assign territory blocks (30×30 each, well separated)
+    for (let x = 10; x < 40; x++) {
+      for (let y = 10; y < 40; y++) {
+        const tile = game.ref(x, y);
+        if (game.map().isLand(tile)) nation.conquer(tile);
+      }
+    }
+    for (let x = 60; x < 90; x++) {
+      for (let y = 60; y < 90; y++) {
+        const tile = game.ref(x, y);
+        if (game.map().isLand(tile)) human.conquer(tile);
+      }
+    }
+
+    // Level-1 SAM at center of human territory (samRange = 20 in TestConfig,
+    // covering the entire 60-90 block and intercepting all trajectories).
+    const samTile = game.ref(75, 75);
+    const sam = human.buildUnit(UnitType.SAMLauncher, samTile, {});
+    game.addExecution(new SAMLauncherExecution(human, null, sam));
+
+    // 3 level-1 missile silos (1 slot each). Overwhelming a level-1 SAM
+    // requires 2 bombs (1 intercepted + 1 passes through).
+    for (const [x, y] of [
+      [20, 20],
+      [25, 25],
+      [30, 30],
+    ] as const) {
+      const silo = nation.buildUnit(UnitType.MissileSilo, game.ref(x, y), {});
+      game.addExecution(new MissileSiloExecution(silo));
+    }
+
+    // infiniteGold only applies to Human players, so the nation needs gold
+    nation.addGold(1_000_000_000n);
+    nation.addTroops(100_000);
+    human.addTroops(100_000);
+
+    expect(nation.units(UnitType.MissileSilo)).toHaveLength(3);
+    expect(human.units(UnitType.SAMLauncher)).toHaveLength(1);
+    expect(nation.units(UnitType.AtomBomb)).toHaveLength(0);
+
+    // Try multiple game IDs to account for random attack-tick alignment
+    // (attackRate ∈ [30,50] on Impossible). 150 inner ticks guarantees ≥2
+    // attack ticks for the worst-case seed: 1st initializes behaviors, 2nd
+    // fires maybeSendNuke → maybeDestroyEnemySam.
+    const spy = vi.spyOn(game, "addExecution");
+    const testNation = new Nation(new Cell(25, 25), nation.info());
+    for (let i = 0; i < 3; i++) {
+      const exec = new NationExecution(`game_${i}`, testNation);
+      exec.init(game);
+      for (let tick = 0; tick < 150; tick++) {
+        exec.tick(tick);
+        if (tick % 10 === 0) game.executeNextTick();
+      }
+    }
+    const added = spy.mock.calls.map((c) => c[0]);
+    expect(added.filter((e) => e instanceof NukeExecution)).toHaveLength(0);
+    // No trebuchet upgrades for a salvo it can't throw (other upgrades are fine).
+    const siloIds = new Set(
+      nation.units(UnitType.MissileSilo).map((u) => u.id()),
+    );
+    expect(
+      added.filter(
+        (e) =>
+          e instanceof UpgradeStructureExecution && siloIds.has(e["unitId"]),
+      ),
+    ).toHaveLength(0);
   });
 
   it.each([

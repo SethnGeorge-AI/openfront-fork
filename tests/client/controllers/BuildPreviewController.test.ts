@@ -727,7 +727,8 @@ describe("BuildPreviewController idle diffing optimization", () => {
     expect(traj5).toBe(traj4);
   });
 
-  test.each([UnitType.AtomBomb, UnitType.HydrogenBomb, UnitType.MIRV])(
+  // Plague (MIRV) is sent from the capital and keeps its ghost.
+  test.each([UnitType.AtomBomb, UnitType.HydrogenBomb])(
     "%s ghost clears when the last missile silo is lost",
     (type) => {
       const f = createTestFixture();
@@ -2449,7 +2450,8 @@ describe("BuildPreviewController touch preview", () => {
     expect(highlights).toEqual([new ToggleStructureEvent(null)]);
   });
 
-  test.each([UnitType.AtomBomb, UnitType.HydrogenBomb, UnitType.MIRV])(
+  // Plague (MIRV) is sent from the capital and keeps its ghost.
+  test.each([UnitType.AtomBomb, UnitType.HydrogenBomb])(
     "touch confirmation never auto-cancels the nuke selection (%s)",
     async (unitType) => {
       const { controller, requests, uiState } =

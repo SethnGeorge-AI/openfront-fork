@@ -72,9 +72,9 @@ describe("Nations and MIRVs against SAM-covered leaders", () => {
   });
 
   it.each([
-    [Difficulty.Hard, false, 30_000_000n], // a MIRV and a hydrogen bomb
+    [Difficulty.Hard, false, 25_150_000n], // a plague (MIRV) and a boulder
     [Difficulty.Hard, true, 3_000_000n], // no hydrogen bombs: twenty 150k Boulders
-    [Difficulty.Easy, true, 30_000_000n],
+    [Difficulty.Easy, true, 25_150_000n], // a plague (MIRV) and a boulder
   ])(
     "%s, leader under SAMs: %s, saves up %i",
     (difficulty, sams, saveUpTarget) => {

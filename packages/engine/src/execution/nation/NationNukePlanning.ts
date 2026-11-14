@@ -219,8 +219,15 @@ export function planSamSalvo(
   // actually have helped that plan (rather than an unrelated silo).
   let failed: FailedSamSalvo | null = null;
 
+  const reach = game.config().boulderRange();
   for (const targetSam of sortedSams) {
     const targetTile = targetSam.tile();
+    // Only Trebuchets that can reach this tower can join (or be upgraded for)
+    // its salvo.
+    const silosInReach = ourSilos.filter(
+      (silo) => game.manhattanDist(silo.tile(), targetTile) <= reach,
+    );
+    if (silosInReach.length === 0) continue;
     // Hitting an ally's land would break the alliance
     if (blastHitsFriendlyLand(game, player, targetTile, UnitType.AtomBomb)) {
       continue;
@@ -248,7 +255,7 @@ export function planSamSalvo(
       flightTicks: number;
       interceptable: boolean;
     }[] = [];
-    for (const silo of ourSilos) {
+    for (const silo of silosInReach) {
       const availableSlots = silo.level() - silo.missileTimerQueue().length;
       if (availableSlots <= 0) {
         continue;

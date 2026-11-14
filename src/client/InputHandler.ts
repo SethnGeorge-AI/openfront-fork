@@ -140,8 +140,8 @@ export function highlightTypesForUnit(
       return [UnitType.MissileSilo, UnitType.SAMLauncher];
     case UnitType.Warship:
       return [UnitType.Port];
-    case UnitType.MIRV:
-      return [UnitType.MissileSilo];
+    case UnitType.MIRV: // Plague is sent from the capital
+      return [UnitType.Capital];
     default:
       return [unitType];
   }

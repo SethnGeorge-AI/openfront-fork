@@ -899,7 +899,7 @@ export class NationNukeBehavior {
     // Saving up for a MIRV is not relevant
     if (
       this.game.config().gameConfig().gameMode === GameMode.Team &&
-      this.player.gold() > this.cost(UnitType.HydrogenBomb)
+      this.player.gold() > this.bigStrikeCost()
     ) {
       return true;
     }
@@ -959,7 +959,14 @@ export class NationNukeBehavior {
   }
 
   private mirvSaveUpTarget(): Gold {
-    return this.cost(UnitType.MIRV) + this.cost(UnitType.HydrogenBomb);
+    return this.cost(UnitType.MIRV) + this.bigStrikeCost();
+  }
+
+  /** A hydrogen bomb's cost, or a Boulder's when hydrogen bombs are disabled (medieval theme). */
+  private bigStrikeCost(): Gold {
+    return this.game.config().isUnitDisabled(UnitType.HydrogenBomb)
+      ? this.cost(UnitType.AtomBomb)
+      : this.cost(UnitType.HydrogenBomb);
   }
 
   /** Whether the player is attacking us or has a bomb flying at our land. */

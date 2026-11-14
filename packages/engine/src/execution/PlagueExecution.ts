@@ -70,7 +70,12 @@ export class PlagueExecution implements Execution {
       );
       return;
     }
-    if (!this.target.isAlive() || this.ticksLeft <= 0) {
+    // Allies (and teammates) are never plagued, including ones made mid-drain.
+    if (
+      !this.target.isAlive() ||
+      this.ticksLeft <= 0 ||
+      this.from.isFriendly(this.target)
+    ) {
       this.end();
       return;
     }

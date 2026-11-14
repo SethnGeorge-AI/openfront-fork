@@ -52,12 +52,11 @@ export function shouldPreserveGhostAfterBuild(unitType: UnitType): boolean {
   return unitType === UnitType.AtomBomb || unitType === UnitType.HydrogenBomb;
 }
 
-function requiresMissileSilo(unitType: UnitType | null | undefined): boolean {
-  return (
-    unitType === UnitType.AtomBomb ||
-    unitType === UnitType.HydrogenBomb ||
-    unitType === UnitType.MIRV
-  );
+/** Boulders need a Trebuchet (missile silo); Plague (MIRV) is sent from the capital. */
+export function requiresMissileSilo(
+  unitType: UnitType | null | undefined,
+): boolean {
+  return unitType === UnitType.AtomBomb || unitType === UnitType.HydrogenBomb;
 }
 
 // tSamIntercept value used to flag an untargetable (impassable) destination:
