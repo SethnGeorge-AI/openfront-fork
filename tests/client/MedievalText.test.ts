@@ -15,7 +15,7 @@ const ALLOWED = [
 ];
 
 const MODERN =
-  /\b(nukes?|nuked|nuking|nuclear|atom bombs?|hydrogen|MIRVs?|missiles?|SAMs?|silos?|factor(y|ies)|trains?|railroads?|warheads?)\b/i;
+  /\b(nukes?|nuked|nuking|nuclear|atom bombs?|hydrogen|MIRVs?|missiles?|SAMs?|silos?|factor(y|ies)|trains?|wagons?|railroads?|warheads?)\b/i;
 
 test("player-facing English text is medieval", () => {
   const en = JSON.parse(
