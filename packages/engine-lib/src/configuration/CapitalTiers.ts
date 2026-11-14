@@ -11,6 +11,12 @@ export const CAPITAL_UPGRADE_TICKS = 300;
 /** Defense Post's 30-tile defense radius, 15% bigger. */
 export const CAPITAL_DEFENSE_RANGE = 35;
 export const CAPITAL_SAM_COOLDOWN = 1;
+/** Stone Walls defend tiles within this many tiles (medieval theme). */
+export const WALLS_RANGE = 15;
+/** Walls multiply a Defense Post's defense and speed bonuses by this. */
+export const WALLS_BONUS_FACTOR = 1.5;
+/** A Boulder can only target tiles within this manhattan distance of a ready Trebuchet. */
+export const BOULDER_RANGE = 60;
 
 const TIER_COSTS: readonly Gold[] = [
   0n,

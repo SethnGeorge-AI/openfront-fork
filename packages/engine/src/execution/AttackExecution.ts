@@ -9,7 +9,10 @@ import {
   TerraNullius,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
-import { CAPITAL_DEFENSE_RANGE } from "@openfront/engine-lib/configuration/CapitalTiers";
+import {
+  CAPITAL_DEFENSE_RANGE,
+  WALLS_RANGE,
+} from "@openfront/engine-lib/configuration/CapitalTiers";
 import { renderTroops } from "@openfront/engine-lib/Format";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
 import {
@@ -32,6 +35,15 @@ import type {
   SnapshotWriter,
 } from "../snapshot/SnapshotContext";
 import { FlatBinaryHeap } from "./utils/FlatBinaryHeap"; // adjust path if needed
+
+/** Stone Walls owned by the defender cover `tile`. */
+export function defenderHasWallsNearby(
+  mg: Game,
+  tile: TileRef,
+  defender: Player,
+): boolean {
+  return mg.hasUnitNearby(tile, WALLS_RANGE, UnitType.Walls, defender.id());
+}
 
 /** A defender's Defense Post, or capital (35-tile radius), covers `tile`. */
 export function defenderHasDefenseNearby(
@@ -395,6 +407,8 @@ export class AttackExecution implements Execution {
     // attack on the map.
     const defenderHasDefensePost =
       defender !== null && defenderHasDefenseNearby(this.mg, tile, defender);
+    const defenderHasWalls =
+      defender !== null && defenderHasWallsNearby(this.mg, tile, defender);
     return {
       terrain: this.map.terrainType(tile),
       attackTroops,
@@ -414,6 +428,7 @@ export class AttackExecution implements Execution {
                 defender.isDisconnected() && this._owner.isOnSameTeam(defender),
             },
       defenderHasDefensePost,
+      defenderHasWalls,
       falloutRatio: this.mg.hasFallout(tile)
         ? this.mg.numTilesWithFallout() / this.mg.numLandTiles()
         : null,

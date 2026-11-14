@@ -25,6 +25,15 @@ export class TestConfig extends EngineConfig {
     this._proximityBonusPortsNb = nb;
   }
 
+  // Legacy nuke-mechanics tests fire across whole maps; Boulder tests set 60.
+  private _boulderRange = 1_000_000;
+  boulderRange(): number {
+    return this._boulderRange;
+  }
+  setBoulderRange(range: number): void {
+    this._boulderRange = range;
+  }
+
   nukeMagnitudes(_: UnitType): NukeMagnitude {
     return { inner: 1, outer: 1 };
   }

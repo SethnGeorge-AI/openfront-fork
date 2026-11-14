@@ -121,8 +121,8 @@ function expectOnTrack(runner: GameRunner, ref: Reference): void {
 
 const VARIANTS: [string, Partial<GameConfig>][] = [
   ["free for all", {}],
-  // Water nukes rewrite terrain and the water graph mid-game.
-  ["water nukes", { waterNukes: true }],
+  // No "water nukes" variant: in the medieval theme nothing turns land to
+  // water any more (Boulders take no land, Plague has no warheads).
   ["teams", { gameMode: GameMode.Team, playerTeams: 2 }],
 ];
 

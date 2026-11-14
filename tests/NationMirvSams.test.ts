@@ -89,7 +89,7 @@ describe("Nations and MIRVs against SAM-covered leaders", () => {
 
   it.each([
     [Difficulty.Hard, false, 30_000_000n], // a MIRV and a hydrogen bomb
-    [Difficulty.Hard, true, 15_000_000n], // no hydrogen bombs (medieval): Boulders only
+    [Difficulty.Hard, true, 3_000_000n], // no hydrogen bombs: twenty 150k Boulders
     [Difficulty.Easy, true, 30_000_000n],
   ])(
     "%s, leader under SAMs: %s, saves up %i",

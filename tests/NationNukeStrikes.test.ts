@@ -399,12 +399,12 @@ describe("Nation strike nukes", () => {
 });
 
 describe("Nation nuke saving", () => {
-  // Easy & Medium, and team games, never forget; Hard & Impossible take 3000 ticks to get back to the real 750k
+  // Easy & Medium, and team games, never forget; Hard & Impossible take 3000 ticks to get back to the real 150k (a Boulder)
   it.each([
     [Difficulty.Medium, false, 3000, 10_000_000n],
     [Difficulty.Hard, false, 0, 10_000_000n],
-    [Difficulty.Hard, false, 1500, 5_375_000n],
-    [Difficulty.Impossible, false, 3000, 750_000n],
+    [Difficulty.Hard, false, 1500, 5_075_000n],
+    [Difficulty.Impossible, false, 3000, 150_000n],
     [Difficulty.Hard, true, 3000, 10_000_000n],
   ])(
     "%s, teams: %s, %i ticks after a launch, an atom bomb that felt like 10M feels like %i",
@@ -432,7 +432,7 @@ describe("Nation nuke saving", () => {
     nukeBehavior["sendNuke"](game.ref(150, 100), UnitType.AtomBomb, human);
 
     expect(nukeBehavior["getPerceivedNukeCost"](UnitType.AtomBomb)).toBe(
-      1_125_000n,
+      225_000n, // 1.5x the Boulder's 150k
     );
   });
 

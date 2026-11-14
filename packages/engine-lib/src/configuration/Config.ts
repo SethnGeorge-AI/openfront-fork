@@ -13,6 +13,7 @@ import { pow } from "../DetMath";
 import { DoomsdayClockSpeed } from "../game/DoomsdayClock";
 import { assertNever } from "../Util";
 import {
+  BOULDER_RANGE,
   CAPITAL_SAM_COOLDOWN,
   capitalTier,
   capitalTroopMultiplier,
@@ -459,15 +460,20 @@ export class Config {
     return Math.min(player.troops() + toAdd, max) - player.troops();
   }
 
+  /** Max manhattan distance from a ready Trebuchet to a Boulder's target. */
+  boulderRange(): number {
+    // The tutorial map is laid out for map-wide shots.
+    if (this._gameConfig.tutorial) return Number.MAX_SAFE_INTEGER;
+    return BOULDER_RANGE;
+  }
+
   nukeMagnitudes(unitType: UnitType): NukeMagnitude {
     switch (unitType) {
       case UnitType.MIRVWarhead:
         return { inner: 12, outer: 18 };
       case UnitType.AtomBomb:
-        // The onboarding tutorial's nukes hurt without wiping out a new
-        // player's small territory.
-        if (this._gameConfig.tutorial) return { inner: 8, outer: 16 };
-        return { inner: 12, outer: 30 };
+        // Boulder (medieval theme): a small impact, also in the tutorial.
+        return { inner: 3, outer: 6 };
       case UnitType.HydrogenBomb:
         return { inner: 80, outer: 100 };
     }

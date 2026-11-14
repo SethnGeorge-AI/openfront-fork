@@ -3,6 +3,10 @@ import {
   PlayerType,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
+import { TerrainType } from "@openfront/engine-api/game/GameTypes";
+import { GameConfig } from "@openfront/engine-api/Schemas";
+import { EngineConfig } from "@openfront/engine/configuration/EngineConfig";
+import { defenderHasWallsNearby } from "@openfront/engine/execution/AttackExecution";
 import { SpawnExecution } from "@openfront/engine/execution/SpawnExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
 import { setup } from "./util/Setup";
@@ -61,5 +65,45 @@ describe("Stone Walls", () => {
     executeTicks(game, 2);
     expect(walls.isActive()).toBe(false);
     expect(enemy.units(UnitType.Walls)).toHaveLength(0);
+  });
+
+  test("walls defend tiles within 15 tiles", async () => {
+    const { game, player } = await spawned();
+    const t = farPatch(game, player);
+    player.buildUnit(UnitType.Walls, t, {});
+    expect(defenderHasWallsNearby(game, game.ref(45 + 10, 20), player)).toBe(
+      true,
+    );
+    expect(defenderHasWallsNearby(game, game.ref(45 + 20, 20), player)).toBe(
+      false,
+    );
+  });
+
+  test("walls defend 1.5x harder than a defense post", () => {
+    const config = new EngineConfig({} as GameConfig, false);
+    const run = (post: boolean, walls: boolean) =>
+      config.attackLogic({
+        terrain: TerrainType.Plains,
+        attackTroops: 10_000,
+        attacker: { type: PlayerType.Human, numTiles: 20_000 },
+        defender: {
+          type: PlayerType.Human,
+          numTiles: 20_000,
+          troops: 10_000,
+          isTraitor: false,
+          isDisconnectedTeammate: false,
+        },
+        defenderHasDefensePost: post,
+        defenderHasWalls: walls,
+        falloutRatio: null,
+        borderSize: 100,
+      });
+    const post = run(true, false);
+    const walls = run(false, true);
+    expect(walls.attackerTroopLoss).toBeCloseTo(
+      post.attackerTroopLoss * 1.5,
+      5,
+    );
+    expect(walls.tickFraction).toBeGreaterThan(post.tickFraction);
   });
 });

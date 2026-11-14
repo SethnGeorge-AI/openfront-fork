@@ -98,11 +98,8 @@ describe("Capital defenses", () => {
     const siloTile = game.ref(game.x(cap.tile()) + 4, game.y(cap.tile()));
     player.conquer(siloTile);
     player.buildUnit(UnitType.MissileSilo, siloTile, {});
-    const city = player.buildUnit(
-      UnitType.City,
-      game.ref(game.x(cap.tile()) - 1, game.y(cap.tile())),
-      {},
-    );
+    // Boulders take no land, so put the city on the target tile itself.
+    const city = player.buildUnit(UnitType.City, cap.tile(), {});
     game.addExecution(
       new NukeExecution(UnitType.AtomBomb, player, cap.tile(), siloTile),
     );

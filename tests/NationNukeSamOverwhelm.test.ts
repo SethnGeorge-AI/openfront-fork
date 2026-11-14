@@ -27,6 +27,9 @@ import { executeTicks } from "./util/utils";
 
 class RealNukeRadiusConfig extends TestConfig {
   nukeMagnitudes(unitType: UnitType): NukeMagnitude {
+    // The pre-medieval atom bomb radius: these layouts are drawn for it, and
+    // the targeting logic scales with whatever radius the config reports.
+    if (unitType === UnitType.AtomBomb) return { inner: 12, outer: 30 };
     return Config.prototype.nukeMagnitudes.call(this, unitType);
   }
 }

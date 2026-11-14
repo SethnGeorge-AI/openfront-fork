@@ -377,12 +377,16 @@ export class NukeExecution implements Execution {
 
     // Retrieve all impacted players and the number of tiles
     const tilesPerPlayers = new Map<Player, number>();
+    // A Boulder (atom bomb) smashes what it hits but takes no land: no
+    // relinquish, no water, no impact layer.
+    const takesLand = this.nukeType !== UnitType.AtomBomb;
     for (const tile of toDestroy) {
       const owner = mg.owner(tile);
       if (owner.isPlayer()) {
-        owner.relinquish(tile);
+        if (takesLand) owner.relinquish(tile);
         tilesPerPlayers.set(owner, (tilesPerPlayers.get(owner) ?? 0) + 1);
       }
+      if (!takesLand) continue;
 
       // Queue land tiles for batched water conversion
       if (mg.isLand(tile)) {
@@ -395,7 +399,8 @@ export class NukeExecution implements Execution {
 
     // Then compute the explosion effect on each player
     for (const [player, numImpactedTiles] of tilesPerPlayers) {
-      const tilesBeforeNuke = player.numTilesOwned() + numImpactedTiles;
+      const tilesBeforeNuke =
+        player.numTilesOwned() + (takesLand ? numImpactedTiles : 0);
       const transportShips = player.units(UnitType.TransportShip);
       const transportShipTroops = new Map<Unit, number>();
       for (const unit of transportShips) {

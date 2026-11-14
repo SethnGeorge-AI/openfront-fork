@@ -1704,11 +1704,23 @@ export class PlayerImpl implements Player {
       (silo) =>
         silo.isActive() && !silo.isInCooldown() && !silo.isUnderConstruction(),
     );
+    // Ties go to the lower unit id: unit-list order can differ after a
+    // snapshot restore, and the launch site must not.
     readySilos.sort(
       (a, b) =>
-        mg.manhattanDist(a.tile(), tile) - mg.manhattanDist(b.tile(), tile),
+        mg.manhattanDist(a.tile(), tile) - mg.manhattanDist(b.tile(), tile) ||
+        a.id() - b.id(),
     );
-    return readySilos[0]?.tile() ?? false;
+    const silo = readySilos[0];
+    if (silo === undefined) return false;
+    // A Boulder only flies so far from its Trebuchet.
+    if (
+      nukeType === UnitType.AtomBomb &&
+      mg.manhattanDist(silo.tile(), tile) > mg.config().boulderRange()
+    ) {
+      return false;
+    }
+    return silo.tile();
   }
 
   portSpawn(tile: TileRef, validTiles: TileRef[] | null): TileRef | false {

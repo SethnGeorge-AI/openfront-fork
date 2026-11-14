@@ -77,11 +77,8 @@ describe("Offline structures", () => {
     const tile = farPatch(game, player);
     const sam = player.buildUnit(UnitType.SAMLauncher, tile, {});
     game.addExecution(new SAMLauncherExecution(player, null, sam));
-    const city = player.buildUnit(
-      UnitType.City,
-      game.ref(game.x(tile) + 1, game.y(tile)),
-      {},
-    );
+    // Boulders take no land, so put the city on the target tile itself.
+    const city = player.buildUnit(UnitType.City, tile, {});
     game.addExecution(new NukeExecution(UnitType.AtomBomb, enemy, tile, null));
     executeTicks(game, 200);
     expect(game.config().isStructureOffline(sam)).toBe(true);

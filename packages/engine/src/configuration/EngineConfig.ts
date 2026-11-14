@@ -13,6 +13,7 @@ import { PlayerLike } from "@openfront/engine-api/game/ReadViews";
 import { TeamCountConfig } from "@openfront/engine-api/Schemas";
 import { NukeType } from "@openfront/engine-api/StatsSchemas";
 import {
+  WALLS_BONUS_FACTOR,
   capitalGoldMultiplierPct,
   capitalTier,
   capitalTierCost,
@@ -42,6 +43,8 @@ export interface AttackLogicInput {
   } | null;
   /** A defense post owned by the defender is in range of the tile. */
   defenderHasDefensePost: boolean;
+  /** Stone Walls owned by the defender cover the tile (stronger than a post). */
+  defenderHasWalls?: boolean;
   /** Fraction of land tiles with fallout, or null if the tile has no fallout. */
   falloutRatio: number | null;
   /** Tiles on the attack front this tick (plus jitter); fixed for the tick. */
@@ -362,8 +365,8 @@ export class EngineConfig extends Config {
           UnitType.Port,
           UnitType.Factory,
         );
-      case UnitType.AtomBomb:
-        return this.costWrapper(() => 750_000, UnitType.AtomBomb);
+      case UnitType.AtomBomb: // Boulder (medieval theme)
+        return this.costWrapper(() => 150_000, UnitType.AtomBomb);
       case UnitType.HydrogenBomb:
         return this.costWrapper(() => 5_000_000, UnitType.HydrogenBomb);
       case UnitType.MIRV:
@@ -553,7 +556,10 @@ export class EngineConfig extends Config {
     const { attackTroops, attacker, defender } = input;
     let { mag, tileCost } = terrainAttackBase(input.terrain);
 
-    if (defender !== null && input.defenderHasDefensePost) {
+    if (defender !== null && input.defenderHasWalls) {
+      mag *= this.defensePostDefenseBonus() * WALLS_BONUS_FACTOR;
+      tileCost *= this.defensePostSpeedBonus() * WALLS_BONUS_FACTOR;
+    } else if (defender !== null && input.defenderHasDefensePost) {
       mag *= this.defensePostDefenseBonus();
       tileCost *= this.defensePostSpeedBonus();
     }
