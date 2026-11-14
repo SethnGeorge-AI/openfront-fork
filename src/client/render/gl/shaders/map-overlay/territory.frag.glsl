@@ -127,6 +127,13 @@ void main() {
     color.rgb = mix(color.rgb, vec3(0.45, 0.68, 0.16), 0.55);
   }
 
+  // Supply cut-off: diagonal hatch in world-tile space (after the plague tint,
+  // so both show). Owned tiles only; border pixels are overdrawn by BorderStampPass.
+  if (owner != 0u && (raw & (1u << CUT_OFF_BIT)) != 0u &&
+      mod(floor(vWorldPos.x + vWorldPos.y), 4.0) < 1.0) {
+    color.rgb *= 0.65;
+  }
+
   // Defense bonus: darken the fill on interior tiles defended by a same-owner
   // post. Border tiles are skipped — they get the checkerboard overlay from
   // BorderStampPass instead. Coverage is tested first so the (rarer) defended
