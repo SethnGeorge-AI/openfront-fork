@@ -140,8 +140,9 @@ describe("mobile UnitDisplay layout", () => {
 
       const grid = display.querySelector<HTMLElement>(".unit-display-grid");
       // City is disabled; the Capital has no hotbar button (it's upgraded in
-      // place) and neither does the hydrogen bomb (Stone Walls took its slot).
-      expect(grid?.children).toHaveLength(BuildMenus.types.length - 3);
+      // place), nor the hydrogen bomb (Stone Walls took its slot), nor the
+      // Hospital (no free number key; it's in the build menu).
+      expect(grid?.children).toHaveLength(BuildMenus.types.length - 4);
     } finally {
       display.remove();
     }
