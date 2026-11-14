@@ -8,6 +8,7 @@ import {
   Structures,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
+import { SUPPLY_TYPES } from "@openfront/engine-lib/configuration/Supply";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
 import {
   readVersioned,
@@ -26,7 +27,11 @@ import { ConstructionExecution } from "../ConstructionExecution";
 import { UpgradeStructureExecution } from "../UpgradeStructureExecution";
 import { isMirvWorthSavingFor } from "./NationMIRVBehavior";
 import { NationStructurePlacement } from "./NationStructurePlacement";
-import { hasHighStartingGold, isSaveUpWithinReach } from "./NationUtils";
+import {
+  hasHighStartingGold,
+  isSaveUpWithinReach,
+  randTerritoryTileArray,
+} from "./NationUtils";
 
 /**
  * Configuration for how many structures of each type a nation should build
@@ -210,6 +215,10 @@ const PROACTIVE_DEFENSE_POST_HOSTILE_TROOP_RATIO: Partial<
 
 /** Random tiles tried when looking for a defense post spot */
 const DEFENSE_POST_SAMPLE_ATTEMPTS = 150;
+
+// A Fort for land with no supply source this close; at most one per this many tiles.
+const FORT_FAR_RANGE = 40;
+const FORT_TILES_PER_FORT = 150;
 
 // Reusable neighbor buffer for hot loops; the simulation is single-threaded.
 const NEIGHBOR_SCRATCH: TileRef[] = [0, 0, 0, 0];
@@ -399,6 +408,57 @@ export class NationStructureBehavior {
       range * PROACTIVE_DEFENSE_POST_MIN_DIST,
       range * PROACTIVE_DEFENSE_POST_MAX_DIST,
     );
+  }
+
+  /**
+   * Builds a Fort when land is cut off from supply, or a sampled tile has no
+   * supply source within FORT_FAR_RANGE. Capped at one per FORT_TILES_PER_FORT
+   * tiles (at least one), and only one under construction at a time, since
+   * cut-off land stays cut off until the Fort stands.
+   */
+  private maybeBuildFort(cutOffOnly: boolean): boolean {
+    const game = this.game;
+    const player = this.player;
+    if (game.config().isUnitDisabled(UnitType.Fort)) return false;
+    const forts = player.units(UnitType.Fort);
+    if (
+      forts.length >= Math.max(1, player.numTilesOwned() / FORT_TILES_PER_FORT)
+    )
+      return false;
+    if (forts.some((f) => f.isUnderConstruction())) return false;
+
+    let tiles: TileRef[];
+    if (player.cutOffTiles() > 0) {
+      tiles = [];
+      for (const t of player.tiles()) {
+        if (!game.isCutOff(t)) continue;
+        tiles.push(t);
+        if (tiles.length >= 25) break;
+      }
+    } else if (
+      cutOffOnly ||
+      game.config().gameConfig().difficulty === Difficulty.Easy
+    ) {
+      return false;
+    } else {
+      // Without any source the nation needs a City, not a Fort.
+      if (!SUPPLY_TYPES.some((type) => player.unitsOwned(type) > 0))
+        return false;
+      tiles = randTerritoryTileArray(this.random, game, player, 25).filter(
+        (t) =>
+          !SUPPLY_TYPES.some((type) =>
+            game.hasUnitNearby(t, FORT_FAR_RANGE, type, player.id()),
+          ),
+      );
+    }
+    if (tiles.length === 0 || player.gold() < this.cost(UnitType.Fort))
+      return false;
+    for (const t of tiles) {
+      if (!player.canBuild(UnitType.Fort, t)) continue;
+      game.addExecution(new ConstructionExecution(player, UnitType.Fort, t));
+      return true;
+    }
+    return false;
   }
 
   private buildDefensePostBehind(
@@ -656,6 +716,10 @@ export class NationStructureBehavior {
       return true;
     }
 
+    if (this.maybeBuildFort(true)) {
+      return true;
+    }
+
     // Build order for non-city structures (priority order)
     const buildOrder: UnitType[] = [
       UnitType.Port,
@@ -707,7 +771,8 @@ export class NationStructureBehavior {
       return true;
     }
 
-    return false;
+    // Lowest priority: economy first, then forts for far-flung land.
+    return this.maybeBuildFort(false);
   }
 
   /** Climb a capital tier when affordable, keeping at least one city per tier. */

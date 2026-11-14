@@ -987,6 +987,8 @@ describe("NationStructureBehavior.doHandleStructures — crowded-map exception",
 
   function makeCrowdedPlayer(): any {
     return {
+      units: () => [],
+      cutOffTiles: () => 0,
       unitsOwned: () => 0, // never owns a city
       numTilesOwned: () => 100_000,
       info: () => ({}),

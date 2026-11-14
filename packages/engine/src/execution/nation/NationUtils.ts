@@ -116,6 +116,9 @@ export function findJuiciestTarget(
       structureCount,
       troopGapRatio,
       tiles: p.numTilesOwned(),
+      // Land cut off from supply is easy to take: a modest 0..1 bonus.
+      cutOffRatio:
+        p.numTilesOwned() > 0 ? p.cutOffTiles() / p.numTilesOwned() : 0,
     };
   });
 
@@ -134,7 +137,8 @@ export function findJuiciestTarget(
     const juiciness =
       normalize(s.structureCount, structureCounts) +
       normalize(s.troopGapRatio, troopGapRatios) +
-      normalize(s.tiles, tileCounts);
+      normalize(s.tiles, tileCounts) +
+      s.cutOffRatio;
     if (juiciness > bestScore) {
       bestScore = juiciness;
       best = s.player;
