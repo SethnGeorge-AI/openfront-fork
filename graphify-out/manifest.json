@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "packages/engine-api/src/game/GameTypes.ts": {
-    "mtime": 1794622099.078306,
-    "seen": 1794622155.5903919,
-    "ast_hash": "4bb8b398d2a8569199d6c1ac203b3d20",
+    "mtime": 1794684901.5641103,
+    "seen": 1794684968.294874,
+    "ast_hash": "d9803bc78411867a4ccfb10841ed3010",
     "semantic_hash": ""
   },
   "packages/engine-api/src/game/GameUpdates.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2683697,
-    "ast_hash": "557700aad044ce86909ab8d7d72fcaf6",
+    "mtime": 1794678176.987312,
+    "seen": 1794684333.84097,
+    "ast_hash": "3ee22a602e750c0fdd7d7d8cac72f71d",
     "semantic_hash": ""
   },
   "packages/engine-api/src/game/MapFiles.ts": {
@@ -1272,9 +1272,9 @@
     "semantic_hash": ""
   },
   "packages/engine-lib/src/configuration/Config.ts": {
-    "mtime": 1794622099.0784643,
-    "seen": 1794622155.590409,
-    "ast_hash": "c360eac3cac7c148b0222dbe71e745a1",
+    "mtime": 1794684901.564421,
+    "seen": 1794684968.2948935,
+    "ast_hash": "bedfb7f2f55c7edfacfea844276c1066",
     "semantic_hash": ""
   },
   "packages/engine-lib/src/execution/NukeAlliance.ts": {
@@ -1314,9 +1314,9 @@
     "semantic_hash": ""
   },
   "packages/engine-lib/src/game/PackedUnitUpdates.ts": {
-    "mtime": 1794622099.0785503,
-    "seen": 1794622155.5904162,
-    "ast_hash": "76904942231d75ab74833a734870dbfe",
+    "mtime": 1794684901.5642052,
+    "seen": 1794684968.2949026,
+    "ast_hash": "550e7a1c2f43c05c1a6321981f7e744d",
     "semantic_hash": ""
   },
   "packages/engine-lib/src/game/TeamAssignment.ts": {
@@ -1386,9 +1386,9 @@
     "semantic_hash": ""
   },
   "packages/engine/src/configuration/EngineConfig.ts": {
-    "mtime": 1794622099.0785503,
-    "seen": 1794622155.5904284,
-    "ast_hash": "d9ed0ef91395191834afe2aa8391528d",
+    "mtime": 1794684901.5646408,
+    "seen": 1794684968.2949164,
+    "ast_hash": "796284f9334572d31aaa1d0f5a556d7e",
     "semantic_hash": ""
   },
   "packages/engine/src/execution/AttackExecution.ts": {
@@ -1410,9 +1410,9 @@
     "semantic_hash": ""
   },
   "packages/engine/src/execution/ConstructionExecution.ts": {
-    "mtime": 1794622099.0788713,
-    "seen": 1794622155.5904372,
-    "ast_hash": "ceaf04be1f8bc78d56005e31568182f3",
+    "mtime": 1794684901.5648816,
+    "seen": 1794684968.2949274,
+    "ast_hash": "80df3d48da084e44be149cdb3c00409c",
     "semantic_hash": ""
   },
   "packages/engine/src/execution/DefensePostExecution.ts": {
@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "packages/engine/src/game/Game.ts": {
-    "mtime": 1794622099.079846,
-    "seen": 1794622155.590503,
-    "ast_hash": "3fe6d1d2f19472c6789baaa6fcc636b7",
+    "mtime": 1794684901.5654464,
+    "seen": 1794684968.2950037,
+    "ast_hash": "f9dccde04ee076e1f75a933c6d018598",
     "semantic_hash": ""
   },
   "packages/engine/src/game/GameImpl.ts": {
@@ -1812,9 +1812,9 @@
     "semantic_hash": ""
   },
   "packages/engine/src/game/GameUpdateUtils.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2684662,
-    "ast_hash": "6dbdcc754cdcab0db97d981ed034e4bc",
+    "mtime": 1794678176.9880347,
+    "seen": 1794684333.8411033,
+    "ast_hash": "8a1cb7a5905144744afec7a8de0f9928",
     "semantic_hash": ""
   },
   "packages/engine/src/game/HumanStats.ts": {
@@ -1836,9 +1836,9 @@
     "semantic_hash": ""
   },
   "packages/engine/src/game/PlayerImpl.ts": {
-    "mtime": 1794622099.07997,
-    "seen": 1794622155.590509,
-    "ast_hash": "a3f56a30094bea43216afbcc14bf24c7",
+    "mtime": 1794684901.5652301,
+    "seen": 1794684968.2950196,
+    "ast_hash": "997e315f179d603c4e5a888a5b4eb0d1",
     "semantic_hash": ""
   },
   "packages/engine/src/game/RailNetwork.ts": {
@@ -2400,9 +2400,9 @@
     "semantic_hash": ""
   },
   "resources/lang/en.json": {
-    "mtime": 1794622099.0803154,
-    "seen": 1794622155.590604,
-    "ast_hash": "35d6e6b566c51904b920e74e86bf3244",
+    "mtime": 1794678176.988799,
+    "seen": 1794684333.841209,
+    "ast_hash": "aad5f7693d5edd5ce25a9ee5f31274e8",
     "semantic_hash": ""
   },
   "resources/lang/eo.json": {
@@ -5544,9 +5544,9 @@
     "semantic_hash": ""
   },
   "src/client/controllers/BuildPreviewController.ts": {
-    "mtime": 1794622477.3699603,
-    "seen": 1794622608.8270085,
-    "ast_hash": "5080ea855bceb2b4a39cf739ab8d5304",
+    "mtime": 1794676316.6645691,
+    "seen": 1794676381.7737124,
+    "ast_hash": "f63eeb9ba329c4da993a69991fdb72c1",
     "semantic_hash": ""
   },
   "src/client/controllers/HoverHighlightController.ts": {
@@ -5604,9 +5604,9 @@
     "semantic_hash": ""
   },
   "src/client/hud/HotbarIcons.ts": {
-    "mtime": 1794622099.0803154,
-    "seen": 1794622155.5911467,
-    "ast_hash": "7489bb84e055c8b5de2b735428beba09",
+    "mtime": 1794678176.9892204,
+    "seen": 1794684333.8417325,
+    "ast_hash": "5d31a567dd43ab23620c36ece512c864",
     "semantic_hash": ""
   },
   "src/client/hud/Onboarding.ts": {
@@ -5652,9 +5652,9 @@
     "semantic_hash": ""
   },
   "src/client/hud/layers/BuildMenu.ts": {
-    "mtime": 1794622099.0816479,
-    "seen": 1794622155.591156,
-    "ast_hash": "665313f855493bba5916a7f8c4e943dd",
+    "mtime": 1794678176.9893034,
+    "seen": 1794684333.8417444,
+    "ast_hash": "3a1097ffdabccb1728386f6309c065f2",
     "semantic_hash": ""
   },
   "src/client/hud/layers/ChatDisplay.ts": {
@@ -5814,9 +5814,9 @@
     "semantic_hash": ""
   },
   "src/client/hud/layers/RadialMenuElements.ts": {
-    "mtime": 1794606580.6402025,
-    "seen": 1794606647.1155465,
-    "ast_hash": "0b418adbfd486a0db5dc21fe24838ddd",
+    "mtime": 1794676316.6647792,
+    "seen": 1794676381.7737603,
+    "ast_hash": "10372f3d536ee44ed8db54d6920d0d5a",
     "semantic_hash": ""
   },
   "src/client/hud/layers/RelationSmiley.ts": {
@@ -5862,9 +5862,9 @@
     "semantic_hash": ""
   },
   "src/client/hud/layers/UnitDisplay.ts": {
-    "mtime": 1794622099.0816479,
-    "seen": 1794622155.5911925,
-    "ast_hash": "7766a8e796ca8411665fbcce10638be0",
+    "mtime": 1794676316.6649864,
+    "seen": 1794676381.7737675,
+    "ast_hash": "9a50d7f9ad3b6b7d9a3fa672bb87f1ed",
     "semantic_hash": ""
   },
   "src/client/hud/layers/WinModal.ts": {
@@ -5994,9 +5994,9 @@
     "semantic_hash": ""
   },
   "src/client/render/gl/Renderer.ts": {
-    "mtime": 1794622099.0819304,
-    "seen": 1794622155.591219,
-    "ast_hash": "e946067b9388b800ad3524a5eaae765e",
+    "mtime": 1794678176.989374,
+    "seen": 1794684333.8418052,
+    "ast_hash": "12108f3d02c3b90d09d2f16a00fd3b7b",
     "semantic_hash": ""
   },
   "src/client/render/gl/SettingsUtils.ts": {
@@ -6246,15 +6246,15 @@
     "semantic_hash": ""
   },
   "src/client/render/gl/passes/StructureLevelPass.ts": {
-    "mtime": 1794622099.0819304,
-    "seen": 1794622155.5912602,
-    "ast_hash": "bc6b8ac2ddcc8486dbe718a2eea55c2f",
+    "mtime": 1794678176.989374,
+    "seen": 1794684333.841846,
+    "ast_hash": "92799dda3b4cf42397ca59aaa45d1b28",
     "semantic_hash": ""
   },
   "src/client/render/gl/passes/StructurePass.ts": {
-    "mtime": 1794622099.0823424,
-    "seen": 1794622155.5912611,
-    "ast_hash": "50eb75bb01b825af7517232bf3497fda",
+    "mtime": 1794678176.9897768,
+    "seen": 1794684333.841847,
+    "ast_hash": "8a8e44278e752d2e23fe288e2ba57e83",
     "semantic_hash": ""
   },
   "src/client/render/gl/passes/TerrainPass.ts": {
@@ -6264,9 +6264,9 @@
     "semantic_hash": ""
   },
   "src/client/render/gl/passes/TerritoryPass.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2691872,
-    "ast_hash": "d8ef397f57b445591f5ddc1e443f8e55",
+    "mtime": 1794678176.9897768,
+    "seen": 1794684333.8418489,
+    "ast_hash": "626a2a65f3702b7de7904af8ecb7f9ce",
     "semantic_hash": ""
   },
   "src/client/render/gl/passes/TileScatterPass.ts": {
@@ -6384,9 +6384,9 @@
     "semantic_hash": ""
   },
   "src/client/render/gl/render-settings.json": {
-    "mtime": 1794622099.0824203,
-    "seen": 1794622155.5912826,
-    "ast_hash": "8b16b0cb0ec8939b4110e91ce7413e92",
+    "mtime": 1794678176.9899585,
+    "seen": 1794684333.841868,
+    "ast_hash": "6693304e7f16c1b5bc2a83ab39502d71",
     "semantic_hash": ""
   },
   "src/client/render/gl/shaders/glsl.d.ts": {
@@ -6504,21 +6504,21 @@
     "semantic_hash": ""
   },
   "src/client/render/types/Renderer.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2692242,
-    "ast_hash": "91ab01734ef8aa04603040f6075aa390",
+    "mtime": 1794678176.990237,
+    "seen": 1794684333.8418868,
+    "ast_hash": "b5832e94959db5ebcea7346559d41d4f",
     "semantic_hash": ""
   },
   "src/client/render/types/UnitType.ts": {
-    "mtime": 1794622099.0826483,
-    "seen": 1794622155.5913026,
-    "ast_hash": "c24f61c2c6676fdcb5a8c5c1e611774e",
+    "mtime": 1794678176.9902835,
+    "seen": 1794684333.8418877,
+    "ast_hash": "a61f37c0af44131bb6ebec3b7d6bc5d3",
     "semantic_hash": ""
   },
   "src/client/render/types/index.ts": {
-    "mtime": 1794622099.0826836,
-    "seen": 1794622155.5913036,
-    "ast_hash": "2f470988e6dc36b8c538a2245c8da1fc",
+    "mtime": 1794678176.9903195,
+    "seen": 1794684333.8418884,
+    "ast_hash": "832e3522dc2925e52cf877bf8f6d4fd7",
     "semantic_hash": ""
   },
   "src/client/replay/BrowserGzip.ts": {
@@ -6828,9 +6828,9 @@
     "semantic_hash": ""
   },
   "src/client/view/EntityState.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2692711,
-    "ast_hash": "de9d1485eb9c763600993009a90b9d95",
+    "mtime": 1794678176.99039,
+    "seen": 1794684333.8419397,
+    "ast_hash": "ea7638e643b8b2f6b7d153c32b1a04bb",
     "semantic_hash": ""
   },
   "src/client/view/GameView.ts": {
@@ -6852,9 +6852,9 @@
     "semantic_hash": ""
   },
   "src/client/view/PlayerStateUpdate.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2692747,
-    "ast_hash": "c0f338137321ee9edb76fc5f8f6a7337",
+    "mtime": 1794678176.9904401,
+    "seen": 1794684333.8419435,
+    "ast_hash": "aacc3b7e7c2967539375b1aa12fe569c",
     "semantic_hash": ""
   },
   "src/client/view/PlayerView.ts": {
@@ -7824,9 +7824,9 @@
     "semantic_hash": ""
   },
   "tests/NationEarlyEconomy.test.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2694306,
-    "ast_hash": "0539062a859b8570fe375869be17e4d6",
+    "mtime": 1794622860.051678,
+    "seen": 1794622924.4543512,
+    "ast_hash": "51586224984cde7a4c8d8a461fd02af0",
     "semantic_hash": ""
   },
   "tests/NationEmojiBehavior.test.ts": {
@@ -9762,9 +9762,9 @@
     "semantic_hash": ""
   },
   "tests/client/UnitDisplay.test.ts": {
-    "mtime": 1794622099.0839117,
-    "seen": 1794622155.5918677,
-    "ast_hash": "c56b387d365376334d9be862ac64241d",
+    "mtime": 1794678176.9906235,
+    "seen": 1794684333.842449,
+    "ast_hash": "3106576a3fc29d27baa3d91831191740",
     "semantic_hash": ""
   },
   "tests/client/UpdateUsername.test.ts": {
@@ -10140,9 +10140,9 @@
     "semantic_hash": ""
   },
   "tests/client/controllers/BuildPreviewController.test.ts": {
-    "mtime": 1794622507.0229738,
-    "seen": 1794622608.8279018,
-    "ast_hash": "0153c625f3f6a6b031354c5330102727",
+    "mtime": 1794676316.665921,
+    "seen": 1794676381.7744904,
+    "ast_hash": "bf4d245171a0c086f03cff6d81b9860e",
     "semantic_hash": ""
   },
   "tests/client/controllers/HoverHighlightController.test.ts": {
@@ -10176,9 +10176,9 @@
     "semantic_hash": ""
   },
   "tests/client/graphics/RadialMenuElements.test.ts": {
-    "mtime": 1794574244.0,
-    "seen": 1794574515.2698061,
-    "ast_hash": "fff0b0a5d72a6afc5dac648d8b624738",
+    "mtime": 1794676316.6661427,
+    "seen": 1794676381.774496,
+    "ast_hash": "2df44f4154cf2368bcbdaf9792c3092b",
     "semantic_hash": ""
   },
   "tests/client/graphics/RadialMenuSpawn.test.ts": {
@@ -10206,9 +10206,9 @@
     "semantic_hash": ""
   },
   "tests/client/graphics/layers/BuildMenuCost.test.ts": {
-    "mtime": 1794602337.974389,
-    "seen": 1794603585.4245179,
-    "ast_hash": "4d7ab53b6d9f214e04cc4d03317f96d5",
+    "mtime": 1794676316.666243,
+    "seen": 1794676381.7745004,
+    "ast_hash": "8aceb846a3850ea28cc4840a35bebb34",
     "semantic_hash": ""
   },
   "tests/client/graphics/layers/ChatDisplay.test.ts": {
@@ -13320,9 +13320,9 @@
     "semantic_hash": ""
   },
   "resources/atlases/icon-atlas.png": {
-    "mtime": 1794622099.0802708,
-    "seen": 1794622155.5924797,
-    "ast_hash": "288f26917bb124bbeb1a6129c5dba13b",
+    "mtime": 1794678176.9883654,
+    "seen": 1794684333.843062,
+    "ast_hash": "08caabd19c26343a97e32ea4afb167e1",
     "semantic_hash": ""
   },
   "resources/atlases/msdf-atlas.png": {
@@ -13338,9 +13338,9 @@
     "semantic_hash": ""
   },
   "resources/atlases/unit-atlas.png": {
-    "mtime": 1794622099.0803154,
-    "seen": 1794622155.5924828,
-    "ast_hash": "6d87890edb41ede0c82b6becc25139e4",
+    "mtime": 1794677569.1803074,
+    "seen": 1794677615.3739882,
+    "ast_hash": "96e1a1cdb5ab26c223f190d014937817",
     "semantic_hash": ""
   },
   "resources/flags/1_Airgialla.svg": {
@@ -23514,15 +23514,15 @@
     "semantic_hash": ""
   },
   "tests/CapitalTiers.test.ts": {
-    "mtime": 1794622099.0828357,
-    "seen": 1794622155.591456,
-    "ast_hash": "41e1e1136b3d79d6746c804ce9af282d",
+    "mtime": 1794676316.665323,
+    "seen": 1794676381.774022,
+    "ast_hash": "344a5e5f51cc5fbf3ae44f2d5b5bc7d8",
     "semantic_hash": ""
   },
   "packages/engine-lib/src/configuration/CapitalTiers.ts": {
-    "mtime": 1794622099.0783703,
-    "seen": 1794622155.5904076,
-    "ast_hash": "e87979ecb866ceefd6c8f3acc03e6513",
+    "mtime": 1794684901.564294,
+    "seen": 1794684968.2948918,
+    "ast_hash": "ff7d7dcdf9cb6b3ccce55ce76c31360a",
     "semantic_hash": ""
   },
   "tests/CapitalPlacement.test.ts": {
@@ -23538,9 +23538,9 @@
     "semantic_hash": ""
   },
   "tests/CapitalGate.test.ts": {
-    "mtime": 1794602337.9725382,
-    "seen": 1794603585.4240384,
-    "ast_hash": "172d5c759aa8dfce9d4211f089b3c33e",
+    "mtime": 1794676316.665214,
+    "seen": 1794676381.7740183,
+    "ast_hash": "887e0ba5bc7e2cb1d7e9546ebf89efe7",
     "semantic_hash": ""
   },
   "packages/engine/src/execution/CapitalExecution.ts": {
@@ -23562,9 +23562,9 @@
     "semantic_hash": ""
   },
   "tests/CapitalOffline.test.ts": {
-    "mtime": 1794622099.082738,
-    "seen": 1794622155.5914538,
-    "ast_hash": "0ee448b952b27e2ca8735d7611359f41",
+    "mtime": 1794676316.6652787,
+    "seen": 1794676381.77402,
+    "ast_hash": "93c754f0ff415b71385b1d518ef54a2a",
     "semantic_hash": ""
   },
   "tests/NationCapital.test.ts": {
@@ -23574,15 +23574,15 @@
     "semantic_hash": ""
   },
   "tests/client/BuildMenuCapital.test.ts": {
-    "mtime": 1794602337.9732175,
-    "seen": 1794603585.4242303,
-    "ast_hash": "668c2f969cbe7bd7e29aea6c025e0b84",
+    "mtime": 1794676316.6653666,
+    "seen": 1794676381.774209,
+    "ast_hash": "7ef24e6c1181e480906f98d877642652",
     "semantic_hash": ""
   },
   "tests/client/UnitDisplayCapital.test.ts": {
-    "mtime": 1794603709.3285885,
-    "seen": 1794603767.0094678,
-    "ast_hash": "3ab915b236cbfe829b730565bf4eb0fb",
+    "mtime": 1794676316.6656673,
+    "seen": 1794676381.7744274,
+    "ast_hash": "db440d73b37128781eaf76cda040cb93",
     "semantic_hash": ""
   },
   "tests/client/RenderUnitTypes.test.ts": {
@@ -23598,15 +23598,15 @@
     "semantic_hash": ""
   },
   "src/client/hud/structureArt.ts": {
-    "mtime": 1794622099.0818694,
-    "seen": 1794622155.5911982,
-    "ast_hash": "409b9a4c03067058b66440f901a052bd",
+    "mtime": 1794678176.989374,
+    "seen": 1794684333.8417852,
+    "ast_hash": "b8286a91e787381f800447629d52e596",
     "semantic_hash": ""
   },
   "tests/client/StructureArt.test.ts": {
-    "mtime": 1794622099.0839117,
-    "seen": 1794622155.5918462,
-    "ast_hash": "7613214d666c8a6436d1eccf25ddee38",
+    "mtime": 1794678176.9906235,
+    "seen": 1794684333.8424277,
+    "ast_hash": "4708e2a1bdec95b50bacf73d99054cae",
     "semantic_hash": ""
   },
   "scripts/genArtAtlases.ts": {
@@ -23616,9 +23616,9 @@
     "semantic_hash": ""
   },
   "src/client/hud/unitArt.ts": {
-    "mtime": 1794622099.0819304,
-    "seen": 1794622155.5911994,
-    "ast_hash": "f7d75a772b9bf20148aad2fc34a05257",
+    "mtime": 1794676316.6651297,
+    "seen": 1794676381.7737741,
+    "ast_hash": "bbd279d852777f937810ff5bff3dc8f4",
     "semantic_hash": ""
   },
   "tests/client/UnitArt.test.ts": {
@@ -23664,15 +23664,15 @@
     "semantic_hash": ""
   },
   "packages/engine/src/execution/PlagueExecution.ts": {
-    "mtime": 1794622452.9398637,
-    "seen": 1794622608.8262494,
-    "ast_hash": "bd7568727140acde326134c7ccba5751",
+    "mtime": 1794678176.9878373,
+    "seen": 1794684333.8410547,
+    "ast_hash": "8e18dd88a2c473abc8c4d41a7d0ee8fd",
     "semantic_hash": ""
   },
   "tests/MedievalPlague.test.ts": {
-    "mtime": 1794622452.940071,
-    "seen": 1794622608.8274477,
-    "ast_hash": "b07a85b6ab5b11712f4ad840d35711f1",
+    "mtime": 1794678176.9905348,
+    "seen": 1794684333.8421102,
+    "ast_hash": "e8cd6d0c68ebf920a650ab5c3c33f38b",
     "semantic_hash": ""
   },
   "tests/MedievalArcherTower.test.ts": {
@@ -23694,15 +23694,69 @@
     "semantic_hash": ""
   },
   "tests/client/MedievalText.test.ts": {
-    "mtime": 1794622099.0838704,
-    "seen": 1794622155.5917585,
-    "ast_hash": "d83cfc7c0c57578faf209e3bdcabe578",
+    "mtime": 1794676316.6654117,
+    "seen": 1794676381.7743175,
+    "ast_hash": "8bf98e745f68e8d37438ecc18f491309",
     "semantic_hash": ""
   },
   "tests/client/MedievalPlagueUi.test.ts": {
     "mtime": 1794622468.220393,
     "seen": 1794622608.8277054,
     "ast_hash": "9234b7e3d0193391afc55651b7f8d2f4",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-14-market-tiers-caravans.md": {
+    "mtime": 1794676316.6635005,
+    "seen": 1794676381.7748427,
+    "ast_hash": "d5e6ad13d2952fc296b1403191406388",
+    "semantic_hash": ""
+  },
+  "src/client/hud/TierLock.ts": {
+    "mtime": 1794676316.6645691,
+    "seen": 1794676381.7737267,
+    "ast_hash": "2eaf1cd798db2f2f9efe34d4c47b12a9",
+    "semantic_hash": ""
+  },
+  "tests/client/TierLock.test.ts": {
+    "mtime": 1794676316.665444,
+    "seen": 1794676381.774408,
+    "ast_hash": "5cd73e1520619591307378c747f8663d",
+    "semantic_hash": ""
+  },
+  "tests/util/TierLockFake.ts": {
+    "mtime": 1794676316.6662924,
+    "seen": 1794676381.7748008,
+    "ast_hash": "807d03ec18c17fd758890c5ea10ad607",
+    "semantic_hash": ""
+  },
+  "tests/MedievalHospital.test.ts": {
+    "mtime": 1794678176.9904835,
+    "seen": 1794684333.842108,
+    "ast_hash": "b86ebe9dc5d5fbd6010d6ba77f0e5cbb",
+    "semantic_hash": ""
+  },
+  "tests/client/PlagueTint.test.ts": {
+    "mtime": 1794678176.990572,
+    "seen": 1794684333.8423629,
+    "ast_hash": "f44fecd4d174a8770b16ae090a9ae078",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-11-14-supply-encirclement-design.md": {
+    "mtime": 1794684313.2473817,
+    "seen": 1794684333.8428636,
+    "ast_hash": "abc19fae5a6e718fdae8dae64d11f26c",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-14-supply-encirclement.md": {
+    "mtime": 1794684522.8484416,
+    "seen": 1794684573.1018877,
+    "ast_hash": "08746cd5634b81f9e9440931aaafa23f",
+    "semantic_hash": ""
+  },
+  "tests/SupplyFort.test.ts": {
+    "mtime": 1794684902.8437142,
+    "seen": 1794684968.2962873,
+    "ast_hash": "8f991b1e94d99eb7a246d7b43dbef4a4",
     "semantic_hash": ""
   },
   "package-lock.json": {
