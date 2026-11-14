@@ -128,7 +128,7 @@ float sdStar5(vec2 p, float r, float rf) {
 }
 
 // Per-structure-type shape SDF.
-// Atlas indices: 0=City, 1=Port, 2=Factory, 3=DefensePost, 4=SAM, 5=Silo, 6=Capital, 7=Walls, 8=Hospital
+// Atlas indices: 0=City, 1=Port, 2=Factory, 3=DefensePost, 4=SAM, 5=Silo, 6=Capital, 7=Walls, 8=Hospital, 9=Fort
 float shapeSDF(vec2 p, float R) {
   if (vAtlasIdx < 0.5)
     return length(p) - R;                     // City → circle
@@ -146,7 +146,9 @@ float shapeSDF(vec2 p, float R) {
     return sdStar5(vec2(p.x, -p.y), R, 0.62); // Capital → star (y flipped: vertex up on screen)
   if (vAtlasIdx < 7.5)
     return sdPolygon(p, R, 6.0, 0.0);         // Walls → hexagon (pointy top)
-  return length(p) - R;                       // Hospital → circle
+  if (vAtlasIdx < 8.5)
+    return length(p) - R;                     // Hospital → circle
+  return sdPolygon(p, R, 6.0, 0.0);           // Fort → hexagon (placeholder)
 }
 
 // Atlas: top half is the building art, bottom half the owner-accent mask

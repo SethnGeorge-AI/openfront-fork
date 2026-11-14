@@ -18,6 +18,7 @@ import {
   UT_PORT,
   UT_SAM_LAUNCHER,
   UT_WALLS,
+  UT_FORT,
 } from "../../src/client/render/types/UnitType";
 
 describe("structure pixel art", () => {
@@ -32,6 +33,7 @@ describe("structure pixel art", () => {
       UT_CAPITAL,
       UT_WALLS,
       UT_HOSPITAL,
+      UT_FORT,
     ]);
     expect(Object.keys(STRUCTURE_ART).sort()).toEqual(
       [...STRUCTURE_ART_ORDER].sort(),

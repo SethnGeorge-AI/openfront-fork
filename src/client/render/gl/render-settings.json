@@ -163,6 +163,10 @@
       "Hospital": {
         "scale": 1,
         "iconFill": 1
+      },
+      "Fort": {
+        "scale": 1,
+        "iconFill": 1
       }
     },
     "highlightOutlineWidth": 0.04,
