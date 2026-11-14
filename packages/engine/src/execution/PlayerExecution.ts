@@ -7,6 +7,12 @@ import {
 } from "@openfront/engine-api/game/GameTypes";
 import { capitalOf } from "@openfront/engine-lib/configuration/CapitalTiers";
 import { LANDMARK_GOLD_PER_TICK } from "@openfront/engine-lib/configuration/Config";
+import {
+  isSupplySource,
+  SUPPLY_DRAIN_INTERVAL,
+  SUPPLY_DRAIN_RATE,
+  SUPPLY_TYPES,
+} from "@openfront/engine-lib/configuration/Supply";
 import { zInt, zPlayerRef } from "@openfront/engine-lib/snapshot/SnapshotType";
 import { getMode, simpleHash } from "@openfront/engine-lib/Util";
 import { z } from "zod";
@@ -143,6 +149,16 @@ export class PlayerExecution implements Execution {
       return;
     }
 
+    const cutOff = this.player.cutOffTiles();
+    if (ticks % SUPPLY_DRAIN_INTERVAL === 0 && cutOff > 0) {
+      this.player.removeTroops(
+        Math.floor(
+          (this.player.troops() * SUPPLY_DRAIN_RATE * cutOff) /
+            this.player.numTilesOwned(),
+        ),
+      );
+    }
+
     const landmarksHeld = this.mg.landmarksHeldBy(this.player);
     const troopInc = this.config.troopIncreaseRate(this.player, landmarksHeld);
     this.player.addTroops(troopInc);
@@ -174,8 +190,12 @@ export class PlayerExecution implements Execution {
       ticks - this.lastCalc > this.ticksPerClusterCalc ||
       this.player.numTilesOwned() < 100
     ) {
-      if (this.player.lastTileChange() >= this.lastCalc) {
+      if (
+        this.player.lastTileChange() >= this.lastCalc ||
+        this.player.supplyDirty
+      ) {
         this.lastCalc = ticks;
+        this.player.supplyDirty = false;
         const start = performance.now();
         this.removeClusters();
         const end = performance.now();
@@ -278,6 +298,67 @@ export class PlayerExecution implements Execution {
       areas?.territoryFallout ?? [false],
       areas?.maxTerritoryArea ?? 0,
     );
+
+    this.updateSupply(clusters, largestIndex, clusterRemoved);
+  }
+
+  /**
+   * Marks the player's land cut off when it cannot reach a supply source
+   * through its own tiles (8-way, as the clusters connect). With no source at
+   * all, the largest cluster's land counts as supplied. Clusters hold border
+   * tiles only, so each verdict is flooded into the land behind them.
+   */
+  private updateSupply(
+    clusters: readonly TileRef[][],
+    largestIndex: number,
+    clusterRemoved: Uint8Array,
+  ): void {
+    let remaining = 0;
+    for (let i = 0; i < clusters.length; i++) {
+      if (!clusterRemoved[i]) remaining++;
+    }
+    // One cluster bounds one piece of land, which holds any source: all
+    // supplied. Skips the flood in the common case.
+    if (remaining <= 1 && this.player.cutOffTiles() === 0) return;
+
+    const seeds: TileRef[] = [];
+    for (const u of this.player.units(SUPPLY_TYPES)) {
+      if (isSupplySource(u, this.config)) seeds.push(u.tile());
+    }
+    if (seeds.length === 0 && !clusterRemoved[largestIndex]) {
+      seeds.push(...clusters[largestIndex]);
+    }
+
+    const map = this.map;
+    const mySmallID = this.player.smallID();
+    const visited = this.traversalState().visited;
+    const suppliedGen = this.bumpGenerations(2);
+    const cutGen = suppliedGen + 1;
+    const supplied = this.floodFillWithGen(
+      suppliedGen,
+      visited,
+      seeds,
+      true,
+      (t) => map.ownerID(t) === mySmallID,
+    );
+    for (const t of supplied) this.mg.setCutOff(t, false);
+
+    const unsupplied = (t: TileRef) =>
+      visited[t] !== suppliedGen && map.ownerID(t) === mySmallID;
+    let cutOff = 0;
+    for (let i = 0; i < clusters.length; i++) {
+      if (clusterRemoved[i]) continue;
+      const tiles = this.floodFillWithGen(
+        cutGen,
+        visited,
+        clusters[i],
+        true,
+        unsupplied,
+      );
+      for (const t of tiles) this.mg.setCutOff(t, true);
+      cutOff += tiles.length;
+    }
+    this.player.setCutOffTiles(cutOff);
   }
 
   private executeSecondaryPass(

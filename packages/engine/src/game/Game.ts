@@ -354,6 +354,12 @@ export interface Player extends PlayerLike {
   enterDoomsdayClock(): void;
   clearDoomsdayClock(): void;
   largestClusterBoundingBox: { min: Cell; max: Cell } | null;
+  /** Set when a supply source appears, goes or flips online; the next cluster pass clears it. */
+  supplyDirty: boolean;
+  markSupplyDirty(): void;
+  /** Tiles the last supply pass left cut off from every supply source. */
+  cutOffTiles(): number;
+  setCutOffTiles(n: number): void;
   lastTileChange(): Tick;
   /** Counter bumped on every ownership change of one of this player's tiles (also when its border set can change). */
   tileChangeVersion(): number;

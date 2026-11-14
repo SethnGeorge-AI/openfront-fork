@@ -15,6 +15,7 @@ import {
   UnitUpdate,
 } from "@openfront/engine-api/game/GameUpdates";
 import { CAPITAL_UPGRADE_TICKS } from "@openfront/engine-lib/configuration/CapitalTiers";
+import { SUPPLY_TYPES } from "@openfront/engine-lib/configuration/Supply";
 import { maxHealthWithVeterancy } from "@openfront/engine-lib/game/Veterancy";
 import {
   snapshotType,
@@ -129,6 +130,13 @@ export class UnitImpl implements Unit {
       case UnitType.Factory:
         this.mg.stats().unitBuild(_owner, this._type);
     }
+    this.markSupplyDirty(_owner);
+  }
+
+  // A Capital level change also flips its owner's other buildings online or
+  // offline; Capital is a supply type, so this covers that too.
+  private markSupplyDirty(owner: Player): void {
+    if (SUPPLY_TYPES.includes(this._type)) owner.markSupplyDirty();
   }
 
   setTargetable(targetable: boolean): void {
@@ -279,6 +287,8 @@ export class UnitImpl implements Unit {
     this._lastOwner._units = this._lastOwner._units.filter((u) => u !== this);
     this._lastOwner._myUnitsVersion++;
     this._owner = newOwner;
+    this.markSupplyDirty(this._lastOwner);
+    this.markSupplyDirty(newOwner);
     this._owner._units.push(this);
     this._owner._myUnitsVersion++;
     this.mg.bumpUnitsVersion();
@@ -357,6 +367,7 @@ export class UnitImpl implements Unit {
     this._owner._units = this._owner._units.filter((b) => b !== this);
     this._owner._myUnitsVersion++;
     this._active = false;
+    this.markSupplyDirty(this._owner);
     this.mg.addUpdate(this.toUpdate());
     this.mg.removeUnit(this);
 
@@ -549,6 +560,7 @@ export class UnitImpl implements Unit {
   setUnderConstruction(underConstruction: boolean): void {
     if (this._underConstruction !== underConstruction) {
       this._underConstruction = underConstruction;
+      this.markSupplyDirty(this._owner);
       // nearbyUnits skips structures under construction, so this flip changes
       // what a rail plan sees.
       this.mg.noteStructureChange(this);
@@ -784,6 +796,7 @@ export class UnitImpl implements Unit {
       };
     }
     this._level++;
+    this.markSupplyDirty(this._owner);
     // unitCount()/unitsOwned() are level-weighted and memoised on these versions
     this.mg.bumpUnitsVersion();
     this._owner._myUnitsVersion++;
@@ -795,6 +808,7 @@ export class UnitImpl implements Unit {
 
   decreaseLevel(destroyer?: Player): void {
     this._level--;
+    this.markSupplyDirty(this._owner);
     if ([UnitType.MissileSilo, UnitType.SAMLauncher].includes(this.type())) {
       this._missileTimerQueue.pop();
     }

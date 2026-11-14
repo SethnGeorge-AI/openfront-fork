@@ -225,6 +225,18 @@ export class PlayerImpl implements Player {
   }
 
   largestClusterBoundingBox: { min: Cell; max: Cell } | null;
+  supplyDirty = false;
+  private _cutOffTiles = 0;
+
+  markSupplyDirty(): void {
+    this.supplyDirty = true;
+  }
+  cutOffTiles(): number {
+    return this._cutOffTiles;
+  }
+  setCutOffTiles(n: number): void {
+    this._cutOffTiles = n;
+  }
 
   /**
    * Build a PlayerUpdate for the worker→main wire.
@@ -2101,6 +2113,8 @@ export class PlayerImpl implements Player {
       numUnitsConstructed: Object.entries(this.numUnitsConstructed).map(
         ([type, n]) => [type as UnitType, n],
       ),
+      supplyDirty: this.supplyDirty,
+      cutOffTiles: this._cutOffTiles,
     };
   }
 
@@ -2174,6 +2188,8 @@ export class PlayerImpl implements Player {
         }
       : (box as null);
     this.numUnitsConstructed = Object.fromEntries(s.numUnitsConstructed);
+    this.supplyDirty = s.supplyDirty ?? false;
+    this._cutOffTiles = s.cutOffTiles ?? 0;
     this.nearbyMemo = null;
   }
 }
@@ -2244,6 +2260,9 @@ export const PlayerSnapshot = snapshotType({
       .nullable()
       .optional(),
     numUnitsConstructed: z.array(z.tuple([UnitTypeSchema, zInt()])),
+    // Optional: snapshots from before supply restore as clean and uncut.
+    supplyDirty: z.boolean().optional(),
+    cutOffTiles: zInt().optional(),
   }),
 });
 export type PlayerState = z.infer<typeof PlayerSnapshot.schema>;
