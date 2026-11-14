@@ -1091,6 +1091,12 @@ export class GameView implements GameLike {
   setFallout(ref: TileRef, value: boolean): void {
     return this._map.setFallout(ref, value);
   }
+  isCutOff(ref: TileRef): boolean {
+    return this._map.isCutOff(ref);
+  }
+  setCutOff(ref: TileRef, value: boolean): void {
+    return this._map.setCutOff(ref, value);
+  }
   isBorder(ref: TileRef): boolean {
     return this._map.isBorder(ref);
   }

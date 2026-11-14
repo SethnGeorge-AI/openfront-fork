@@ -328,6 +328,12 @@ export class GameImpl implements Game {
     this.recordTileUpdate(tile);
   }
 
+  setCutOff(tile: TileRef, value: boolean): void {
+    if (this._map.isCutOff(tile) === value) return;
+    this._map.setCutOff(tile, value);
+    this.recordTileUpdate(tile);
+  }
+
   setWater(tile: TileRef): void {
     if (!this.isLand(tile)) return;
     if (this.hasOwner(tile)) {
@@ -1029,6 +1035,7 @@ export class GameImpl implements Game {
     owner._tileChangeVersion++;
     this.updateBorders(tile);
     this._map.setFallout(tile, false);
+    this._map.setCutOff(tile, false);
     this.recordTileUpdate(tile);
   }
 
@@ -1048,6 +1055,7 @@ export class GameImpl implements Game {
 
     this._territoryVersion++;
     this._map.setOwnerID(tile, 0);
+    this._map.setCutOff(tile, false);
     this.updateBorders(tile);
     this.recordTileUpdate(tile);
   }
@@ -1551,6 +1559,9 @@ export class GameImpl implements Game {
   }
   hasFallout(ref: TileRef): boolean {
     return this._map.hasFallout(ref);
+  }
+  isCutOff(ref: TileRef): boolean {
+    return this._map.isCutOff(ref);
   }
   isBorder(ref: TileRef): boolean {
     return this._map.isBorder(ref);

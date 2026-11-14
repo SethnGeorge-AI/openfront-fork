@@ -38,7 +38,7 @@ export class GameMapImpl implements GameMap {
   private static readonly PLAYER_ID_MASK = 0xfff;
   private static readonly FALLOUT_BIT = 13;
   private static readonly DEFENSE_BONUS_BIT = 14;
-  // Bit 15 still reserved
+  private static readonly CUT_OFF_BIT = 15;
 
   constructor(
     width: number,
@@ -281,6 +281,18 @@ export class GameMapImpl implements GameMap {
       this.state[ref] |= 1 << GameMapImpl.DEFENSE_BONUS_BIT;
     } else {
       this.state[ref] &= ~(1 << GameMapImpl.DEFENSE_BONUS_BIT);
+    }
+  }
+
+  isCutOff(ref: TileRef): boolean {
+    return Boolean(this.state[ref] & (1 << GameMapImpl.CUT_OFF_BIT));
+  }
+
+  setCutOff(ref: TileRef, value: boolean): void {
+    if (value) {
+      this.state[ref] |= 1 << GameMapImpl.CUT_OFF_BIT;
+    } else {
+      this.state[ref] &= ~(1 << GameMapImpl.CUT_OFF_BIT);
     }
   }
 
@@ -586,13 +598,16 @@ export class GameMapImpl implements GameMap {
     const edits = [...(this.pristineTerrain ?? new Map<TileRef, number>())];
     const fallout: TileRef[] = [];
     const defense: TileRef[] = [];
+    const cutOff: TileRef[] = [];
     const falloutMask = 1 << GameMapImpl.FALLOUT_BIT;
     const defenseMask = 1 << GameMapImpl.DEFENSE_BONUS_BIT;
+    const cutOffMask = 1 << GameMapImpl.CUT_OFF_BIT;
     const state = this.state;
     for (let i = 0; i < state.length; i++) {
       const v = state[i];
       if (v & falloutMask) fallout.push(i);
       if (v & defenseMask) defense.push(i);
+      if (v & cutOffMask) cutOff.push(i);
     }
     return {
       width: this.width_,
@@ -603,6 +618,7 @@ export class GameMapImpl implements GameMap {
       editCurrent: Uint8Array.from(edits, ([ref]) => this.terrain[ref]),
       fallout: Uint32Array.from(fallout),
       defense: Uint32Array.from(defense),
+      cutOff: Uint32Array.from(cutOff),
       numLandTiles: this.numLandTiles_,
       waterVersion: this.waterVersion_,
       numTilesWithFallout: this._numTilesWithFallout,
@@ -636,6 +652,9 @@ export class GameMapImpl implements GameMap {
     for (const ref of s.defense) {
       this.state[ref] |= 1 << GameMapImpl.DEFENSE_BONUS_BIT;
     }
+    for (const ref of s.cutOff ?? []) {
+      this.state[ref] |= 1 << GameMapImpl.CUT_OFF_BIT;
+    }
     this.numLandTiles_ = s.numLandTiles;
     this.waterVersion_ = s.waterVersion;
     this._numTilesWithFallout = s.numTilesWithFallout;
@@ -654,6 +673,7 @@ export const GameMapSnapshot = snapshotType({
     editCurrent: zBytes(),
     fallout: zTiles(),
     defense: zTiles(),
+    cutOff: zTiles().optional(),
     numLandTiles: zInt(),
     waterVersion: zInt(),
     numTilesWithFallout: zInt(),
