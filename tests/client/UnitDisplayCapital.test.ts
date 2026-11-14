@@ -1,6 +1,7 @@
 import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
 import { EventBus } from "@openfront/shared/EventBus";
 import "../../src/client/hud/layers/UnitDisplay";
+import { portIcon, wallsIcon } from "../../src/client/hud/HotbarIcons";
 import type { UnitDisplay } from "../../src/client/hud/layers/UnitDisplay";
 import { SendUpgradeStructureIntentEvent } from "../../src/client/Transport";
 
@@ -101,9 +102,10 @@ describe("UnitDisplay tier hiding", () => {
     ] as const) {
       const { display } = makeDisplay(capital(tier));
       await display.updateComplete;
-      const html = display.innerHTML;
-      expect(html.includes("port")).toBe(shown);
-      expect(html.includes("walls")).toBe(shown);
+      const has = (icon: string) =>
+        display.querySelector(`img[src="${icon}"]`) !== null;
+      expect(has(portIcon)).toBe(shown);
+      expect(has(wallsIcon)).toBe(shown);
       display.remove();
     }
   });

@@ -22,6 +22,7 @@ import {
 } from "@openfront/engine-lib/execution/NukeAlliance";
 import { EventBus } from "@openfront/shared/EventBus";
 import { Controller } from "../Controller";
+import { isTierLocked } from "../hud/TierLock";
 import {
   ConfirmGhostStructureEvent,
   MouseMoveEvent,
@@ -502,6 +503,11 @@ export class BuildPreviewController implements Controller {
       requiresMissileSilo(ghostType) &&
       myPlayer.units(UnitType.MissileSilo).length === 0
     ) {
+      this.removeGhostStructure();
+      return true;
+    }
+    // A build hotkey or a tier drop can leave a ghost for a locked item.
+    if (ghostType && isTierLocked(this.game, ghostType)) {
       this.removeGhostStructure();
       return true;
     }

@@ -1,6 +1,6 @@
 import { UnitType } from "@openfront/engine-api/game/GameTypes";
 import { BuildMenu } from "../../src/client/hud/layers/BuildMenu";
-import { gameAtTier } from "./TierLock.test";
+import { gameAtTier } from "../util/TierLockFake";
 
 function types(menu: BuildMenu): UnitType[] {
   return (menu as any)

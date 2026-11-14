@@ -17,6 +17,7 @@ import {
   ToggleStructureEvent,
 } from "../../../src/client/InputHandler";
 import { BuildUnitIntentEvent } from "../../../src/client/Transport";
+import { gameAtTier } from "../../util/TierLockFake";
 
 describe("BuildPreviewController ghost preservation (locked nuke / Enter confirm)", () => {
   describe("shouldPreserveGhostAfterBuild", () => {
@@ -167,7 +168,9 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
         gold: () => 100n,
         smallID: () => 1,
         isAlive: () => true,
+        units: () => [],
       }),
+      config: () => ({ requiredTierFor: () => 0 }),
       x: (t: number) => t % width,
       y: (t: number) => Math.floor(t / width),
     };
@@ -309,7 +312,11 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
       .mockResolvedValue([
         { type: UnitType.City, canBuild: false, canUpgrade: 7 },
       ]);
-    c.game.myPlayer = () => ({ buildables, isAlive: () => true });
+    c.game.myPlayer = () => ({
+      buildables,
+      isAlive: () => true,
+      units: () => [],
+    });
     c.requestConfirmStructure(new MouseUpEvent(0, 0));
     expect(c.pendingConfirmations).toHaveLength(1);
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -326,7 +333,11 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
     const buildables = vi.fn(
       () => new Promise((resolve) => pending.push(resolve)),
     );
-    c.game.myPlayer = () => ({ buildables, isAlive: () => true });
+    c.game.myPlayer = () => ({
+      buildables,
+      isAlive: () => true,
+      units: () => [],
+    });
     const coordinates = vi.fn().mockReturnValue({ x: 3, y: 4 });
     c.transformHandler.screenToWorldCoordinates = coordinates;
     vi.spyOn(c, "emitGhostPreview").mockImplementation(() => {});
@@ -369,6 +380,7 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
       let reply: (units: unknown[]) => void = () => {};
       c.game.myPlayer = () => ({
         isAlive: () => true,
+        units: () => [],
         buildables: () =>
           new Promise((resolve) => {
             reply = resolve;
@@ -408,7 +420,11 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
           }),
       )
       .mockResolvedValue([fresh]);
-    c.game.myPlayer = () => ({ buildables, isAlive: () => true });
+    c.game.myPlayer = () => ({
+      buildables,
+      isAlive: () => true,
+      units: () => [],
+    });
     vi.spyOn(c, "emitGhostPreview").mockImplementation(() => {});
     c.renderGhost();
     c.uiState.preventStacking = true;
@@ -432,7 +448,11 @@ describe("BuildPreviewController confirm with the pointer off the map", () => {
           reply = resolve;
         }),
     );
-    c.game.myPlayer = () => ({ buildables, isAlive: () => true });
+    c.game.myPlayer = () => ({
+      buildables,
+      isAlive: () => true,
+      units: () => [],
+    });
     c.ghostResolved = false;
     c.requestConfirmStructure(new MouseUpEvent(0, 0));
     c.uiState.ghostStructure = null; // Escape arrives before the next tick.
@@ -559,6 +579,7 @@ describe("BuildPreviewController idle diffing optimization", () => {
         nukeAllianceBreakThreshold: () => 100,
         trainStationMaxRange: () => 10,
         defensePostRange: () => 10,
+        requiredTierFor: () => 0,
       }),
     };
 
@@ -1044,6 +1065,7 @@ describe("BuildPreviewController 0-allocation mutable render buffer", () => {
       players: () => [],
       units: () => [],
       config: () => ({
+        requiredTierFor: () => 0,
         samRange: () => 10,
         nukeMagnitudes: () => ({ inner: 5, outer: 10 }),
         nukeAllianceBreakThreshold: () => 100,
@@ -1294,6 +1316,7 @@ describe("BuildPreviewController Single-Flight Coalescing Guard with Tile-Change
       gold: () => playerGold,
       smallID: () => 1,
       isAlive: () => true,
+      units: () => [],
       allies: () => [],
       buildables: vi.fn((tileRef: number | undefined, types: any) => {
         buildablesCalls.push({ tile: tileRef, types });
@@ -1314,6 +1337,7 @@ describe("BuildPreviewController Single-Flight Coalescing Guard with Tile-Change
       players: () => [mockMyPlayer],
       units: () => [],
       config: () => ({
+        requiredTierFor: () => 0,
         samRange: () => 10,
         nukeMagnitudes: () => ({ inner: 5, outer: 10 }),
         nukeAllianceBreakThreshold: () => 100,
@@ -1743,14 +1767,17 @@ describe("BuildPreviewController touch preview", () => {
       isAlive: () => true,
       readyMissileCount: () => 10,
       allies: () => [],
-      units: () => [
-        {
-          isActive: () => true,
-          isInCooldown: () => false,
-          isUnderConstruction: () => false,
-          tile: () => 101,
-        },
-      ],
+      units: (type?: UnitType) =>
+        type === UnitType.Capital
+          ? []
+          : [
+              {
+                isActive: () => true,
+                isInCooldown: () => false,
+                isUnderConstruction: () => false,
+                tile: () => 101,
+              },
+            ],
       isOnSameTeam: () => false,
       buildables: vi.fn(
         (
@@ -1786,6 +1813,7 @@ describe("BuildPreviewController touch preview", () => {
         x: (ref: number) => Math.floor(ref / 100),
         y: (ref: number) => ref % 100,
         config: () => ({
+          requiredTierFor: () => 0,
           nukeMagnitudes: () => ({ inner: 5, outer: 10 }),
           nukeAllianceBreakThreshold: () => 100,
         }),
@@ -2550,7 +2578,8 @@ describe("BuildPreviewController touch preview", () => {
     const eventBus = new EventBus();
     const controller = new BuildPreviewController(
       {
-        myPlayer: () => ({ buildables, isAlive: () => true }),
+        myPlayer: () => ({ buildables, isAlive: () => true, units: () => [] }),
+        config: () => ({ requiredTierFor: () => 0 }),
         isValidCoord: () => true,
         ref: (x: number, y: number) => x * 100 + y,
         x: (ref: number) => Math.floor(ref / 100),
@@ -2607,5 +2636,35 @@ describe("BuildPreviewController touch preview", () => {
     expect((controller as any).ghostUnit.buildableUnit).toEqual(
       expect.objectContaining({ canBuild: true, canUpgrade: false }),
     );
+  });
+});
+
+describe("BuildPreviewController tier-locked ghosts", () => {
+  function syncWithGhost(type: UnitType) {
+    const game = {
+      ...gameAtTier(1),
+      myPlayer: () => ({ ...gameAtTier(1).myPlayer(), isAlive: () => true }),
+    };
+    const uiState = { ghostStructure: type } as any;
+    const controller = new BuildPreviewController(
+      game,
+      new EventBus(),
+      uiState,
+      {} as any,
+      { updateGhostPreview: () => {}, updateNukeTrajectory: () => {} } as any,
+      {} as any,
+    ) as any;
+    controller.syncGhostState();
+    return uiState.ghostStructure;
+  }
+
+  test("removes a Port ghost at capital tier 1", () => {
+    expect(syncWithGhost(UnitType.Port)).toBeNull();
+  });
+
+  test("keeps a City ghost at capital tier 1", () => {
+    const game = gameAtTier(1);
+    expect(game.config().requiredTierFor(UnitType.City)).toBe(1);
+    expect(syncWithGhost(UnitType.City)).toBe(UnitType.City);
   });
 });
