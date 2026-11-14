@@ -213,11 +213,8 @@ describe("replay round trip", () => {
       expect(
         rec.truth.some((t) => t.players.get(alice.smallID())!.isTraitor),
       ).toBe(true);
-      // Nuke detonation: impacted tiles and a dead AtomBomb that reached target.
-      expect(h.nukeImpacts.length).toBeGreaterThan(0);
-      expect(
-        h.nukeImpacts.every((e) => e.land.length + e.water.length > 0),
-      ).toBe(true);
+      // Boulder (atom bomb) detonation: a dead AtomBomb that reached its
+      // target. Boulders take no land, so there are no nuke impacts.
       expect(
         h.deadUnitEvents.some(
           (e) =>

@@ -101,7 +101,7 @@ function units(...us: UnitState[]): Map<number, UnitState> {
 describe("extractNukeTelegraphs", () => {
   it("computes target x/y and blast radii", () => {
     const [t] = extractNukeTelegraphs(units(nuke({ targetTile: 305 })), MAP_W);
-    expect(t).toMatchObject({ x: 5, y: 3, innerRadius: 12, outerRadius: 30 });
+    expect(t).toMatchObject({ x: 5, y: 3, innerRadius: 3, outerRadius: 6 });
   });
 
   it("skips inactive nukes, nukes without a target, and non-nuke units", () => {

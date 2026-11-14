@@ -75,7 +75,7 @@ export const TRAIL_TYPES: ReadonlySet<string> = new Set([
 export const NUKE_MAGNITUDES: Readonly<
   Record<string, { inner: number; outer: number }>
 > = {
-  [UT_ATOM_BOMB]: { inner: 12, outer: 30 },
+  [UT_ATOM_BOMB]: { inner: 3, outer: 6 }, // Boulder (medieval theme)
   [UT_HYDROGEN_BOMB]: { inner: 80, outer: 100 },
   [UT_MIRV_WARHEAD]: { inner: 12, outer: 18 },
 };

@@ -223,6 +223,8 @@ void main() {
       : (owner == uint(uLocalPlayerID)
         ? uLocalRailColor
         : texture(uPalette, vec2((float(owner) + 0.5) / float(PALETTE_SIZE), 0.75)).rgb);
+    // Medieval theme: roads are dirt brown with a hint of the owner's colour.
+    railColor = mix(vec3(0.553, 0.431, 0.290), railColor, 0.3);
     // railroad cosmetic: rails are colored by the tile owner, so the owner's
     // railroad effect (raw catalog colors, like trails) replaces that color —
     // including the local player's white/black rail color. Like the

@@ -10,7 +10,10 @@
  */
 
 import type { MapLayer } from "@openfront/engine-api/game/MapFiles";
-import { CAPITAL_DEFENSE_RANGE } from "@openfront/engine-lib/configuration/CapitalTiers";
+import {
+  CAPITAL_DEFENSE_RANGE,
+  WALLS_RANGE,
+} from "@openfront/engine-lib/configuration/CapitalTiers";
 import type { Config } from "@openfront/engine-lib/configuration/Config";
 import { translateText } from "../../Utils";
 import type { SpiralRibbon } from "../frame/SpiralTrails";
@@ -30,7 +33,7 @@ import type {
   TerrainRect,
   UnitState,
 } from "../types";
-import { UT_CAPITAL } from "../types/UnitType";
+import { UT_CAPITAL, UT_WALLS } from "../types/UnitType";
 import { Camera } from "./Camera";
 import { GLUnavailableError, initGL } from "./initGL";
 import { BarPass } from "./passes/BarPass";
@@ -969,13 +972,19 @@ export class GPURenderer {
     const w = this.mapW;
     for (const u of units.values()) {
       const isPost = u.unitType === "Defense Post";
-      // The capital defends like a Defense Post, over its own 35-tile radius.
-      if ((isPost || u.unitType === UT_CAPITAL) && !u.underConstruction) {
+      // The capital and Stone Walls defend like a Defense Post, over their own radius.
+      const range =
+        u.unitType === UT_CAPITAL
+          ? CAPITAL_DEFENSE_RANGE
+          : u.unitType === UT_WALLS
+            ? WALLS_RANGE
+            : undefined;
+      if ((isPost || range !== undefined) && !u.underConstruction) {
         posts.push({
           x: u.pos % w,
           y: (u.pos - (u.pos % w)) / w,
           ownerID: u.ownerID,
-          range: isPost ? undefined : CAPITAL_DEFENSE_RANGE,
+          range,
         });
       }
     }
