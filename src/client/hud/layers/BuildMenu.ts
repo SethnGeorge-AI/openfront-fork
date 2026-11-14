@@ -32,6 +32,7 @@ import {
   cityIcon,
   defensePostIcon,
   factoryIcon,
+  hospitalIcon,
   mirvIcon,
   missileSiloIcon,
   portIcon,
@@ -106,6 +107,13 @@ const buildTable: BuildItemDisplay[][] = [
       icon: wallsIcon,
       description: "build_menu.desc.walls",
       key: "unit_type.walls",
+      countable: true,
+    },
+    {
+      unitType: UnitType.Hospital,
+      icon: hospitalIcon,
+      description: "build_menu.desc.hospital",
+      key: "unit_type.hospital",
       countable: true,
     },
     {

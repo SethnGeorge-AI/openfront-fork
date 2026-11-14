@@ -13,6 +13,7 @@ import {
   UT_CITY,
   UT_DEFENSE_POST,
   UT_FACTORY,
+  UT_HOSPITAL,
   UT_MISSILE_SILO,
   UT_PORT,
   UT_SAM_LAUNCHER,
@@ -30,6 +31,7 @@ describe("structure pixel art", () => {
       UT_MISSILE_SILO,
       UT_CAPITAL,
       UT_WALLS,
+      UT_HOSPITAL,
     ]);
     expect(Object.keys(STRUCTURE_ART).sort()).toEqual(
       [...STRUCTURE_ART_ORDER].sort(),

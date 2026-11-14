@@ -10,6 +10,7 @@ export const goldCoinIcon = assetUrl("images/GoldCoinIcon.svg");
 export const mirvIcon = unitIconUrl("MIRV");
 export const missileSiloIcon = structureIconUrl("Missile Silo");
 export const wallsIcon = structureIconUrl("Walls");
+export const hospitalIcon = structureIconUrl("Hospital");
 export const atomBombIcon = unitIconUrl("Atom Bomb");
 export const portIcon = structureIconUrl("Port");
 export const samLauncherIcon = structureIconUrl("SAM Launcher");

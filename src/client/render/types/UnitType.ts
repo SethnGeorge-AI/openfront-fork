@@ -31,6 +31,7 @@ export const UT_SAM_LAUNCHER = "SAM Launcher" as const;
 export const UT_MISSILE_SILO = "Missile Silo" as const;
 export const UT_CAPITAL = "Capital" as const;
 export const UT_WALLS = "Walls" as const;
+export const UT_HOSPITAL = "Hospital" as const;
 
 // ---------------------------------------------------------------------------
 // Derived sets
@@ -44,6 +45,8 @@ export const STRUCTURE_TYPES: ReadonlySet<string> = new Set([
   UT_SAM_LAUNCHER,
   UT_MISSILE_SILO,
   UT_CAPITAL,
+  UT_WALLS,
+  UT_HOSPITAL,
 ]);
 
 export const NUKE_TYPES: ReadonlySet<string> = new Set([
@@ -105,4 +108,5 @@ export const ALL_UNIT_TYPES = [
   // Appended last: replays store unit types by index into this list.
   UT_CAPITAL,
   UT_WALLS,
+  UT_HOSPITAL,
 ] as const;
