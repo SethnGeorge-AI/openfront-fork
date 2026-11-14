@@ -344,6 +344,9 @@ export interface Player extends PlayerLike {
   inDoomsdayClock(): boolean;
   /** Territory is actively rotting away (the final doomsday phase). */
   isDecaying(): boolean;
+  /** A Plague is draining this player (set by PlagueExecution). */
+  isPlagued(): boolean;
+  setPlagued(plagued: boolean): void;
   markRotted(): void;
   doomsdayClockTicks(): number;
   enterDoomsdayClock(): void;

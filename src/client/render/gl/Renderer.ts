@@ -935,6 +935,7 @@ export class GPURenderer {
     statusData?: Map<number, PlayerStatusData>,
   ): void {
     this.namePass.updateNames(names, players, snap, statusData);
+    this.territoryPass.setPlagued(players);
 
     // Extract local player's allies + teammates for SAM radius coloring
     if (this.localPlayerID > 0) {

@@ -409,6 +409,7 @@ export class PlayerImpl implements Player {
       traitorRemainingTicks: this.getTraitorRemainingTicks(),
       inDoomsdayClock: this.inDoomsdayClock(),
       isDecaying: this.isDecaying(),
+      plagued: this.isPlagued(),
       markedDoomsdayClockTick: this.markedDoomsdayClockTick,
       targets: targets,
       outgoingEmojis: outgoingEmojis,
@@ -922,6 +923,18 @@ export class PlayerImpl implements Player {
 
   markRotted(): void {
     this.rottedAtTick = this.mg.ticks();
+  }
+
+  // Set by PlagueExecution (and re-set by it on snapshot restore), so it needs
+  // no snapshot field of its own. Only ever true or unset: restored players are
+  // built without field initializers, and the two must stay identical.
+  private _plagued?: true;
+  isPlagued(): boolean {
+    return this._plagued === true;
+  }
+  setPlagued(plagued: boolean): void {
+    if (plagued) this._plagued = true;
+    else delete this._plagued;
   }
 
   // Territory actively rotting. Stamped by the execution rather than derived from

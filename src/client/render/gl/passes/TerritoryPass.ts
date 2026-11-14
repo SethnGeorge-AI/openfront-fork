@@ -14,7 +14,12 @@
 
 import type { RenderSettings } from "../RenderSettings";
 import { getPaletteSize } from "../utils/ColorUtils";
-import { createMapQuad, createProgram, shaderSrc } from "../utils/GlUtils";
+import {
+  createMapQuad,
+  createProgram,
+  createTexture2D,
+  shaderSrc,
+} from "../utils/GlUtils";
 import { FALLOUT_BIT, OWNER_MASK, TILE_DEFINES } from "../utils/TileCodec";
 
 import overlayVertSrc from "../shaders/map-overlay/overlay.vert.glsl?raw";
@@ -106,6 +111,30 @@ export class TerritoryPass {
   private dripBuckets: number[][] = [];
   private currentBucket = 0;
 
+  /** Per-owner plague flag (255 = plagued), for the green territory tint. */
+  private plagueTex!: WebGLTexture;
+  private plagueCpu!: Uint8Array;
+
+  /** Upload which players a Plague is draining; skipped when unchanged. */
+  setPlagued(players: Map<number, { plagued?: boolean }>): void {
+    const next = plaguedOwners(players, this.plagueCpu.length);
+    if (next.every((v, i) => v === this.plagueCpu[i])) return;
+    this.plagueCpu = next;
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, this.plagueTex);
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      0,
+      0,
+      0,
+      next.length,
+      1,
+      gl.RED,
+      gl.UNSIGNED_BYTE,
+      next,
+    );
+  }
+
   constructor(
     gl: WebGL2RenderingContext,
     mapW: number,
@@ -195,6 +224,18 @@ export class TerritoryPass {
     gl.uniform1i(gl.getUniformLocation(this.program, "uDefenseCoverageTex"), 7);
     gl.uniform1i(gl.getUniformLocation(this.program, "uBorderTex"), 8);
     gl.uniform1i(gl.getUniformLocation(this.program, "uAffiliation"), 9);
+    gl.uniform1i(gl.getUniformLocation(this.program, "uPlagueTex"), 10);
+
+    this.plagueCpu = new Uint8Array(getPaletteSize());
+    this.plagueTex = createTexture2D(gl, {
+      width: this.plagueCpu.length,
+      height: 1,
+      internalFormat: gl.R8,
+      format: gl.RED,
+      type: gl.UNSIGNED_BYTE,
+      data: this.plagueCpu,
+      filter: gl.NEAREST,
+    });
 
     this.vao = createMapQuad(gl, mapW, mapH);
 
@@ -471,6 +512,8 @@ export class TerritoryPass {
       gl.activeTexture(gl.TEXTURE8);
       gl.bindTexture(gl.TEXTURE_2D, this.borderTex);
     }
+    gl.activeTexture(gl.TEXTURE10);
+    gl.bindTexture(gl.TEXTURE_2D, this.plagueTex);
     if (this.affiliationTex) {
       gl.activeTexture(gl.TEXTURE9);
       gl.bindTexture(gl.TEXTURE_2D, this.affiliationTex);
@@ -487,4 +530,16 @@ export class TerritoryPass {
     this.scatter.dispose();
     // tileTex, paletteTex, patternMetaTex, patternDataTex owned by GPUResources / renderer
   }
+}
+
+/** 255 at each plagued player's small id, 0 elsewhere. */
+export function plaguedOwners(
+  players: Map<number, { plagued?: boolean }>,
+  size: number,
+): Uint8Array {
+  const mask = new Uint8Array(size);
+  for (const [id, p] of players) {
+    if (p.plagued === true && id >= 0 && id < size) mask[id] = 255;
+  }
+  return mask;
 }

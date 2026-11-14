@@ -54,6 +54,7 @@ export class PlagueExecution implements Execution {
         return;
       }
       this.target = mg.player(owner.id());
+      this.target.setPlagued(true);
       this.from.removeGold(mg.unitInfo(UnitType.MIRV).cost(mg, this.from));
       mg.recordMirvLaunch();
       this.perTick = Math.max(
@@ -91,6 +92,7 @@ export class PlagueExecution implements Execution {
   }
 
   private end(): void {
+    this.target?.setPlagued(false);
     if (this.target?.isAlive()) {
       this.mg!.displayMessage(
         "events_display.plague_ended",
@@ -143,14 +145,13 @@ export class PlagueExecution implements Execution {
     this.target = s.target === null ? null : r.player(s.target);
     this.perTick = s.perTick;
     this.ticksLeft = s.ticksLeft;
+    if (this.active && this.target !== null) this.target.setPlagued(true);
   }
 }
 
 /** Whether a Plague is draining `player` right now. */
 export function isPlagueOn(game: Game, player: Player): boolean {
-  return game
-    .executions()
-    .some((e) => e instanceof PlagueExecution && e.plagueTarget() === player);
+  return player.isPlagued();
 }
 
 const PlagueStateSchema = z.object({

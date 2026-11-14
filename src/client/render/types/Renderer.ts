@@ -79,6 +79,8 @@ export interface PlayerState {
   traitorRemainingTicks: number;
   inDoomsdayClock: boolean;
   isDecaying: boolean;
+  /** A Plague is draining this player (green map tint). Absent in replays. */
+  plagued?: boolean;
   markedDoomsdayClockTick: number;
   betrayals: number;
   hasSpawned: boolean;

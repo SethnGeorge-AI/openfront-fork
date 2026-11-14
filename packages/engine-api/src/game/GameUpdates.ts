@@ -276,6 +276,8 @@ export interface PlayerUpdate {
   traitorRemainingTicks?: number;
   inDoomsdayClock?: boolean;
   isDecaying?: boolean;
+  /** A Plague is draining this player (map tint). */
+  plagued?: boolean;
   markedDoomsdayClockTick?: number;
   targets?: number[];
   outgoingEmojis?: EmojiMessage[];

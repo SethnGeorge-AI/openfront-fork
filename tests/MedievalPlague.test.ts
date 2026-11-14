@@ -94,4 +94,24 @@ describe("Plague (MIRV)", () => {
     executeTicks(game, 2);
     expect(isPlagueOn(game, e)).toBe(false);
   });
+
+  test("marks the target as plagued for the map tint while it lasts", async () => {
+    const { game, p, e } = await threePlayers();
+    expect(e.isPlagued()).toBe(false);
+    game.addExecution(new PlagueExecution(p, e.spawnTile()!));
+    executeTicks(game, 2);
+    expect(e.isPlagued()).toBe(true);
+    expect((e as any).toFullUpdate().plagued).toBe(true);
+    executeTicks(game, 305);
+    expect(e.isPlagued()).toBe(false);
+    expect((e as any).toFullUpdate().plagued).toBe(false);
+  });
+
+  test("the plagued mark survives a snapshot", async () => {
+    const { game, p, e } = await threePlayers();
+    game.addExecution(new PlagueExecution(p, e.spawnTile()!));
+    executeTicks(game, 20);
+    const restored = await expectSnapshotRoundTrip(game, "plains", 5);
+    expect(restored.player("e").isPlagued()).toBe(true);
+  });
 });

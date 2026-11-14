@@ -29,6 +29,7 @@ uniform float uSaturation;         // 1 = full color, 0 = grayscale
 uniform float uTerritoryAlpha;     // absolute fill opacity; 1 = fully opaque
 uniform sampler2D uAffiliation;    // RGBA8 — alt-view relation colors (row 0)
 uniform float uAltFillAlpha;       // alt-view translucent fill opacity
+uniform sampler2D uPlagueTex;      // R8 — 1 px per owner, 1.0 = a Plague is draining them
 
 in vec2 vWorldPos;
 out vec4 fragColor;
@@ -119,6 +120,11 @@ void main() {
   if (uHighlightOwner != 0u && owner == uHighlightOwner && uHighlightBrighten > 0.0) {
     float contrast = 1.0 + uHighlightBrighten;
     color.rgb = clamp((color.rgb - 0.5) * contrast + 0.5, 0.0, 1.0);
+  }
+
+  // Plague: a sickly green over the plagued player's land.
+  if (texelFetch(uPlagueTex, ivec2(int(owner), 0), 0).r > 0.5) {
+    color.rgb = mix(color.rgb, vec3(0.45, 0.68, 0.16), 0.55);
   }
 
   // Defense bonus: darken the fill on interior tiles defended by a same-owner

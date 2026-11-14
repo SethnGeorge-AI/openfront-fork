@@ -172,6 +172,8 @@ export function playerStateFromUpdate(pu: PlayerUpdate): PlayerState {
     traitorRemainingTicks: Math.max(0, pu.traitorRemainingTicks ?? 0),
     inDoomsdayClock: pu.inDoomsdayClock ?? false,
     isDecaying: pu.isDecaying ?? false,
+    // Only present while true, so replays (which don't record it) stay in parity.
+    ...(pu.plagued === true ? { plagued: true } : {}),
     markedDoomsdayClockTick: pu.markedDoomsdayClockTick ?? -1,
     betrayals: pu.betrayals!,
     hasSpawned: pu.hasSpawned!,
