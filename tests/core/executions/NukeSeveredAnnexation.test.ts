@@ -1,16 +1,10 @@
 import { TileRef } from "@openfront/engine-api/game/GameMap";
-import {
-  PlayerInfo,
-  PlayerType,
-  UnitType,
-} from "@openfront/engine-api/game/GameTypes";
-import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
+import { PlayerInfo, PlayerType } from "@openfront/engine-api/game/GameTypes";
 import { PlayerExecution } from "@openfront/engine/execution/PlayerExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
 import { tileTraversalScratch } from "@openfront/engine/game/TileTraversalScratch";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { setup } from "../../util/Setup";
-import { TestConfig } from "../../util/TestConfig";
 import { executeTicks } from "../../util/utils";
 
 // Land a nuke cuts off from the owner's main body goes to the enemy around

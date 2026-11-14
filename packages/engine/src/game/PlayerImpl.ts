@@ -59,6 +59,7 @@ import {
   within,
 } from "@openfront/engine-lib/Util";
 import { z } from "zod";
+import { isPlagueOn } from "../execution/PlagueExecution";
 import {
   newPlayerInfo,
   playerInfoData,
@@ -1623,10 +1624,7 @@ export class PlayerImpl implements Player {
   ): TileRef | false {
     switch (unitType) {
       case UnitType.MIRV:
-        if (!this.mg.hasOwner(targetTile)) {
-          return false;
-        }
-        return this.nukeSpawn(targetTile, unitType);
+        return this.plagueSpawn(targetTile);
       case UnitType.AtomBomb:
       case UnitType.HydrogenBomb:
         return this.nukeSpawn(targetTile, unitType);
@@ -1657,6 +1655,25 @@ export class PlayerImpl implements Player {
       default:
         assertNever(unitType);
     }
+  }
+
+  /**
+   * Plague (the medieval MIRV) needs no Trebuchet: it is sent from the
+   * capital, or any owned tile without one. The target's owner must be an
+   * enemy player not already plagued.
+   */
+  plagueSpawn(tile: TileRef): TileRef | false {
+    const mg = this.mg;
+    if (mg.isSpawnImmunityActive()) return false;
+    const owner = mg.owner(tile);
+    if (!owner.isPlayer() || owner === this || this.isFriendly(owner)) {
+      return false;
+    }
+    if (isPlagueOn(mg, mg.player(owner.id()))) return false;
+    const capital = this.units(UnitType.Capital)[0];
+    if (capital !== undefined) return capital.tile();
+    for (const t of this._tiles) return t;
+    return false;
   }
 
   nukeSpawn(tile: TileRef, nukeType: UnitType): TileRef | false {

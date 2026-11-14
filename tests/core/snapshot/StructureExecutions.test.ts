@@ -5,7 +5,6 @@ import {
 } from "@openfront/engine-api/game/GameTypes";
 import { ConstructionExecution } from "@openfront/engine/execution/ConstructionExecution";
 import { DoomsdayClockExecution } from "@openfront/engine/execution/DoomsdayClockExecution";
-import { MirvExecution } from "@openfront/engine/execution/MIRVExecution";
 import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
 import { PortExecution } from "@openfront/engine/execution/PortExecution";
 import { SAMLauncherExecution } from "@openfront/engine/execution/SAMLauncherExecution";
@@ -102,27 +101,6 @@ describe("structure and missile execution snapshots", () => {
     );
     await expectSnapshotRoundTrip(game, BIG, 120);
   });
-
-  test("MIRV before and after warheads separate", async () => {
-    const { game, a, b } = await twoPlayers(BIG, { instantBuild: true });
-    conquerRect(game, a, 0, 0, 15, 15);
-    conquerRect(game, b, 25, 25, 200, 200);
-    a.buildUnit(UnitType.MissileSilo, game.ref(10, 10), {});
-    const pending = new MirvExecution(a, game.ref(100, 100));
-    game.addExecution(new MirvExecution(a, game.ref(150, 150)));
-    executeTicks(game, 3);
-    // Still climbing, staging targets soon.
-    await expectSnapshotRoundTrip(game, BIG, 2);
-
-    game.addExecution(pending);
-    let ticks = 0;
-    while (a.units(UnitType.MIRVWarhead).length === 0 && ticks++ < 500) {
-      game.executeNextTick();
-    }
-    expect(a.units(UnitType.MIRVWarhead).length).toBeGreaterThan(0);
-    expect(a.units(UnitType.MIRV).length).toBe(1);
-    await expectSnapshotRoundTrip(game, BIG, 25);
-  }, 60_000);
 
   test("SAM targeting and intercepting", async () => {
     const { game, a, b } = await twoPlayers(BIG, { instantBuild: true });

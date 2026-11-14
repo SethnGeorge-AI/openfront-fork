@@ -198,7 +198,8 @@ describe.each(VARIANTS)("full game snapshots: %s", (_, overrides) => {
       // alive at a tick boundary. BasicExecutions.test.ts covers it directly.
       // Capital only runs with the capitals lobby toggle, which this game
       // leaves off; CapitalUpgrade.test.ts round-trips it through a snapshot.
-      const neverStored = new Set(["Pause", "Capital"]);
+      // MIRV: superseded by Plague, kept only so old snapshots restore.
+      const neverStored = new Set(["Pause", "Capital", "MIRV"]);
       const missing = EXECUTION_SNAPSHOT_TYPES.map((t) => t.name).filter(
         (name) => !reference.execTypes.has(name) && !neverStored.has(name),
       );

@@ -1,9 +1,9 @@
 import {
   PlayerInfo,
   PlayerType,
+  TerrainType,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
-import { TerrainType } from "@openfront/engine-api/game/GameTypes";
 import { GameConfig } from "@openfront/engine-api/Schemas";
 import { EngineConfig } from "@openfront/engine/configuration/EngineConfig";
 import { defenderHasWallsNearby } from "@openfront/engine/execution/AttackExecution";

@@ -44,14 +44,4 @@ describe("MIRV price", () => {
     expect(mirvPrice(human)).toBe(40_000_000n);
     expect(mirvPrice(nation)).toBe(40_000_000n);
   });
-
-  test("a fizzled launch does not count", () => {
-    // No silo, so the MIRV never spawns.
-    game.addExecution(new MirvExecution(human, game.ref(50, 50)));
-    executeTicks(game, 2);
-
-    expect(human.units(UnitType.MIRV)).toHaveLength(0);
-    expect(game.mirvsLaunched()).toBe(0);
-    expect(mirvPrice(human)).toBe(25_000_000n);
-  });
 });

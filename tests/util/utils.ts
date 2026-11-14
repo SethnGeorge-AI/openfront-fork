@@ -5,6 +5,7 @@
 
 import { UnitType } from "@openfront/engine-api/game/GameTypes";
 import { ConstructionExecution } from "@openfront/engine/execution/ConstructionExecution";
+import { PlagueExecution } from "@openfront/engine/execution/PlagueExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
 
 // built via UI (e.g.: trade ships)
@@ -34,4 +35,17 @@ export function executeTicks(game: Game, numTicks: number): void {
   for (let i = 0; i < numTicks; i++) {
     game.executeNextTick();
   }
+}
+
+/** The Plagues (medieval MIRVs) `player` has launched that are still running. */
+export function plaguesLaunchedBy(
+  game: Game,
+  player: Player,
+): PlagueExecution[] {
+  return game
+    .executions()
+    .filter(
+      (e): e is PlagueExecution =>
+        e instanceof PlagueExecution && e.launcher() === player,
+    );
 }

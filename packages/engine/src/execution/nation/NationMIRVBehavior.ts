@@ -19,7 +19,7 @@ import type {
   SnapshotReader,
   SnapshotWriter,
 } from "../../snapshot/SnapshotContext";
-import { MirvExecution } from "../MIRVExecution";
+import { PlagueExecution } from "../PlagueExecution";
 import { calculateTerritoryCenter } from "../Util";
 import {
   EMOJI_NUKE,
@@ -421,19 +421,17 @@ export class NationMIRVBehavior {
     return validMirvTargets(this.game, this.player);
   }
 
+  /** A Plague (the medieval MIRV) from `attacker` is draining this nation. */
   private isInboundMIRVFrom(attacker: Player): boolean {
     if (this.player === null) throw new Error("not initialized");
-    const enemyMirvs = attacker.units(UnitType.MIRV);
-    for (const mirv of enemyMirvs) {
-      const dst = mirv.targetTile();
-      if (!dst) continue;
-      if (!this.game.hasOwner(dst)) continue;
-      const owner = this.game.owner(dst);
-      if (owner === this.player) {
-        return true;
-      }
-    }
-    return false;
+    return this.game
+      .executions()
+      .some(
+        (e) =>
+          e instanceof PlagueExecution &&
+          e.launcher() === attacker &&
+          e.plagueTarget() === this.player,
+      );
   }
 
   // MIRV Execution Methods
@@ -444,7 +442,7 @@ export class NationMIRVBehavior {
 
     const centerTile = this.calculateTerritoryCenter(enemy);
     if (centerTile && this.player.canBuild(UnitType.MIRV, centerTile)) {
-      this.game.addExecution(new MirvExecution(this.player, centerTile));
+      this.game.addExecution(new PlagueExecution(this.player, centerTile));
       this.recordMirvHit(enemy);
       this.emojiBehavior.sendEmoji(AllPlayers, EMOJI_NUKE);
       respondToMIRV(this.game, this.random, enemy);

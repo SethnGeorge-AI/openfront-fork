@@ -6,11 +6,11 @@ import {
   PlayerType,
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
-import { MirvExecution } from "@openfront/engine/execution/MIRVExecution";
 import { MissileSiloExecution } from "@openfront/engine/execution/MissileSiloExecution";
 import { NationExecution } from "@openfront/engine/execution/NationExecution";
+import { PlagueExecution } from "@openfront/engine/execution/PlagueExecution";
 import { setup } from "./util/Setup";
-import { executeTicks } from "./util/utils";
+import { executeTicks, plaguesLaunchedBy } from "./util/utils";
 
 describe("Nation MIRV Retaliation", () => {
   test("nation retaliates with MIRV when attacked by MIRV", async () => {
@@ -78,7 +78,7 @@ describe("Nation MIRV Retaliation", () => {
     expect(nation.gold()).toBeGreaterThan(35_000_000n);
 
     // Track MIRVs before nation retaliates
-    const mirvCountBefore = nation.units(UnitType.MIRV).length;
+    const mirvCountBefore = plaguesLaunchedBy(game, nation).length;
 
     // Initialize nation with NationExecution to enable retaliation logic
     const testExecutionNation = new Nation(new Cell(50, 50), nation.info());
@@ -95,7 +95,7 @@ describe("Nation MIRV Retaliation", () => {
 
       // Launch MIRV from attacker to nation
       const targetTile = Array.from(nation.tiles())[0];
-      game.addExecution(new MirvExecution(attacker, targetTile));
+      game.addExecution(new PlagueExecution(attacker, targetTile));
 
       // Execute nation's tick logic
       for (let tick = 0; tick < 200; tick++) {
@@ -106,7 +106,7 @@ describe("Nation MIRV Retaliation", () => {
         }
 
         // Check if nation attempted retaliation
-        if (nation.units(UnitType.MIRV).length > mirvCountBefore) {
+        if (plaguesLaunchedBy(game, nation).length > mirvCountBefore) {
           retaliationAttempted = true;
           break;
         }
@@ -122,11 +122,11 @@ describe("Nation MIRV Retaliation", () => {
     executeTicks(game, 2);
 
     // Assert: Nation launched a retaliatory MIRV
-    const mirvCountAfter = nation.units(UnitType.MIRV).length;
+    const mirvCountAfter = plaguesLaunchedBy(game, nation).length;
     expect(mirvCountAfter).toBeGreaterThan(mirvCountBefore);
 
     // Verify the retaliatory MIRV targets the attacker's territory
-    const nationMirvs = nation.units(UnitType.MIRV);
+    const nationMirvs = plaguesLaunchedBy(game, nation);
     expect(nationMirvs.length).toBeGreaterThan(0);
 
     const retaliationMirv = nationMirvs[nationMirvs.length - 1];
@@ -237,8 +237,8 @@ describe("Nation MIRV Retaliation", () => {
     // Verify preconditions
     expect(dominantPlayer.units(UnitType.MissileSilo)).toHaveLength(0);
     expect(nation.units(UnitType.MissileSilo)).toHaveLength(1);
-    expect(nation.units(UnitType.MIRV)).toHaveLength(0);
-    expect(dominantPlayer.units(UnitType.MIRV)).toHaveLength(0);
+    expect(plaguesLaunchedBy(game, nation)).toHaveLength(0);
+    expect(plaguesLaunchedBy(game, dominantPlayer)).toHaveLength(0);
     expect(dominantPlayer.gold()).toBeGreaterThan(35_000_000n);
     expect(nation.gold()).toBeGreaterThan(35_000_000n);
     expect(nation.isAlive()).toBe(true);
@@ -250,7 +250,7 @@ describe("Nation MIRV Retaliation", () => {
     expect(dominantTerritoryShare).toBeGreaterThan(0.65);
 
     // Track MIRVs before nation considers victory denial
-    const mirvCountBefore = nation.units(UnitType.MIRV).length;
+    const mirvCountBefore = plaguesLaunchedBy(game, nation).length;
 
     // Initialize nation with NationExecution to enable victory denial logic
     const testExecutionNation = new Nation(new Cell(50, 50), nation.info());
@@ -271,7 +271,7 @@ describe("Nation MIRV Retaliation", () => {
         if (tick % 10 === 0) {
           game.executeNextTick();
         }
-        if (nation.units(UnitType.MIRV).length > mirvCountBefore) {
+        if (plaguesLaunchedBy(game, nation).length > mirvCountBefore) {
           victoryDenialSuccessful = true;
           break;
         }
@@ -287,11 +287,11 @@ describe("Nation MIRV Retaliation", () => {
     executeTicks(game, 2);
 
     // Assert: Nation launched a victory denial MIRV
-    const mirvCountAfter = nation.units(UnitType.MIRV).length;
+    const mirvCountAfter = plaguesLaunchedBy(game, nation).length;
     expect(mirvCountAfter).toBeGreaterThan(mirvCountBefore);
 
     // Verify the victory denial MIRV targets the dominant player's territory
-    const nationMirvs = nation.units(UnitType.MIRV);
+    const nationMirvs = plaguesLaunchedBy(game, nation);
     expect(nationMirvs.length).toBeGreaterThan(0);
 
     const victoryDenialMirv = nationMirvs[nationMirvs.length - 1];
@@ -404,10 +404,10 @@ describe("Nation MIRV Retaliation", () => {
     expect(nation.units(UnitType.MissileSilo)).toHaveLength(1);
     expect(steamroller.unitCount(UnitType.City)).toBe(minLeaderCities + 2);
     expect(secondPlayer.unitCount(UnitType.City)).toBe(5);
-    expect(nation.units(UnitType.MIRV)).toHaveLength(0);
+    expect(plaguesLaunchedBy(game, nation)).toHaveLength(0);
 
     // Track MIRVs before nation considers steamroll stop
-    const mirvCountBefore = nation.units(UnitType.MIRV).length;
+    const mirvCountBefore = plaguesLaunchedBy(game, nation).length;
 
     // Initialize nation with NationExecution to enable steamroll stop logic
     const testExecutionNation = new Nation(new Cell(50, 50), nation.info());
@@ -428,7 +428,7 @@ describe("Nation MIRV Retaliation", () => {
         if (tick % 10 === 0) {
           game.executeNextTick();
         }
-        if (nation.units(UnitType.MIRV).length > mirvCountBefore) {
+        if (plaguesLaunchedBy(game, nation).length > mirvCountBefore) {
           steamrollStopSuccessful = true;
           break;
         }
@@ -444,11 +444,11 @@ describe("Nation MIRV Retaliation", () => {
     executeTicks(game, 2);
 
     // Assert: Nation launched a steamroll stop MIRV
-    const mirvCountAfter = nation.units(UnitType.MIRV).length;
+    const mirvCountAfter = plaguesLaunchedBy(game, nation).length;
     expect(mirvCountAfter).toBeGreaterThan(mirvCountBefore);
 
     // Verify the steamroll stop MIRV targets the steamroller's territory
-    const nationMirvs = nation.units(UnitType.MIRV);
+    const nationMirvs = plaguesLaunchedBy(game, nation);
     expect(nationMirvs.length).toBeGreaterThan(0);
 
     const steamrollStopMirv = nationMirvs[nationMirvs.length - 1];
@@ -554,10 +554,10 @@ describe("Nation MIRV Retaliation", () => {
     expect(nation.units(UnitType.MissileSilo)).toHaveLength(1);
     expect(steamroller.unitCount(UnitType.City)).toBe(minLeaderCities);
     expect(secondPlayer.unitCount(UnitType.City)).toBe(5);
-    expect(nation.units(UnitType.MIRV)).toHaveLength(0);
+    expect(plaguesLaunchedBy(game, nation)).toHaveLength(0);
 
     // Track MIRVs before nation considers steamroll stop
-    const mirvCountBefore = nation.units(UnitType.MIRV).length;
+    const mirvCountBefore = plaguesLaunchedBy(game, nation).length;
 
     // Initialize nation with NationExecution to enable steamroll stop logic
     const testExecutionNation = new Nation(new Cell(50, 50), nation.info());
@@ -576,7 +576,7 @@ describe("Nation MIRV Retaliation", () => {
       }
 
       // Check if any MIRVs were launched for steamroll stop
-      const nationMirvs = nation.units(UnitType.MIRV);
+      const nationMirvs = plaguesLaunchedBy(game, nation);
       if (nationMirvs.length > mirvCountBefore) {
         steamrollStopAttempted = true;
         break;
@@ -684,7 +684,7 @@ describe("Nation MIRV Retaliation", () => {
 
     // Verify preconditions
     expect(nation.units(UnitType.MissileSilo)).toHaveLength(1);
-    expect(nation.units(UnitType.MIRV)).toHaveLength(0);
+    expect(plaguesLaunchedBy(game, nation)).toHaveLength(0);
     expect(teamPlayer1.gold()).toBeGreaterThan(35_000_000n);
     expect(teamPlayer2.gold()).toBeGreaterThan(35_000_000n);
     expect(nation.gold()).toBeGreaterThan(35_000_000n);
@@ -699,7 +699,7 @@ describe("Nation MIRV Retaliation", () => {
     expect(teamShare).toBeLessThan(0.8);
 
     // Track MIRVs before nation considers team victory denial
-    const mirvCountBefore = nation.units(UnitType.MIRV).length;
+    const mirvCountBefore = plaguesLaunchedBy(game, nation).length;
 
     // Initialize nation with NationExecution to enable team victory denial logic
     const testExecutionNation = new Nation(new Cell(50, 50), nation.info());
@@ -720,7 +720,7 @@ describe("Nation MIRV Retaliation", () => {
         if (tick % 10 === 0) {
           game.executeNextTick();
         }
-        if (nation.units(UnitType.MIRV).length > mirvCountBefore) {
+        if (plaguesLaunchedBy(game, nation).length > mirvCountBefore) {
           teamVictoryDenialSuccessful = true;
           break;
         }
@@ -736,11 +736,11 @@ describe("Nation MIRV Retaliation", () => {
     executeTicks(game, 2);
 
     // Assert: Nation launched a team victory denial MIRV
-    const mirvCountAfter = nation.units(UnitType.MIRV).length;
+    const mirvCountAfter = plaguesLaunchedBy(game, nation).length;
     expect(mirvCountAfter).toBeGreaterThan(mirvCountBefore);
 
     // Verify the team victory denial MIRV targets the largest member of the team
-    const nationMirvs = nation.units(UnitType.MIRV);
+    const nationMirvs = plaguesLaunchedBy(game, nation);
     expect(nationMirvs.length).toBeGreaterThan(0);
 
     const teamVictoryDenialMirv = nationMirvs[nationMirvs.length - 1];

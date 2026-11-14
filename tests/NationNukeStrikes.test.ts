@@ -483,31 +483,6 @@ describe("Nation rival MIRVs", () => {
     return false;
   }
 
-  it("Hard: MIRVs a neighbor about its size and attacks once the last warhead lands", async () => {
-    const { game, nation, human, nukeBehavior } = await setupFront(
-      Difficulty.Hard,
-    );
-    setTroops(game, nation, human, 1_000_000, 1_000_000);
-    expect(considerMirv(mirvBehavior(game, nation))).toBe(true);
-
-    let flying = false;
-    let landedAt: number | null = null;
-    let attackedAt: number | null = null;
-    for (let i = 0; i < 1000 && attackedAt === null; i++) {
-      game.executeNextTick();
-      nukeBehavior.followUpStrikes();
-      const inFlight =
-        nation.units(UnitType.MIRV, UnitType.MIRVWarhead).length > 0;
-      flying ||= inFlight;
-      if (flying && !inFlight && landedAt === null) landedAt = game.ticks();
-      if (attacksOn(nation, human).length > 0) attackedAt = game.ticks();
-    }
-
-    expect(landedAt).not.toBeNull();
-    expect(attackedAt).not.toBeNull();
-    expect(attackedAt! - landedAt!).toBeLessThanOrEqual(1);
-  });
-
   it.each([
     ["Medium", Difficulty.Medium, 100],
     ["Hard, a neighbor under half its size", Difficulty.Hard, 140],

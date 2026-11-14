@@ -5,7 +5,6 @@ import {
   UnitType,
 } from "@openfront/engine-api/game/GameTypes";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
-import { MirvExecution } from "@openfront/engine/execution/MIRVExecution";
 import { NationEmojiBehavior } from "@openfront/engine/execution/nation/NationEmojiBehavior";
 import {
   mirvLeakShare,
@@ -13,6 +12,7 @@ import {
 } from "@openfront/engine/execution/nation/NationMIRVBehavior";
 import { NationNukeBehavior } from "@openfront/engine/execution/nation/NationNukeBehavior";
 import { NationStructureBehavior } from "@openfront/engine/execution/nation/NationStructureBehavior";
+import { PlagueExecution } from "@openfront/engine/execution/PlagueExecution";
 import { vi } from "vitest";
 import { createGame, L, W } from "./core/pathfinding/_fixtures";
 
@@ -140,7 +140,7 @@ describe("Nations and MIRVs against SAM-covered leaders", () => {
       );
       const spy = vi.spyOn(game, "addExecution");
       behavior.considerMIRV();
-      expect(spy.mock.calls.some(([e]) => e instanceof MirvExecution)).toBe(
+      expect(spy.mock.calls.some(([e]) => e instanceof PlagueExecution)).toBe(
         launches,
       );
     },
