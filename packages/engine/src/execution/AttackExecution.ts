@@ -13,6 +13,10 @@ import {
   CAPITAL_DEFENSE_RANGE,
   WALLS_RANGE,
 } from "@openfront/engine-lib/configuration/CapitalTiers";
+import {
+  SUPPLY_NEAR_RANGE,
+  SUPPLY_TYPES,
+} from "@openfront/engine-lib/configuration/Supply";
 import { renderTroops } from "@openfront/engine-lib/Format";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
 import {
@@ -43,6 +47,20 @@ export function defenderHasWallsNearby(
   defender: Player,
 ): boolean {
   return mg.hasUnitNearby(tile, WALLS_RANGE, UnitType.Walls, defender.id());
+}
+
+/** `tile` is supplied (not cut off) and within range of a supply source. */
+export function defenderNearSupply(
+  mg: Game,
+  tile: TileRef,
+  defender: Player,
+): boolean {
+  return (
+    !mg.isCutOff(tile) &&
+    SUPPLY_TYPES.some((t) =>
+      mg.hasUnitNearby(tile, SUPPLY_NEAR_RANGE, t, defender.id()),
+    )
+  );
 }
 
 /** A defender's Defense Post, or capital (35-tile radius), covers `tile`. */
@@ -429,6 +447,9 @@ export class AttackExecution implements Execution {
             },
       defenderHasDefensePost,
       defenderHasWalls,
+      defenderCutOff: defender !== null && this.mg.isCutOff(tile),
+      defenderNearSupply:
+        defender !== null && defenderNearSupply(this.mg, tile, defender),
       falloutRatio: this.mg.hasFallout(tile)
         ? this.mg.numTilesWithFallout() / this.mg.numLandTiles()
         : null,

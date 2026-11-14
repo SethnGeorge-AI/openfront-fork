@@ -19,6 +19,11 @@ import {
   capitalTierCost,
 } from "@openfront/engine-lib/configuration/CapitalTiers";
 import { Config } from "@openfront/engine-lib/configuration/Config";
+import {
+  CUT_OFF_COST_MULT,
+  CUT_OFF_LOSS_MULT,
+  NEAR_SUPPLY_MULT,
+} from "@openfront/engine-lib/configuration/Supply";
 import { exp, log, pow2 } from "@openfront/engine-lib/DetMath";
 import {
   assertNever,
@@ -45,6 +50,10 @@ export interface AttackLogicInput {
   defenderHasDefensePost: boolean;
   /** Stone Walls owned by the defender cover the tile (stronger than a post). */
   defenderHasWalls?: boolean;
+  /** The defender's tile is cut off from supply. */
+  defenderCutOff?: boolean;
+  /** The defender's tile is supplied and near one of its supply sources. */
+  defenderNearSupply?: boolean;
   /** Fraction of land tiles with fallout, or null if the tile has no fallout. */
   falloutRatio: number | null;
   /** Tiles on the attack front this tick (plus jitter); fixed for the tick. */
@@ -572,6 +581,13 @@ export class EngineConfig extends Config {
     } else if (defender !== null && input.defenderHasDefensePost) {
       mag *= this.defensePostDefenseBonus();
       tileCost *= this.defensePostSpeedBonus();
+    }
+    if (defender !== null && input.defenderCutOff) {
+      mag *= CUT_OFF_LOSS_MULT;
+      tileCost *= CUT_OFF_COST_MULT;
+    } else if (defender !== null && input.defenderNearSupply) {
+      mag *= NEAR_SUPPLY_MULT;
+      tileCost *= NEAR_SUPPLY_MULT;
     }
     if (input.falloutRatio !== null) {
       const fallout = this.falloutDefenseModifier(input.falloutRatio);
